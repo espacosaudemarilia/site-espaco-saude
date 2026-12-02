@@ -483,7 +483,9 @@ button,a{touch-action:manipulation;}
 .programa__fixas strong{display:block;font-size:15px;font-weight:800;color:var(--ev-cor);}
 .programa__fixas p{margin-top:10px;font-size:15px;line-height:1.65;color:rgba(255,255,255,.78);}
 .programa__titulo{margin:52px 0 16px;font-size:12px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.7);}
-.programa__logos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;}
+.programa__logos{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;}
+.programa__logos li{flex:0 0 calc((100% - 60px) / 6);}
+.programa__logos--apoio li{flex-basis:calc((100% - 36px) / 4);}
 .programa__logos li{display:flex;align-items:center;justify-content:center;height:104px;padding:12px;border-radius:14px;background:#fff;}
 .programa__logos img{display:block;max-width:100%;max-height:100%;object-fit:contain;}
 .programa__logos--apoio{grid-template-columns:repeat(4,minmax(0,1fr));}
@@ -556,8 +558,8 @@ button,a{touch-action:manipulation;}
   .evento__lista{grid-template-columns:1fr;}
   .programa__grid{grid-template-columns:1fr;}
   .programa__lista{grid-template-columns:1fr;grid-auto-flow:row;grid-template-rows:none;}
-  .programa__logos{grid-template-columns:repeat(3,minmax(0,1fr));}
-  .programa__logos--apoio{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .programa__logos li{flex-basis:calc((100% - 24px) / 3);}
+  .programa__logos--apoio li{flex-basis:calc((100% - 12px) / 2);}
   .programa__logos li{height:88px;}
   .evento .editorial-actions .btn-editorial{flex:1 1 100%;width:100%;}
 }
@@ -731,6 +733,7 @@ button,a{touch-action:manipulation;}
           <li><img src="assets/feira/cafe-caramello.webp" alt="Café Caramello" loading="lazy" decoding="async"></li>
           <li><img src="assets/feira/churritos.webp" alt="Churritos" loading="lazy" decoding="async"></li>
           <li><img src="assets/feira/doce-lar.webp" alt="Doce Lar Geleias" loading="lazy" decoding="async"></li>
+          <li><img src="assets/feira/gabriel-ramos.webp" alt="Gabriel Ramos, artista plástico" loading="lazy" decoding="async"></li>
           <li><img src="assets/feira/jv-festas.webp" alt="J&amp;V Festas e Eventos" loading="lazy" decoding="async"></li>
           <li><img src="assets/feira/mari-baloes.webp" alt="Mari Balões e bolhas de sabão" loading="lazy" decoding="async"></li>
           <li><img src="assets/feira/maria-flor.webp" alt="Maria Flor, Associação Canábica" loading="lazy" decoding="async"></li>
