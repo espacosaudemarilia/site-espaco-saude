@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LONGEV Avaliação Multifuncional | Software para profissionais</title>
+<meta name="description" content="LONGEV Avaliação Multifuncional: ferramenta digital para organizar avaliações, registrar e interpretar resultados e apoiar o planejamento do treinamento. Versões LONGEV 60+ e LONGEV Performance.">
+<meta property="og:title" content="LONGEV Avaliação Multifuncional">
+<meta property="og:description" content="Sua avaliação mais organizada. Sua prescrição mais estratégica.">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/menu.css">
+<link rel="stylesheet" href="/assets/css/footer.css">
+<style>
+:root{
+  --bg:#07181E;--bg2:#0B222A;--card:#0F2C35;--line:rgba(255,255,255,.09);
+  --teal:#2EC4B6;--teal2:#7FE3D8;--blue:#4EA8DE;--gold:#E9C46A;--gold2:#F4A261;
+  --txt:#E8F4F4;--muted:#A9C3C6;--dim:#6F8F94;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Poppins,Arial,sans-serif;background:var(--bg);color:var(--txt);line-height:1.7}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.btn{border:none;border-radius:12px;padding:17px 26px;font-family:Montserrat;font-size:15px;font-weight:900;cursor:pointer;text-align:center;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s;letter-spacing:.3px}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.btn.teal{background:linear-gradient(135deg,var(--teal2),var(--teal));color:#032621;box-shadow:0 10px 30px rgba(46,196,182,.35)}
+.btn.gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#2A1600;box-shadow:0 10px 30px rgba(233,196,106,.3)}
+.btn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.4)}
+.btn.full{width:100%}
+.btn svg{width:20px;height:20px;flex-shrink:0}
+
+/* HERO */
+.hero{background:radial-gradient(900px 500px at 90% 0%,rgba(46,196,182,.22),transparent),radial-gradient(700px 420px at 0% 100%,rgba(78,168,222,.14),transparent),linear-gradient(160deg,#041015,#0A2129 60%,#0D2A33);border-bottom:1px solid var(--line);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding-top:72px;padding-bottom:78px}
+.selo{display:inline-flex;align-items:center;gap:10px;background:rgba(46,196,182,.12);border:1px solid rgba(46,196,182,.5);color:var(--teal2);font-family:Montserrat;font-weight:900;font-size:11.5px;letter-spacing:2.2px;text-transform:uppercase;padding:9px 16px;border-radius:999px;margin-bottom:22px}
+.selo i{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(46,196,182,.25)}
+.hero h1{font-family:Montserrat;font-weight:900;font-size:clamp(32px,4.6vw,54px);line-height:1.08;margin-bottom:20px;letter-spacing:-.5px}
+.hero h1 span{color:var(--teal2);display:block}
+.hero p.lead{color:var(--muted);font-size:16.5px;max-width:540px;margin-bottom:24px}
+.beneficios{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:9px 18px;margin-bottom:30px;max-width:560px}
+.beneficios li{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#D6ECEC;line-height:1.45}
+.beneficios li::before{content:"✓";flex-shrink:0;width:20px;height:20px;border-radius:50%;background:rgba(46,196,182,.18);color:var(--teal2);font-weight:900;font-size:11px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.apoio{font-size:13px;color:var(--dim);margin-top:12px}
+
+/* visual do hero (ilustrativo, não é captura de tela) */
+.visual{position:relative;display:flex;justify-content:center;align-items:center;min-height:420px}
+.orb{position:absolute;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(46,196,182,.25),transparent 65%);filter:blur(10px)}
+.marca{position:relative;z-index:1;width:min(420px,100%);background:linear-gradient(160deg,rgba(15,44,53,.95),rgba(9,30,37,.95));border:1px solid rgba(127,227,216,.25);border-radius:26px;padding:30px 28px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.marca .logo{font-family:Montserrat;font-weight:900;font-size:40px;letter-spacing:6px;line-height:1;color:#fff}
+.marca .logo b{color:var(--teal2)}
+.marca .logo-sub{font-family:Montserrat;font-weight:800;font-size:11px;letter-spacing:3.2px;color:var(--gold);text-transform:uppercase;margin:8px 0 22px}
+.etapas{display:grid;gap:10px}
+.etapa{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.etapa .n{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;background:rgba(46,196,182,.14);flex-shrink:0}
+.etapa b{display:block;font-family:Montserrat;font-weight:800;font-size:14px;color:#fff;line-height:1.2}
+.etapa small{font-size:12px;color:var(--muted)}
+.versoes-pill{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.versoes-pill span{flex:1;text-align:center;font-family:Montserrat;font-weight:900;font-size:12px;letter-spacing:1px;padding:10px;border-radius:10px}
+.versoes-pill .v60{background:rgba(46,196,182,.16);color:var(--teal2);border:1px solid rgba(46,196,182,.4)}
+.versoes-pill .vperf{background:rgba(78,168,222,.16);color:#9DD1F2;border:1px solid rgba(78,168,222,.4)}
+.flutua{position:absolute;z-index:2;background:#0F2C35;border:1px solid rgba(233,196,106,.45);border-radius:14px;padding:10px 14px;font-family:Montserrat;font-weight:800;font-size:12px;box-shadow:0 14px 30px rgba(0,0,0,.35);display:flex;gap:8px;align-items:center}
+.flutua.f1{top:16px;right:0}
+.flutua.f2{bottom:-8px;left:4%}
+
+/* SECTIONS */
+section.block{padding:80px 0}
+section.alt{background:var(--bg2)}
+.tagline{display:block;text-align:center;font-family:Montserrat;font-weight:900;font-size:12px;letter-spacing:2.4px;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.section-title{font-family:Montserrat;font-weight:900;font-size:clamp(25px,3.6vw,36px);line-height:1.2;text-align:center;margin-bottom:16px;color:#fff}
+.section-title span{color:var(--teal2)}
+.section-sub{max-width:760px;margin:0 auto 42px;text-align:center;color:var(--muted);font-size:16px}
+
+/* DESAFIO */
+.desafio{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:center}
+.desafio p{color:var(--muted);font-size:16px;margin-bottom:14px}
+.antes-depois{display:grid;gap:14px}
+.ad{border-radius:18px;padding:22px 24px;border:1px solid var(--line)}
+.ad h4{font-family:Montserrat;font-weight:900;font-size:13px;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:10px}
+.ad ul{list-style:none;display:grid;gap:6px}
+.ad li{font-size:14.5px;padding-left:24px;position:relative}
+.ad.sem{background:rgba(255,255,255,.025)}
+.ad.sem h4{color:var(--dim)}
+.ad.sem li{color:var(--muted)}
+.ad.sem li::before{content:"✕";position:absolute;left:0;color:#C97A7A;font-weight:900}
+.ad.com{background:linear-gradient(135deg,rgba(46,196,182,.14),rgba(46,196,182,.03));border-color:rgba(46,196,182,.4)}
+.ad.com h4{color:var(--teal2)}
+.ad.com li{color:#E0F5F3}
+.ad.com li::before{content:"✓";position:absolute;left:0;color:var(--teal2);font-weight:900}
+.destaque{margin-top:46px;text-align:center;font-family:Montserrat;font-weight:900;font-size:clamp(20px,2.8vw,28px);line-height:1.3;color:#fff}
+.destaque span{color:var(--gold)}
+
+/* RECURSOS */
+.recursos{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.recurso{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 22px;transition:.25s}
+.recurso:hover{border-color:rgba(46,196,182,.45);transform:translateY(-3px)}
+.recurso .ic{width:48px;height:48px;border-radius:13px;background:rgba(46,196,182,.12);border:1px solid rgba(46,196,182,.35);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.recurso .ic svg{width:24px;height:24px;stroke:var(--teal2);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.recurso h3{font-family:Montserrat;font-weight:900;font-size:16px;color:#fff;margin-bottom:6px}
+.recurso p{font-size:13.8px;color:var(--muted);line-height:1.55}
+.recurso.cta{background:linear-gradient(160deg,rgba(233,196,106,.16),var(--card));border-color:rgba(233,196,106,.4);display:flex;flex-direction:column;justify-content:center}
+.recurso.cta h3{color:var(--gold)}
+
+/* VERSÕES */
+.versoes{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.versao{border-radius:22px;padding:34px 30px;border:1px solid var(--line);position:relative;overflow:hidden}
+.versao .big{position:absolute;right:-6px;top:-18px;font-family:Montserrat;font-weight:900;font-size:120px;line-height:1;opacity:.07}
+.versao .rot{font-family:Montserrat;font-weight:900;font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.versao h3{font-family:Montserrat;font-weight:900;font-size:clamp(24px,3vw,30px);color:#fff;line-height:1.1}
+.versao .nomecompleto{font-size:14px;color:var(--muted);margin-bottom:16px;font-weight:500}
+.versao p{font-size:15px;color:#D6ECEC}
+.versao .publico{margin-top:18px;display:inline-block;font-family:Montserrat;font-weight:800;font-size:12.5px;border-radius:999px;padding:7px 14px}
+.versao.v60{background:linear-gradient(160deg,rgba(46,196,182,.18),var(--card) 60%);border-color:rgba(46,196,182,.4)}
+.versao.v60 .rot{color:var(--teal2)}
+.versao.v60 .publico{background:rgba(46,196,182,.16);color:var(--teal2)}
+.versao.vperf{background:linear-gradient(160deg,rgba(78,168,222,.18),var(--card) 60%);border-color:rgba(78,168,222,.4)}
+.versao.vperf .rot{color:#9DD1F2}
+.versao.vperf .publico{background:rgba(78,168,222,.16);color:#9DD1F2}
+.fechamento{margin:24px auto 0;max-width:720px;text-align:center;background:rgba(233,196,106,.08);border:1px solid rgba(233,196,106,.4);border-radius:14px;padding:16px 20px;font-family:Montserrat;font-weight:800;font-size:15.5px;color:#F7E3B0}
+
+/* DEMO */
+.demo-box{max-width:900px;margin:0 auto;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#041015;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.demo-box .barra{display:flex;gap:7px;padding:12px 16px;background:#0B222A;border-bottom:1px solid var(--line)}
+.demo-box .barra i{width:11px;height:11px;border-radius:50%;background:#2B4A52}
+.video{position:relative;aspect-ratio:16/9;width:100%}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-vazio{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px;background:radial-gradient(500px 280px at 50% 40%,rgba(46,196,182,.16),transparent)}
+.play{width:78px;height:78px;border-radius:50%;background:linear-gradient(135deg,var(--teal2),var(--teal));display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 12px rgba(46,196,182,.15)}
+.play svg{width:30px;height:30px;fill:#032621;margin-left:5px}
+.video-vazio h3{font-family:Montserrat;font-weight:900;font-size:clamp(17px,2.4vw,22px);color:#fff}
+.video-vazio p{font-size:14px;color:var(--muted);max-width:440px}
+.capturas{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:900px;margin:18px auto 0}
+.capturas img{width:100%;border-radius:14px;border:1px solid var(--line);display:block}
+.demo-cta{text-align:center;margin-top:30px}
+
+/* DEPOIMENTOS */
+.depos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.depo{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.depo .video{background:#041015}
+.depo .info{padding:16px 18px}
+.depo b{font-family:Montserrat;font-weight:900;font-size:15px;color:#fff;display:block}
+.depo small{color:var(--muted);font-size:13px}
+
+/* INCLUÍDO */
+.incluido{max-width:860px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.incluido div{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 18px;font-size:15px;color:#E0F5F3}
+.incluido div::before{content:"✓";flex-shrink:0;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#032621;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center}
+.incluido div.wide{grid-column:1/-1;justify-content:center}
+
+/* PLANOS */
+.planos{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:860px;margin:0 auto;align-items:stretch}
+.plano{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:36px 30px 30px;display:flex;flex-direction:column;position:relative;text-align:center}
+.plano.top{background:linear-gradient(180deg,rgba(233,196,106,.14),var(--card) 55%);border:2px solid var(--gold);box-shadow:0 24px 60px rgba(233,196,106,.18)}
+.plano .tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--gold);color:#2A1600;font-family:Montserrat;font-weight:900;font-size:11px;letter-spacing:1px;text-transform:uppercase;padding:6px 14px;border-radius:999px;white-space:nowrap}
+.plano .nome{font-family:Montserrat;font-weight:900;font-size:14px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.plano.top .nome{color:var(--gold)}
+.plano .preco{font-family:Montserrat;font-weight:900;color:#fff;line-height:1}
+.plano .preco small{font-size:20px;color:var(--muted);vertical-align:top;margin-right:3px}
+.plano .preco strong{font-size:clamp(44px,5vw,56px)}
+.plano .preco em{font-style:normal;font-size:17px;color:var(--muted);font-weight:700}
+.plano .equiv{margin:12px auto 0;font-size:14px;color:#fff;font-weight:600}
+.plano .eco{display:inline-block;margin:10px auto 0;background:rgba(46,196,182,.14);border:1px solid rgba(46,196,182,.45);color:var(--teal2);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600}
+.plano ul{list-style:none;text-align:left;display:grid;gap:8px;margin:24px 0 26px;flex:1}
+.plano li{position:relative;padding-left:24px;font-size:14px;color:#D6ECEC}
+.plano li::before{content:"✓";position:absolute;left:0;color:var(--teal2);font-weight:900}
+.plano.top li::before{color:var(--gold)}
+.nota-planos{max-width:860px;margin:22px auto 0;text-align:center;font-size:13px;color:var(--dim)}
+
+/* FINAL */
+.final{padding:84px 0;text-align:center;background:radial-gradient(800px 380px at 50% 0%,rgba(46,196,182,.2),transparent),var(--bg)}
+.final .section-sub{margin-bottom:28px}
+.lembrete{max-width:760px;margin:40px auto 0;font-size:13px;color:var(--dim);border-top:1px solid var(--line);padding-top:20px}
+.rodape-longev{background:#041015;border-top:1px solid var(--line);padding:30px 0;text-align:center}
+.rodape-longev .logo{font-family:Montserrat;font-weight:900;letter-spacing:5px;font-size:22px;color:#fff}
+.rodape-longev .logo b{color:var(--teal2)}
+.rodape-longev p{font-size:13px;color:var(--dim);margin-top:6px}
+
+.barra-mobile{display:none;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(7,24,30,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .3s}
+.barra-mobile.on{transform:none}
+.barra-mobile .btn{width:100%;padding:15px 10px;font-size:14px}
+
+@media(max-width:960px){
+  .hero .wrap{grid-template-columns:1fr;text-align:center;padding-top:46px;padding-bottom:56px}
+  .hero p.lead,.beneficios{margin-left:auto;margin-right:auto}
+  .beneficios{text-align:left}
+  .visual{min-height:auto;order:2}
+  .flutua{display:none}
+  .desafio,.versoes{grid-template-columns:1fr}
+  .recursos{grid-template-columns:1fr 1fr}
+  .depos,.capturas{grid-template-columns:1fr}
+  .planos{grid-template-columns:1fr;max-width:460px}
+  .plano.top{order:-1}
+}
+@media(max-width:640px){
+  section.block{padding:58px 0}
+  .beneficios,.recursos,.incluido{grid-template-columns:1fr}
+  .hero .btn{width:100%}
+  .marca{padding:24px 20px}
+  .selo{letter-spacing:1.2px;font-size:10.5px;padding:8px 14px}
+  .barra-mobile{display:block}
+  body{padding-bottom:72px}
+}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="ico-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.13c-.24.68-1.42 1.3-1.95 1.35-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.82s.7-2 .95-2.27c.24-.27.53-.34.71-.34l.51.01c.16 0 .38-.06.6.46.24.55.79 1.9.86 2.04.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.71 1.17 1.52 1.9 1.05.93 1.93 1.22 2.2 1.36.27.14.43.11.59-.07.16-.18.68-.79.86-1.07.18-.27.36-.23.6-.14.25.09 1.57.74 1.84.88.27.14.45.2.52.32.07.11.07.66-.17 1.33z"/></symbol>
+</svg>
+
+<!-- SEÇÃO 1 — APRESENTAÇÃO -->
+<section class="hero">
+<div class="wrap">
+<div>
+<span class="selo"><i></i>LONGEV Avaliação Multifuncional</span>
+<h1>Sua avaliação mais organizada. <span>Sua prescrição mais estratégica.</span></h1>
+<p class="lead">Uma ferramenta digital desenvolvida para apoiar profissionais de Educação Física na organização das avaliações, no registro e na interpretação dos resultados e no planejamento do treinamento.</p>
+<ul class="beneficios">
+<li>Protocolos e testes</li>
+<li>Organização e registro de resultados</li>
+<li>Apoio à interpretação e à prescrição</li>
+<li>Vídeos explicativos</li>
+<li>Acesso pelo celular e computador</li>
+<li>Versões LONGEV 60+ e LONGEV Performance</li>
+</ul>
+<a class="btn teal" href="#" data-wa="conhecer"><svg><use href="#ico-wa"/></svg>Quero conhecer o LONGEV</a>
+<p class="apoio">Consulte os planos e conheça os recursos disponíveis pelo WhatsApp.</p>
+</div>
+
+<div class="visual" aria-hidden="true">
+<!-- Elemento gráfico ilustrativo (não é captura de tela do sistema).
+     Quando houver capturas reais, substitua este bloco por <img> do notebook/celular. -->
+<div class="orb"></div>
+<div class="marca">
+<div class="logo">LON<b>GEV</b></div>
+<div class="logo-sub">Avaliação Multifuncional</div>
+<div class="etapas">
+<div class="etapa"><div class="n">📋</div><div><b>Protocolos e testes</b><small>Procedimentos da versão contratada</small></div></div>
+<div class="etapa"><div class="n">🗂</div><div><b>Registro organizado</b><small>Resultados reunidos em um só lugar</small></div></div>
+<div class="etapa"><div class="n">📊</div><div><b>Apoio à interpretação</b><small>Subsídios para a análise profissional</small></div></div>
+<div class="etapa"><div class="n">🎯</div><div><b>Planejamento do treino</b><small>Decisões mais fundamentadas</small></div></div>
+</div>
+<div class="versoes-pill"><span class="v60">LONGEV 60+</span><span class="vperf">PERFORMANCE</span></div>
+</div>
+<div class="flutua f1">📱 Celular e computador</div>
+<div class="flutua f2">▶ Vídeos explicativos</div>
+</div>
+</div>
+</section>
+
+<!-- SEÇÃO 2 — DESAFIO -->
+<section class="block" id="desafio">
+<div class="wrap">
+<span class="tagline">O desafio do profissional</span>
+<h2 class="section-title">Avaliar é apenas o começo. <span>Saber utilizar as informações faz a diferença.</span></h2>
+<div class="desafio" style="margin-top:40px">
+<div>
+<p>Na rotina profissional, realizar avaliações, aplicar protocolos, registrar resultados e interpretar informações exige organização e método.</p>
+<p>Um processo estruturado pode facilitar o trabalho e contribuir para decisões mais fundamentadas no planejamento do treinamento.</p>
+<p>O LONGEV foi desenvolvido para apoiar essa rotina, reunindo recursos que auxiliam na organização das avaliações e no uso das informações obtidas.</p>
+</div>
+<div class="antes-depois">
+<div class="ad sem"><h4>Informações dispersas</h4><ul><li>Fichas em papel, planilhas e anotações soltas</li><li>Resultados difíceis de comparar ao longo do tempo</li><li>Dados que não chegam ao planejamento do treino</li></ul></div>
+<div class="ad com"><h4>Com o LONGEV</h4><ul><li>Protocolos e registros reunidos em um só lugar</li><li>Apoio à interpretação dos resultados</li><li>Informações a serviço da prescrição</li></ul></div>
+</div>
+</div>
+<p class="destaque">Menos informações dispersas. <span>Mais organização para trabalhar.</span></p>
+</div>
+</section>
+
+<!-- SEÇÃO 3 — RECURSOS -->
+<section class="block alt" id="recursos">
+<div class="wrap">
+<span class="tagline">Recursos do software</span>
+<h2 class="section-title">Recursos para acompanhar sua avaliação <span>do início ao planejamento</span></h2>
+<p class="section-sub">O LONGEV reúne recursos para apoiar diferentes etapas do processo de avaliação multifuncional, facilitando a organização das informações e o acesso aos materiais disponíveis no sistema.</p>
+<div class="recursos">
+<div class="recurso"><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3M9 11h6M9 15h4"/></svg></div><h3>Protocolos e testes</h3><p>Acesso aos procedimentos disponibilizados na versão contratada.</p></div>
+<div class="recurso"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><h3>Organização e registro</h3><p>Registre e organize as informações obtidas nas avaliações.</p></div>
+<div class="recurso"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Apoio à interpretação</h3><p>Recursos que auxiliam a análise profissional.</p></div>
+<div class="recurso"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div><h3>Apoio à prescrição</h3><p>Resultados como subsídios para planejar o treinamento.</p></div>
+<div class="recurso"><div class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg></div><h3>Vídeos explicativos</h3><p>Materiais sobre aplicação dos recursos e procedimentos.</p></div>
+<div class="recurso"><div class="ic"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div><h3>Relatórios e fichas</h3><p>Acesso aos materiais disponibilizados no sistema.</p></div>
+<div class="recurso"><div class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="14" height="10" rx="1.5"/><path d="M6 18h6"/><rect x="17" y="8" width="5" height="12" rx="1.2"/></svg></div><h3>Acesso digital</h3><p>Utilização pelo celular ou computador.</p></div>
+<div class="recurso cta"><h3>Quer ver na prática?</h3><p style="margin-bottom:14px">Fale com a equipe e conheça os recursos de cada versão.</p><a class="btn gold" href="#" data-wa="conhecer" style="padding:12px 16px;font-size:13px">Falar no WhatsApp</a></div>
+</div>
+</div>
+</section>
+
+<!-- SEÇÃO 4 — DUAS VERSÕES -->
+<section class="block" id="versoes">
+<div class="wrap">
+<span class="tagline">Duas versões</span>
+<h2 class="section-title">Um mesmo propósito. <span>Duas versões para diferentes públicos.</span></h2>
+<div class="versoes" style="margin-top:40px">
+<div class="versao v60">
+<div class="big">60+</div>
+<div class="rot">Versão</div>
+<h3>LONGEV 60+</h3>
+<div class="nomecompleto">Avaliação Multifuncional 60+</div>
+<p>Voltada aos profissionais que trabalham com pessoas com 60 anos ou mais e buscam avaliar capacidades funcionais relevantes para saúde, autonomia e longevidade.</p>
+<span class="publico">Pessoas com 60 anos ou mais</span>
+</div>
+<div class="versao vperf">
+<div class="big">PRO</div>
+<div class="rot">Versão</div>
+<h3>LONGEV Performance</h3>
+<div class="nomecompleto">Avaliação Multifuncional Performance</div>
+<p>Voltada aos profissionais que atendem adultos com menos de 60 anos e desejam organizar avaliações e acompanhar indicadores pertinentes ao planejamento do treinamento.</p>
+<span class="publico">Adultos com menos de 60 anos</span>
+</div>
+</div>
+<p class="fechamento">As duas versões fazem parte da assinatura do LONGEV Avaliação Multifuncional.</p>
+</div>
+</section>
+
+<!-- SEÇÃO 5 — DEMONSTRAÇÃO -->
+<section class="block alt" id="demonstracao">
+<div class="wrap">
+<span class="tagline">Demonstração</span>
+<h2 class="section-title">Veja o LONGEV <span>funcionando na prática</span></h2>
+<p class="section-sub">Conheça a plataforma, explore seus recursos e veja como o LONGEV pode fazer parte da sua rotina profissional.</p>
+<div class="demo-box">
+<div class="barra"><i></i><i></i><i></i></div>
+<div class="video" id="videoDemo">
+<div class="video-vazio">
+<div class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></div>
+<h3>Quer uma demonstração do LONGEV?</h3>
+<p>Fale com a nossa equipe pelo WhatsApp e veja o sistema funcionando, com os recursos de cada versão.</p>
+<a class="btn teal" href="#" data-wa="demo"><svg><use href="#ico-wa"/></svg>Quero uma demonstração</a>
+</div>
+</div>
+</div>
+<!-- Capturas reais do sistema (sem dados pessoais de alunos). Descomente e aponte para os arquivos quando estiverem prontos.
+<div class="capturas">
+  <img src="assets/img/captura-1.jpg" alt="Tela do LONGEV: protocolos" loading="lazy">
+  <img src="assets/img/captura-2.jpg" alt="Tela do LONGEV: registro de resultados" loading="lazy">
+  <img src="assets/img/captura-3.jpg" alt="Tela do LONGEV no celular" loading="lazy">
+</div>
+-->
+<div class="demo-cta"><a class="btn gold" href="#" data-wa="software">Quero conhecer o software</a></div>
+</div>
+</section>
+
+<!-- SEÇÃO 6 — DEPOIMENTOS (somente depoimentos reais e autorizados).
+     Para ativar: remova o atributo hidden e preencha os IDs dos vídeos do YouTube.
+<section class="block" id="depoimentos" hidden>
+<div class="wrap">
+<span class="tagline">Experiência de profissionais</span>
+<h2 class="section-title">Profissionais já <span>utilizam o LONGEV</span></h2>
+<p class="section-sub">Conhecer a experiência de quem utiliza uma ferramenta no dia a dia ajuda outros profissionais a entender como ela pode se encaixar em sua própria rotina.</p>
+<div class="depos">
+  <div class="depo"><div class="video"><iframe src="https://www.youtube.com/embed/ID_DO_VIDEO" title="Depoimento" loading="lazy" allowfullscreen></iframe></div><div class="info"><b>Nome do profissional</b><small>Cidade · Área de atuação</small></div></div>
+</div>
+</div>
+</section>
+-->
+
+<!-- SEÇÃO 7 — INCLUÍDO -->
+<section class="block" id="incluido">
+<div class="wrap">
+<span class="tagline">O que está incluído</span>
+<h2 class="section-title">Tudo o que você precisa para <span>organizar seu processo de avaliação</span></h2>
+<div class="incluido" style="margin-top:36px">
+<div class="wide">Acesso às versões LONGEV 60+ e LONGEV Performance</div>
+<div>Protocolos e testes disponibilizados no software</div>
+<div>Organização e registro de resultados</div>
+<div>Apoio à interpretação dos resultados e à prescrição</div>
+<div>Vídeos explicativos</div>
+<div>Relatórios e fichas disponíveis no sistema</div>
+<div>Acesso pelo celular e computador</div>
+</div>
+</div>
+</section>
+
+<!-- SEÇÃO 8 — PLANOS -->
+<section class="block alt" id="planos">
+<div class="wrap">
+<span class="tagline">Planos e investimento</span>
+<h2 class="section-title">Escolha o plano que <span>faz sentido para você</span></h2>
+<p class="section-sub">Os dois planos dão acesso às versões LONGEV 60+ e LONGEV Performance.</p>
+<div class="planos">
+<div class="plano">
+<div class="nome">Plano mensal</div>
+<div class="preco"><small>R$</small><strong>89,90</strong><em>/mês</em></div>
+<div class="equiv">Pagamento mensal</div>
+<ul>
+<li>Acesso às versões LONGEV 60+ e LONGEV Performance</li>
+<li>Protocolos, registros, relatórios e fichas</li>
+<li>Vídeos explicativos</li>
+<li>Acesso pelo celular e computador</li>
+</ul>
+<a class="btn ghost full" href="#" data-wa="mensal">Quero contratar o plano mensal</a>
+</div>
+<div class="plano top">
+<span class="tag">★ Melhor custo-benefício</span>
+<div class="nome">Plano anual</div>
+<div class="preco"><small>R$</small><strong>838,80</strong><em>/ano</em></div>
+<div class="equiv">Equivalente a R$ 69,90 por mês</div>
+<span class="eco">Economia de R$ 240,00 em relação a 12 mensalidades de R$ 89,90</span>
+<ul>
+<li>Acesso às versões LONGEV 60+ e LONGEV Performance</li>
+<li>Protocolos, registros, relatórios e fichas</li>
+<li>Vídeos explicativos</li>
+<li>Acesso pelo celular e computador</li>
+</ul>
+<a class="btn gold full" href="#" data-wa="anual">Quero contratar o plano anual</a>
+</div>
+</div>
+<p class="nota-planos">Condições de pagamento, renovação e cancelamento são informadas pela nossa equipe no momento da contratação.</p>
+</div>
+</section>
+
+<!-- SEÇÃO 9 — CHAMADA FINAL -->
+<section class="final">
+<div class="wrap">
+<span class="tagline">LONGEV Avaliação Multifuncional</span>
+<h2 class="section-title">Sua avaliação pode ser mais organizada. <span>Sua atuação, mais estratégica.</span></h2>
+<p class="section-sub">Conheça o LONGEV Avaliação Multifuncional e descubra como seus recursos podem apoiar a organização das avaliações e o planejamento do treinamento. Escolha o plano que faz sentido para você e converse com nossa equipe.</p>
+<a class="btn teal" href="#" data-wa="final"><svg><use href="#ico-wa"/></svg>Falar com a equipe pelo WhatsApp</a>
+<p class="lembrete">O LONGEV é uma ferramenta de apoio à organização do processo de avaliação, à interpretação das informações e ao planejamento do treinamento. Ele não substitui a análise e a decisão do profissional.</p>
+</div>
+</section>
+
+<div class="rodape-longev">
+<div class="wrap">
+<div class="logo">LON<b>GEV</b></div>
+<p>Avaliação Multifuncional · Versões LONGEV 60+ e LONGEV Performance</p>
+<p>Atendimento: <a href="#" data-wa="final" style="color:#7FE3D8">WhatsApp (14) 99811-2025</a></p>
+</div>
+</div>
+
+<div class="barra-mobile" id="barraMobile">
+<a class="btn teal" href="#" data-wa="conhecer"><svg><use href="#ico-wa"/></svg>Quero conhecer o LONGEV</a>
+</div>
+
+<div id="site-footer"></div>
+<script src="/assets/js/loader.js" defer></script>
+<script>
+(function(){
+  const WHATS = '5514998112025';
+  // ID do vídeo demonstrativo no YouTube. Deixe vazio enquanto não houver vídeo real.
+  const VIDEO_DEMO_YOUTUBE = '';
+
+  const BASE = 'Olá! Quero conhecer o LONGEV Avaliação Multifuncional';
+  const MSGS = {
+    conhecer: BASE + ' e saber mais sobre os planos mensal e anual, incluindo as versões LONGEV 60+ e LONGEV Performance.',
+    software: BASE + ' e ver o software funcionando.',
+    demo:     BASE + '. Gostaria de agendar uma demonstração.',
+    mensal:   BASE + '. Quero contratar o PLANO MENSAL (R$ 89,90/mês).',
+    anual:    BASE + '. Quero contratar o PLANO ANUAL (R$ 838,80/ano).',
+    final:    BASE + ' e saber mais sobre os planos mensal e anual, incluindo as versões LONGEV 60+ e LONGEV Performance.'
+  };
+  document.querySelectorAll('[data-wa]').forEach(a => {
+    a.href = 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent(MSGS[a.dataset.wa] || MSGS.conhecer);
+    a.target = '_blank'; a.rel = 'noopener';
+  });
+
+  if(VIDEO_DEMO_YOUTUBE){
+    document.getElementById('videoDemo').innerHTML =
+      '<iframe src="https://www.youtube.com/embed/' + VIDEO_DEMO_YOUTUBE + '?rel=0" title="Demonstração do LONGEV" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+  }
+
+  const barra = document.getElementById('barraMobile');
+  new IntersectionObserver(([en]) => barra.classList.toggle('on', !en.isIntersecting)).observe(document.querySelector('.hero'));
+})();
+</script>
+</body>
+</html>

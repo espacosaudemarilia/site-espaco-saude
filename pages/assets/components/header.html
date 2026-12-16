@@ -1,0 +1,113 @@
+<header class="site-header">
+  <nav class="site-menu">
+    <a href="/">Home</a>
+    <a href="/institucional">Institucional</a>
+    <a href="/revistas">Conteúdos</a>
+    <a href="/eventos">Eventos</a>
+    <a href="/revistas/8-edicao/">Revista Espaço Saúde</a>
+    <a href="/area-profissional">Área do Profissional Espaço Saúde</a>
+    <a href="/longev/" class="menu-destaque">LONGEV</a>
+  </nav>
+</header>
+
+
+<script>
+(function(){
+  'use strict';
+
+  const PREFIX = 'espacoSaudeAutosave:v1:';
+  const EXCLUDED_TYPES = new Set(['password','file','submit','button','reset','image','hidden']);
+  const selector = 'input, textarea, select';
+  const pageKey = (location.origin || '') + location.pathname;
+  let saveTimer = null;
+
+  function controlKey(el, index){
+    return el.name || el.id || el.getAttribute('data-autosave-key') || ('campo_' + index);
+  }
+
+  function storageKey(scope){
+    const id = scope.id || scope.getAttribute('name') || scope.getAttribute('data-autosave-form') || Array.prototype.indexOf.call(document.forms, scope);
+    return PREFIX + pageKey + ':form:' + id;
+  }
+
+  function shouldUse(el){
+    if(!el || el.disabled) return false;
+    const type = (el.type || '').toLowerCase();
+    if(EXCLUDED_TYPES.has(type)) return false;
+    if(el.hasAttribute('data-no-autosave')) return false;
+    return true;
+  }
+
+  function getControls(scope){
+    return Array.from(scope.querySelectorAll(selector)).filter(shouldUse);
+  }
+
+  function readScope(scope){
+    const data = {};
+    getControls(scope).forEach((el, index) => {
+      const key = controlKey(el, index);
+      const type = (el.type || '').toLowerCase();
+      if(type === 'checkbox') data[key] = !!el.checked;
+      else if(type === 'radio') { if(el.checked) data[key] = el.value; }
+      else data[key] = el.value;
+    });
+    return data;
+  }
+
+  function writeScope(scope, data){
+    if(!data || typeof data !== 'object') return;
+    getControls(scope).forEach((el, index) => {
+      const key = controlKey(el, index);
+      if(!(key in data)) return;
+      const type = (el.type || '').toLowerCase();
+      if(type === 'checkbox') el.checked = !!data[key];
+      else if(type === 'radio') el.checked = (el.value === data[key]);
+      else el.value = data[key];
+      el.dispatchEvent(new Event('change', { bubbles:true }));
+    });
+  }
+
+  function saveScope(scope){
+    try { localStorage.setItem(storageKey(scope), JSON.stringify(readScope(scope))); } catch(e) {}
+  }
+
+  function restoreScope(scope){
+    try {
+      const raw = localStorage.getItem(storageKey(scope));
+      if(raw) writeScope(scope, JSON.parse(raw));
+    } catch(e) {}
+  }
+
+  function scheduleSave(scope){
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => saveScope(scope), 250);
+  }
+
+  function bindScope(scope){
+    if(!scope || scope.dataset.autosaveReady === '1') return;
+    scope.dataset.autosaveReady = '1';
+    restoreScope(scope);
+    scope.addEventListener('input', () => scheduleSave(scope), true);
+    scope.addEventListener('change', () => scheduleSave(scope), true);
+  }
+
+  function init(){
+    const forms = Array.from(document.querySelectorAll('form'));
+    if(forms.length){ forms.forEach(bindScope); }
+    else if(document.querySelector(selector)){ bindScope(document.body); }
+  }
+
+  window.clearAutoSavedForm = function(scope){
+    try { localStorage.removeItem(storageKey(scope || document.querySelector('form') || document.body)); } catch(e) {}
+  };
+
+  document.addEventListener('DOMContentLoaded', init);
+  window.addEventListener('pageshow', init);
+  window.addEventListener('beforeunload', () => {
+    Array.from(document.querySelectorAll('form')).forEach(saveScope);
+    if(!document.querySelector('form') && document.querySelector(selector)) saveScope(document.body);
+  });
+  new MutationObserver(init).observe(document.documentElement, { childList:true, subtree:true });
+})();
+</script>
+

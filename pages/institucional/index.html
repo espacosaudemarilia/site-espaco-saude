@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Estúdio Funcional Espaço Saúde — Portal</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter',system-ui,sans-serif;background:#FAFAFC;color:#090B26;}
+.page{display:none;}
+.page.active{display:block;}
+.nav-link{cursor:pointer;transition:color 0.2s;padding:12px;display:inline-block;border-bottom:2px solid transparent;}
+.nav-link:hover{color:#8B2BE2;}
+.fade-in{animation:fadeIn 0.4s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+.hero-bg{background-image:linear-gradient(to right,rgba(27,16,69,0.97) 30%,rgba(27,16,69,0.75) 60%,rgba(4,8,22,0.35) 100%),url('assets/img/img-435bec476b35.jpg');background-size:cover;background-position:center;}
+.institucional-bg{background-image:linear-gradient(rgba(27,16,69,0.88),rgba(27,16,69,0.80)),url('assets/img/img-04041b9c46a1.jpg');background-size:cover;background-position:center;}
+a{color:inherit;}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.5;transform:scale(1.3);}}
+@media(max-width:768px){
+  .desktop-only{display:none!important;}
+  nav{gap:8px!important;font-size:12px!important;}
+}
+</style>
+<link rel="stylesheet" href="/assets/css/menu.css">
+
+<style id="mobile-performance-optimizations">
+@media (max-width: 900px){
+  section:not(:first-of-type), .card, article{content-visibility:auto;contain-intrinsic-size:1px 800px;}
+  img{max-width:100%;height:auto;}
+}
+</style>
+<style>
+.card-hub{background:white;border-radius:24px;border:1px solid #ede9fe;box-shadow:0 4px 16px rgba(139,43,226,0.07);padding:36px 28px;text-decoration:none;display:flex;flex-direction:column;align-items:flex-start;gap:16px;transition:transform 0.2s,box-shadow 0.2s;color:#090B26;}
+.card-hub:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(139,43,226,0.18);}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+
+<section class="institucional-bg" style="min-height:300px;display:flex;align-items:center;">
+<div style="max-width:1280px;margin:0 auto;padding:80px 32px;">
+<h1 style="font-size:clamp(28px,4vw,48px);font-weight:900;color:white;">Sobre o Espaço Saúde</h1>
+<p style="margin-top:16px;max-width:640px;font-size:18px;color:rgba(255,255,255,0.8);line-height:1.7;">Conheça a história, missão e valores que guiam nosso trabalho na transformação de vidas através do movimento e bem-estar.</p>
+<div style="margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;max-width:760px;">
+<a class="card-hub" href="#estudio" style="background:rgba(255,255,255,0.98);">
+<div style="display:inline-flex;align-items:center;justify-content:center;width:60px;height:60px;border-radius:16px;background:rgba(139,43,226,0.1);">
+<svg fill="none" stroke="#8B2BE2" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="width:32px;height:32px;" viewbox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
+</div>
+<h2 style="font-size:22px;font-weight:900;color:#1B1045;">Espaço Saúde</h2>
+<p style="color:#64748b;font-size:15px;line-height:1.7;">Conheça o estúdio: missão, visão, valores e por que escolher o Espaço Saúde.</p>
+<span style="margin-top:auto;display:inline-flex;align-items:center;font-weight:900;color:#8B2BE2;">Conhecer o estúdio →</span>
+</a>
+<a class="card-hub" href="/escolinha/" style="background:rgba(255,255,255,0.98);">
+<div style="display:inline-flex;align-items:center;justify-content:center;width:60px;height:60px;border-radius:16px;background:rgba(22,199,110,0.12);">
+<svg fill="none" stroke="#16C76E" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="width:32px;height:32px;" viewbox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"></path><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"></path></svg>
+</div>
+<h2 style="font-size:22px;font-weight:900;color:#1B1045;">Escolinha Espaço Saúde</h2>
+<p style="color:#64748b;font-size:15px;line-height:1.7;">Atividades e desenvolvimento para as crianças na Escolinha Espaço Saúde.</p>
+<span style="margin-top:auto;display:inline-flex;align-items:center;font-weight:900;color:#16C76E;">Acessar a Escolinha →</span>
+</a>
+</div>
+</div>
+</section>
+<!-- Missão / Visão / Propósito - cards -->
+<section id="estudio" style="padding:64px 32px;">
+<div style="max-width:1280px;margin:0 auto;">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;">
+<!-- Missão -->
+<div style="background:white;border-radius:20px;border:1px solid #ede9fe;box-shadow:0 2px 16px rgba(139,43,226,0.07);padding:32px;">
+<div style="display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:rgba(139,43,226,0.08);margin-bottom:20px;"><svg fill="none" stroke="#8B2BE2" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" style="width:36px;height:36px;" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></div>
+<h3 style="font-size:20px;font-weight:900;color:#1B1045;margin-bottom:12px;">Missão</h3>
+<p style="color:#64748b;line-height:1.75;font-size:15px;">Oferecer uma experiência integrada de saúde e bem-estar, unindo exercícios, estética e terapias em um único espaço, com atendimento humanizado e acompanhamento profissional que gera resultados reais na vida de cada pessoa.</p>
+</div>
+<!-- Visão -->
+<div style="background:white;border-radius:20px;border:1px solid #ede9fe;box-shadow:0 2px 16px rgba(139,43,226,0.07);padding:32px;">
+<div style="display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:rgba(139,43,226,0.08);margin-bottom:20px;"><svg fill="none" stroke="#8B2BE2" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" style="width:36px;height:36px;" viewbox="0 0 24 24"><path d="M12 3l1.7 4.3L18 9l-4.3 1.7L12 15l-1.7-4.3L6 9l4.3-1.7z"></path><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"></path><path d="M5 14l.8 2.2L8 17l-2.2.8L5 20l-.8-2.2L2 17l2.2-.8z"></path></svg></div>
+<h3 style="font-size:20px;font-weight:900;color:#1B1045;margin-bottom:12px;">Visão</h3>
+<p style="color:#64748b;line-height:1.75;font-size:15px;">Ser referência em Marília como o espaço mais completo de saúde e qualidade de vida, reconhecido pela excelência dos profissionais, pela abordagem integrada e pelo cuidado genuíno com cada pessoa.</p>
+</div>
+<!-- Propósito -->
+<div style="background:white;border-radius:20px;border:1px solid #ede9fe;box-shadow:0 2px 16px rgba(139,43,226,0.07);padding:32px;">
+<div style="display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:rgba(139,43,226,0.08);margin-bottom:20px;"><svg fill="none" stroke="#8B2BE2" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" style="width:36px;height:36px;" viewbox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"></path></svg></div>
+<h3 style="font-size:20px;font-weight:900;color:#1B1045;margin-bottom:12px;">Propósito</h3>
+<p style="color:#64748b;line-height:1.75;font-size:15px;">Transformar o jeito das pessoas viverem com saúde, sendo o lugar onde elas começam a se cuidar de verdade.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Nossos Valores -->
+<section style="background:#F7F3EC;padding:64px 32px;">
+<div style="max-width:1280px;margin:0 auto;">
+<h2 style="font-size:clamp(22px,3vw,34px);font-weight:900;color:#1B1045;margin-bottom:32px;">Nossos Valores</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;">
+<div style="background:white;border-radius:16px;border:1px solid #ede9fe;box-shadow:0 2px 8px rgba(0,0,0,0.05);padding:24px;text-align:center;">
+<h4 style="font-size:15px;font-weight:900;color:#1B1045;margin-bottom:8px;">Humanização</h4>
+<p style="font-size:13px;color:#64748b;line-height:1.5;">Cada pessoa é única e merece atenção individualizada</p>
+</div>
+<div style="background:white;border-radius:16px;border:1px solid #ede9fe;box-shadow:0 2px 8px rgba(0,0,0,0.05);padding:24px;text-align:center;">
+<h4 style="font-size:15px;font-weight:900;color:#1B1045;margin-bottom:8px;">Excelência</h4>
+<p style="font-size:13px;color:#64748b;line-height:1.5;">Profissionais qualificados e estrutura de qualidade</p>
+</div>
+<div style="background:white;border-radius:16px;border:1px solid #ede9fe;box-shadow:0 2px 8px rgba(0,0,0,0.05);padding:24px;text-align:center;">
+<h4 style="font-size:15px;font-weight:900;color:#1B1045;margin-bottom:8px;">Integração</h4>
+<p style="font-size:13px;color:#64748b;line-height:1.5;">Corpo e mente cuidados juntos, com metodologia completa</p>
+</div>
+<div style="background:white;border-radius:16px;border:1px solid #ede9fe;box-shadow:0 2px 8px rgba(0,0,0,0.05);padding:24px;text-align:center;">
+<h4 style="font-size:15px;font-weight:900;color:#1B1045;margin-bottom:8px;">Resultado</h4>
+<p style="font-size:13px;color:#64748b;line-height:1.5;">Compromisso real com a transformação de quem nos escolhe</p>
+</div>
+<div style="background:white;border-radius:16px;border:1px solid #ede9fe;box-shadow:0 2px 8px rgba(0,0,0,0.05);padding:24px;text-align:center;">
+<h4 style="font-size:15px;font-weight:900;color:#1B1045;margin-bottom:8px;">Acolhimento</h4>
+<p style="font-size:13px;color:#64748b;line-height:1.5;">Ambiente seguro, confortável e feito para você</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Por que escolher -->
+<section style="padding:64px 32px;">
+<div style="max-width:1280px;margin:0 auto;">
+<h2 style="text-align:center;font-size:clamp(22px,3vw,34px);font-weight:900;color:#1B1045;margin-bottom:48px;">Por que escolher o Espaço Saúde?</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px;">
+<div style="background:#faf8ff;border-radius:16px;border:1px solid #ede9fe;padding:28px;">
+<svg fill="none" stroke="#8B2BE2" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="width:32px;height:32px;" viewbox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
+<h3 style="margin-top:16px;font-size:17px;font-weight:900;color:#1B1045;">Integração completa em um único espaço</h3>
+<p style="margin-top:10px;font-size:14px;color:#64748b;line-height:1.65;">No Espaço Saúde, você não precisa sair correndo de um lugar para o outro. Tudo que você precisa para cuidar da saúde — treino, estética, terapias e acompanhamento profissional — está aqui, integrado e pensado para você.</p>
+</div>
+<div style="background:#faf8ff;border-radius:16px;border:1px solid #ede9fe;padding:28px;">
+<svg fill="none" stroke="#8B2BE2" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="width:32px;height:32px;" viewbox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+<h3 style="margin-top:16px;font-size:17px;font-weight:900;color:#1B1045;">Humanização e atenção personalizada</h3>
+<p style="margin-top:10px;font-size:14px;color:#64748b;line-height:1.65;">Aqui você não é um número. Cada pessoa é única, e cada uma recebe um atendimento que respeita sua história, seu corpo, seu ritmo e seus objetivos. Nossa equipe está treinada para te conhecer de verdade e montar um caminho que faça sentido para VOCÊ.</p>
+</div>
+<div style="background:#faf8ff;border-radius:16px;border:1px solid #ede9fe;padding:28px;">
+<svg fill="none" stroke="#8B2BE2" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="width:32px;height:32px;" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+<h3 style="margin-top:16px;font-size:17px;font-weight:900;color:#1B1045;">Profissionais que sabem o que estão fazendo</h3>
+<p style="margin-top:10px;font-size:14px;color:#64748b;line-height:1.65;">Excelência não é uma palavra bonita pra gente — é o jeito que trabalhamos todo dia. Nossos profissionais são qualificados, atualizados e comprometidos com resultados reais. Você não recebe dica de influencer. Você recebe orientação de quem estudou e sabe o que funciona.</p>
+</div>
+<div style="background:#faf8ff;border-radius:16px;border:1px solid #ede9fe;padding:28px;">
+<svg fill="none" stroke="#8B2BE2" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="width:32px;height:32px;" viewbox="0 0 24 24"><path d="M6.5 6.5l11 11"></path><path d="M21 14l-7 7"></path><path d="M3 10l7-7"></path><path d="M18 11l-7 7"></path><path d="M13 6L6 13"></path></svg>
+<h3 style="margin-top:16px;font-size:17px;font-weight:900;color:#1B1045;">Resultados que você realmente sente</h3>
+<p style="margin-top:10px;font-size:14px;color:#64748b;line-height:1.65;">No Espaço Saúde, o compromisso é com sua transformação — não com vender pacotes que você vai abandonar. A gente trabalha para que você chegue nos seus objetivos e, mais importante, que você MANTENHA esses resultados no longo prazo.</p>
+</div>
+<div style="background:#faf8ff;border-radius:16px;border:1px solid #ede9fe;padding:28px;">
+<svg fill="none" stroke="#8B2BE2" stroke-width="2" style="width:32px;height:32px;" viewbox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+<h3 style="margin-top:16px;font-size:17px;font-weight:900;color:#1B1045;">Um ambiente feito para você se cuidar</h3>
+<p style="margin-top:10px;font-size:14px;color:#64748b;line-height:1.65;">Aqui é acolhedor, confortável e seguro. A gente sabe que começar a se cuidar é coragem, e por isso criamos um espaço onde você se sente bem, respeitado e parte de uma comunidade que caminha junto. Você não está sozinho nessa jornada.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Fernanda Gimenes - foto grande + texto completo -->
+<section style="background:#F7F3EC;padding:72px 32px;">
+<div style="max-width:1280px;margin:0 auto;">
+<h2 style="font-size:clamp(22px,3vw,34px);font-weight:900;color:#1B1045;margin-bottom:48px;text-align:center;">Quem é Fernanda Gimenes</h2>
+<div style="display:grid;grid-template-columns:1fr 2fr;gap:56px;align-items:start;">
+<!-- Foto grande -->
+<div>
+<div style="border-radius:24px;overflow:hidden;box-shadow:0 16px 48px rgba(0,0,0,0.18);aspect-ratio:1/1;max-width:420px;">
+<img alt="Fernanda Gimenes" src="assets/img/img-78428b7b2dbe.jpg" style="width:100%;height:100%;object-fit:cover;object-position:center top;"/ loading="lazy" decoding="async">
+</div>
+<div style="margin-top:20px;background:white;border-radius:16px;padding:20px;border:1px solid #ede9fe;">
+<p style="font-size:16px;font-weight:900;color:#1B1045;">Fernanda Gimenes</p>
+<p style="font-size:13px;color:#8B2BE2;font-weight:600;margin-top:4px;">Fundadora · Educação Física</p>
+</div>
+</div>
+<!-- Texto completo -->
+<div style="color:#475569;line-height:1.85;font-size:15.5px;">
+<p>Nasci em Tupi Paulista, filha de pai e mãe simples, ao lado de duas irmãs incríveis que sempre fizeram parte da minha base. Cresci entendendo o valor do trabalho, da união e da força que existe dentro das pessoas quando elas acreditam em si mesmas.</p>
+<p style="margin-top:18px;">O esporte transformou a minha vida. Foi através do futebol que consegui estudar, me formar e enxergar um propósito muito maior: usar o movimento para transformar a vida de outras pessoas também. A Educação Física nunca foi apenas uma profissão pra mim. Sempre foi missão.</p>
+<p style="margin-top:18px;">A vida me trouxe para Marília, cidade que me acolheu e onde construí minha família, minha história e também o sonho do Espaço Saúde. Aqui me casei, formei minha família e tive a alegria de construir, ao lado de tantas pessoas, um projeto que hoje impacta vidas diariamente.</p>
+<p style="margin-top:18px;">Antes de chegar ao Espaço Saúde como ele é hoje, eu passei por uma academia no modelo convencional. Foi uma experiência que me ensinou muito, mas que também confirmou aquilo que eu sentia no coração: minha vocação nunca foi trabalhar com números ou volume de alunos. Sempre foi cuidar de pessoas de verdade.</p>
+<p style="margin-top:18px;">O desejo de criar algo diferente nasceu há mais de 10 anos, quando eu atendia alunos em domicílio, principalmente pessoas da melhor idade. Talvez pela minha formação e especialização em grupos de risco, fui sendo direcionada naturalmente para um trabalho com foco em longevidade, saúde e qualidade de vida. E quanto mais eu vivia essa realidade, mais eu buscava me aperfeiçoar para entregar um cuidado verdadeiro e humano.</p>
+<p style="margin-top:18px;">O primeiro estúdio surgiu em uma sala pequena, dentro de uma clínica de estética, onde eu alugava apenas um espaço para atender. Na época, levava meu nome. Mas, com o tempo, entendi que o propósito era muito maior do que uma marca pessoal. Eu queria criar um lugar de acolhimento, integração e transformação. Foi então que nasceu o Estúdio Funcional Espaço Saúde.</p>
+<p style="margin-top:18px;">E foi ali que começou a surgir algo diferente: um espaço multidisciplinar, humano e pensado para cuidar das pessoas de forma única. Um lugar onde cada aluno é visto além do treino. Onde respeitamos histórias, objetivos, expectativas e o motivo que fez cada pessoa chegar até nós.</p>
+<p style="margin-top:18px;">Eu acredito no poder do movimento, mas também acredito no poder da escuta, da integração entre profissionais e do cuidado genuíno. Cada pessoa que chega até nós carrega sonhos, metas, inseguranças e o desejo de viver melhor. E nosso compromisso é fazer com que ela se sinta pertencente, respeitada e capaz.</p>
+<p style="margin-top:18px;font-weight:700;color:#1B1045;">E é por isso que o Espaço Saúde é o que é hoje: um espaço onde a gente não trabalha apenas o corpo. A gente trabalha autoestima, confiança, autonomia e qualidade de vida. Aqui, não se trata apenas de treinar. Se trata de viver melhor. Esse é o nosso compromisso com você.</p>
+</div>
+</div>
+</div>
+</section>
+<footer style="background:#070617;padding:40px 32px;color:white;">
+<div style="max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;">
+<div>
+<p style="font-size:20px;font-weight:900;">Estúdio Funcional Espaço Saúde</p>
+<p style="margin-top:8px;font-size:14px;color:rgba(255,255,255,0.6);">Rua Sete de Setembro, 796 — Marília/SP</p>
+<p style="margin-top:4px;font-size:14px;color:rgba(255,255,255,0.6);">14 99811-2025</p>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px;">
+<button onclick="abrirWhatsApp()" style="display:flex;align-items:center;justify-content:center;height:48px;width:48px;border-radius:50%;background:#16C76E;color:white;border:none;cursor:pointer;" title="WhatsApp"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="width:20px;height:20px;" viewbox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></button>
+<a href="https://www.instagram.com/espacosaudemarilia/" style="display:flex;align-items:center;justify-content:center;height:48px;width:48px;border-radius:50%;background:#E84B8A;color:white;text-decoration:none;" target="_blank" title="Instagram"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="width:20px;height:20px;" viewbox="0 0 24 24"><rect height="18" rx="5" width="18" x="3" y="3"></rect><circle cx="12" cy="12" r="4"></circle><path d="M17.5 6.5h.01"></path></svg></a>
+<a href="https://youtube.com/@espacosaudemarilia4133?si=LVwmpjufQ-9rm76E" style="display:flex;align-items:center;justify-content:center;height:48px;width:48px;border-radius:50%;background:#FF0000;color:white;text-decoration:none;padding:13px;" target="_blank" title="YouTube"><svg fill="currentColor" style="width:100%;height:100%;" viewbox="0 0 24 24"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.54 3.5 12 3.5 12 3.5s-7.54 0-9.38.55A3.02 3.02 0 0 0 .5 6.19C0 8.04 0 12 0 12s0 3.96.5 5.81a3.02 3.02 0 0 0 2.12 2.14C4.46 20.5 12 20.5 12 20.5s7.54 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14C24 15.96 24 12 24 12s0-3.96-.5-5.81zM9.75 15.52V8.48L15.84 12l-6.09 3.52z"></path></svg></a>
+</div>
+</div>
+</footer>
+
+</main>
+<script>
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => {
+    p.classList.remove('active');
+  });
+  const page = document.getElementById('page-' + id);
+  if (page) {
+    page.classList.add('active');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+  // update nav
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.style.color = '';
+    link.style.borderBottomColor = 'transparent';
+  });
+  const activeNav = document.getElementById('nav-' + id);
+  if (activeNav) {
+    activeNav.style.color = '#8B2BE2';
+    activeNav.style.borderBottom = '2px solid #8B2BE2';
+  }
+}
+
+function abrirWhatsApp() {
+  const numero = '5514998112025';
+  const msg = encodeURIComponent('Olá! Gostaria de saber mais sobre o Espaço Saúde.');
+  window.open('https://wa.me/' + numero + '?text=' + msg, '_blank');
+}
+
+function toggleAccordion(id) {
+  const content = document.getElementById('acc-' + id);
+  const arrow = document.getElementById('arrow-' + id);
+  if (content.style.display === 'none' || !content.style.display) {
+    content.style.display = 'block';
+    arrow.style.transform = 'rotate(180deg)';
+  } else {
+    content.style.display = 'none';
+    arrow.style.transform = 'rotate(0deg)';
+  }
+}
+
+function toggleArtigo(id) {
+  const full = document.getElementById('full-' + id);
+  const preview = document.getElementById('preview-' + id);
+  const icon = document.getElementById('icon-' + id);
+  const btnText = document.getElementById('btntext-' + id);
+  if (!full) return;
+  const isOpen = full.style.display === 'block';
+  if (isOpen) {
+    full.style.display = 'none';
+    if (preview) preview.style.display = 'block';
+    if (icon) icon.style.transform = 'rotate(0deg)';
+    if (btnText) btnText.textContent = 'Ler artigo completo';
+  } else {
+    full.style.display = 'block';
+    if (preview) preview.style.display = 'none';
+    if (icon) icon.style.transform = 'rotate(180deg)';
+    if (btnText) btnText.textContent = 'Recolher';
+  }
+}
+
+// Init
+document.addEventListener('DOMContentLoaded', function() {
+  showPage('home');
+});
+
+</script>
+<script src="/assets/js/loader.js" defer></script>
+
+<script>
+(function(){
+  'use strict';
+
+  const PREFIX = 'espacoSaudeAutosave:v1:';
+  const EXCLUDED_TYPES = new Set(['password','file','submit','button','reset','image','hidden']);
+  const selector = 'input, textarea, select';
+  const pageKey = (location.origin || '') + location.pathname;
+  let saveTimer = null;
+
+  function controlKey(el, index){
+    return el.name || el.id || el.getAttribute('data-autosave-key') || ('campo_' + index);
+  }
+
+  function storageKey(scope){
+    const id = scope.id || scope.getAttribute('name') || scope.getAttribute('data-autosave-form') || Array.prototype.indexOf.call(document.forms, scope);
+    return PREFIX + pageKey + ':form:' + id;
+  }
+
+  function shouldUse(el){
+    if(!el || el.disabled) return false;
+    const type = (el.type || '').toLowerCase();
+    if(EXCLUDED_TYPES.has(type)) return false;
+    if(el.hasAttribute('data-no-autosave')) return false;
+    return true;
+  }
+
+  function getControls(scope){
+    return Array.from(scope.querySelectorAll(selector)).filter(shouldUse);
+  }
+
+  function readScope(scope){
+    const data = {};
+    getControls(scope).forEach((el, index) => {
+      const key = controlKey(el, index);
+      const type = (el.type || '').toLowerCase();
+      if(type === 'checkbox') data[key] = !!el.checked;
+      else if(type === 'radio') { if(el.checked) data[key] = el.value; }
+      else data[key] = el.value;
+    });
+    return data;
+  }
+
+  function writeScope(scope, data){
+    if(!data || typeof data !== 'object') return;
+    getControls(scope).forEach((el, index) => {
+      const key = controlKey(el, index);
+      if(!(key in data)) return;
+      const type = (el.type || '').toLowerCase();
+      if(type === 'checkbox') el.checked = !!data[key];
+      else if(type === 'radio') el.checked = (el.value === data[key]);
+      else el.value = data[key];
+      el.dispatchEvent(new Event('change', { bubbles:true }));
+    });
+  }
+
+  function saveScope(scope){
+    try { localStorage.setItem(storageKey(scope), JSON.stringify(readScope(scope))); } catch(e) {}
+  }
+
+  function restoreScope(scope){
+    try {
+      const raw = localStorage.getItem(storageKey(scope));
+      if(raw) writeScope(scope, JSON.parse(raw));
+    } catch(e) {}
+  }
+
+  function scheduleSave(scope){
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => saveScope(scope), 250);
+  }
+
+  function bindScope(scope){
+    if(!scope || scope.dataset.autosaveReady === '1') return;
+    scope.dataset.autosaveReady = '1';
+    restoreScope(scope);
+    scope.addEventListener('input', () => scheduleSave(scope), true);
+    scope.addEventListener('change', () => scheduleSave(scope), true);
+  }
+
+  function init(){
+    const forms = Array.from(document.querySelectorAll('form'));
+    if(forms.length){ forms.forEach(bindScope); }
+    else if(document.querySelector(selector)){ bindScope(document.body); }
+  }
+
+  window.clearAutoSavedForm = function(scope){
+    try { localStorage.removeItem(storageKey(scope || document.querySelector('form') || document.body)); } catch(e) {}
+  };
+
+  document.addEventListener('DOMContentLoaded', init);
+  window.addEventListener('pageshow', init);
+  window.addEventListener('beforeunload', () => {
+    Array.from(document.querySelectorAll('form')).forEach(saveScope);
+    if(!document.querySelector('form') && document.querySelector(selector)) saveScope(document.body);
+  });
+  new MutationObserver(init).observe(document.documentElement, { childList:true, subtree:true });
+})();
+</script>
+
+</body>
+</html>

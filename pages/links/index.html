@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Links | Estúdio Funcional Espaço Saúde</title>
+<meta name="description" content="Todos os links do Estúdio Funcional Espaço Saúde em um só lugar: site, WhatsApp, Instagram, Revista Espaço Saúde e LONGEV.">
+<meta property="og:title" content="Espaço Saúde — Links">
+<meta property="og:description" content="Site, WhatsApp, Instagram, Revista e LONGEV em um só lugar.">
+<meta property="og:image" content="/assets/img/banner-revista-8.jpg">
+<meta name="theme-color" content="#071A17">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#071A17}
+body{font-family:Poppins,Arial,sans-serif;color:#EEF6F3;min-height:100vh;line-height:1.5;
+  background:radial-gradient(700px 420px at 50% -10%,rgba(233,196,106,.18),transparent),
+             radial-gradient(600px 500px at 100% 100%,rgba(78,168,222,.14),transparent),
+             linear-gradient(180deg,#0A2620 0%,#071A17 55%,#06121A 100%);background-attachment:fixed}
+a{text-decoration:none;color:inherit}
+.pagina{max-width:560px;margin:0 auto;padding:44px 18px calc(36px + env(safe-area-inset-bottom))}
+
+/* TOPO */
+.topo{text-align:center;margin-bottom:30px}
+.topo .logo{width:150px;height:150px;object-fit:cover;border-radius:50%;display:block;margin:0 auto 14px;border:3px solid #E9C46A;box-shadow:0 0 0 6px rgba(233,196,106,.15),0 14px 34px rgba(0,0,0,.45)}
+.topo h1{font-family:Montserrat;font-weight:900;font-size:13px;letter-spacing:3px;text-transform:uppercase;color:#E9C46A}
+.topo p{font-size:14px;color:#A9C6BE;margin-top:4px}
+
+/* BLOCOS */
+.bloco{border-radius:24px;padding:22px 16px 16px;margin-bottom:22px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.035);backdrop-filter:blur(6px)}
+.bloco-titulo{display:flex;align-items:center;justify-content:center;gap:10px;font-family:Montserrat;font-weight:900;font-size:12px;letter-spacing:2.4px;text-transform:uppercase;margin-bottom:16px}
+.bloco-titulo::before,.bloco-titulo::after{content:"";height:1px;flex:1;max-width:70px;background:currentColor;opacity:.4}
+.b1 .bloco-titulo{color:#E9C46A}
+.b2{background:linear-gradient(170deg,rgba(78,168,222,.12),rgba(46,196,182,.05));border-color:rgba(78,168,222,.35)}
+.b2 .bloco-titulo{color:#8CC8F0}
+.b2 .marca-longev{display:block;width:150px;height:auto;margin:-2px auto 16px}
+.lista{display:grid;gap:12px}
+
+/* BOTÕES */
+.link{--c:#E9C46A;--t:#1F1600;
+  position:relative;display:flex;align-items:center;gap:14px;padding:12px 16px 12px 12px;border-radius:18px;
+  background:rgba(7,26,23,.75);border:1.5px solid rgba(255,255,255,.12);overflow:hidden;
+  transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s}
+.link::before{content:"";position:absolute;inset:0;background:var(--c);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.8,.2,1);z-index:0}
+.link>*{position:relative;z-index:1;transition:color .25s}
+.link .ic{flex-shrink:0;width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:var(--c);color:var(--t);transition:transform .35s cubic-bezier(.3,1.6,.5,1),background .25s}
+.link .ic svg{width:26px;height:26px}
+.link .txt{flex:1;min-width:0}
+.link b{display:block;font-family:Montserrat;font-weight:800;font-size:16px;color:#fff;line-height:1.25}
+.link small{display:block;font-size:12.5px;color:#A9C6BE;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.link .seta{font-size:20px;font-weight:700;color:var(--c);transition:transform .25s,color .25s}
+
+.l-site{--c:#E9C46A;--t:#2A1C00}
+.l-whats{--c:#25D366;--t:#04210F}
+.l-insta{--c:#E1306C;--t:#fff}
+.l-insta .ic{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}
+.l-capa{--c:#FFC94D;--t:#2B1600}
+.l-sist{--c:#4FD8C9;--t:#032621}
+
+/* Revista: botão com imagem */
+.l-revista{--c:#E9C46A;--t:#2A1C00;flex-direction:column;align-items:stretch;padding:0;gap:0}
+.l-revista .capa{height:150px;background:url('/assets/img/banner-revista-8.jpg') center 35%/cover;position:relative}
+.l-revista .capa::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(7,26,23,.9))}
+.l-revista .capa span{position:absolute;left:12px;top:12px;z-index:1;font-family:Montserrat;font-weight:900;font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;background:#E9C46A;color:#2A1C00;border-radius:999px;padding:5px 10px}
+.l-revista .linha{display:flex;align-items:center;gap:14px;padding:12px 16px 12px 12px}
+
+/* Destaque LONGEV */
+.l-capa{border-color:rgba(255,201,77,.5)}
+.l-capa .tag{display:inline-block;font-family:Montserrat;font-weight:900;font-size:9.5px;letter-spacing:1px;text-transform:uppercase;background:#FFC94D;color:#2B1600;border-radius:999px;padding:2px 8px;margin-bottom:3px}
+.l-capa:hover .tag{background:#2B1600;color:#FFC94D}
+
+/* Interação: preenche com a cor e sobe em relevo */
+@media(hover:hover){
+  .link:hover{transform:translateY(-4px) scale(1.02);border-color:var(--c);box-shadow:0 16px 34px rgba(0,0,0,.4),0 0 26px -6px var(--c)}
+  .link:hover::before{transform:scaleX(1)}
+  .link:hover b,.link:hover small,.link:hover .seta{color:var(--t)}
+  .link:hover .ic{transform:scale(1.1) rotate(-8deg);background:rgba(255,255,255,.92);color:#111}
+  .link:hover .seta{transform:translateX(5px)}
+  .l-revista:hover::before{transform:scaleX(0)}
+  .l-revista:hover .linha{background:var(--c)}
+  .l-revista:hover .capa{filter:brightness(1.1)}
+  .l-insta:hover .ic svg{color:#E1306C}
+}
+.link:active{transform:scale(.97)}
+.link:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+
+@media(prefers-reduced-motion:reduce){.link,.link *,.link::before{transition:none!important}}
+
+.rodape{text-align:center;font-size:12px;color:#6F8F86;margin-top:26px}
+.rodape a{color:#A9C6BE}
+</style>
+</head>
+<body>
+<main class="pagina">
+
+<header class="topo">
+<img class="logo" src="assets/logo-espaco-saude-white.webp" alt="Estúdio Funcional Espaço Saúde" width="400" height="400">
+<h1>Estúdio Funcional</h1>
+<p>Marília · SP</p>
+</header>
+
+<!-- BLOCO 1: Espaço Saúde -->
+<section class="bloco b1" aria-label="Espaço Saúde">
+<div class="bloco-titulo">Espaço Saúde</div>
+<div class="lista">
+
+<a class="link l-site" href="https://www.espacosaudemarilia.com.br">
+<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></span>
+<span class="txt"><b>Site Espaço Saúde</b><small>espacosaudemarilia.com.br</small></span>
+<span class="seta">→</span>
+</a>
+
+<a class="link l-whats" href="https://wa.me/5514998112025" target="_blank" rel="noopener">
+<span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.13c-.24.68-1.42 1.3-1.95 1.35-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.82s.7-2 .95-2.27c.24-.27.53-.34.71-.34l.51.01c.16 0 .38-.06.6.46.24.55.79 1.9.86 2.04.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.71 1.17 1.52 1.9 1.05.93 1.93 1.22 2.2 1.36.27.14.43.11.59-.07.16-.18.68-.79.86-1.07.18-.27.36-.23.6-.14.25.09 1.57.74 1.84.88.27.14.45.2.52.32.07.11.07.66-.17 1.33z"/></svg></span>
+<span class="txt"><b>WhatsApp</b><small>(14) 99811-2025</small></span>
+<span class="seta">→</span>
+</a>
+
+<a class="link l-insta" href="https://www.instagram.com/espacosaudemarilia/" target="_blank" rel="noopener">
+<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r=".9" fill="currentColor" stroke="none"/></svg></span>
+<span class="txt"><b>Instagram Espaço Saúde</b><small>@espacosaudemarilia</small></span>
+<span class="seta">→</span>
+</a>
+
+<a class="link l-revista" href="https://www.espacosaudemarilia.com.br/revistas/8-edicao/">
+<span class="capa"><span>Nova edição</span></span>
+<span class="linha">
+<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg></span>
+<span class="txt"><b>Revista Espaço Saúde</b><small>8ª edição · Out · Nov · Dez 2026</small></span>
+<span class="seta">→</span>
+</span>
+</a>
+
+</div>
+</section>
+
+<!-- BLOCO 2: LONGEV -->
+<section class="bloco b2" aria-label="LONGEV">
+<img class="marca-longev" src="assets/logo-longev-white.webp" alt="LONGEV" width="300" height="200">
+<div class="lista">
+
+<a class="link l-capa" href="https://www.espacosaudemarilia.com.br/longev/capacitacao/">
+<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5M22 10v6"/></svg></span>
+<span class="txt"><span class="tag">Inscrições abertas</span><b>Capacitação LONGEV 2027</b><small>Com o Prof. Dr. Mauro Guiselini</small></span>
+<span class="seta">→</span>
+</a>
+
+<a class="link l-sist" href="https://www.espacosaudemarilia.com.br/longev/sistema/">
+<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 13V10M11 13V8M15 13v-2"/></svg></span>
+<span class="txt"><b>Sistema LONGEV</b><small>Avaliação Multifuncional 60+ e Performance</small></span>
+<span class="seta">→</span>
+</a>
+
+</div>
+</section>
+
+<p class="rodape">© Estúdio Funcional Espaço Saúde · <a href="https://www.espacosaudemarilia.com.br">espacosaudemarilia.com.br</a></p>
+</main>
+
+</body>
+</html>

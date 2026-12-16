@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Estúdio Funcional Espaço Saúde — Portal</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter',system-ui,sans-serif;background:#FAFAFC;color:#090B26;}
+.page{display:none;}
+.page.active{display:block;}
+.nav-link{cursor:pointer;transition:color 0.2s;padding:12px;display:inline-block;border-bottom:2px solid transparent;}
+.nav-link:hover{color:#8B2BE2;}
+.fade-in{animation:fadeIn 0.4s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+.hero-bg{background-image:linear-gradient(to right,rgba(27,16,69,0.97) 30%,rgba(27,16,69,0.75) 60%,rgba(4,8,22,0.35) 100%),url('assets/img/img-435bec476b35.jpg');background-size:cover;background-position:center;}
+.institucional-bg{background-image:linear-gradient(rgba(27,16,69,0.88),rgba(27,16,69,0.80)),url('assets/img/img-04041b9c46a1.jpg');background-size:cover;background-position:center;}
+a{color:inherit;}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.5;transform:scale(1.3);}}
+@media(max-width:768px){
+  .desktop-only{display:none!important;}
+  nav{gap:8px!important;font-size:12px!important;}
+}
+</style>
+<link href="/assets/css/menu.css" rel="stylesheet"/><link href="/assets/css/footer.css" rel="stylesheet"/>
+<style id="mobile-performance-optimizations">
+@media (max-width: 900px){
+  section:not(:first-of-type), .card, article{content-visibility:auto;contain-intrinsic-size:1px 800px;}
+  img{max-width:100%;height:auto;}
+}
+</style>
+<style>
+.card-hub{background:white;border-radius:24px;border:1px solid #ede9fe;box-shadow:0 4px 16px rgba(139,43,226,0.07);padding:36px 28px;text-decoration:none;display:flex;flex-direction:column;align-items:flex-start;gap:16px;transition:transform 0.2s,box-shadow 0.2s;color:#090B26;}
+.card-hub:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(139,43,226,0.18);}
+</style>
+</head>
+<body><div id="site-header"></div>
+<section style="background:linear-gradient(135deg,#1B1045,#2D1B69);min-height:260px;display:flex;align-items:center;">
+<div style="max-width:1280px;margin:0 auto;padding:80px 32px;">
+<h1 style="font-size:clamp(28px,4vw,48px);font-weight:900;color:white;">Conteúdos Espaço Saúde</h1>
+<p style="margin-top:16px;max-width:640px;font-size:18px;color:rgba(255,255,255,0.8);line-height:1.7;">Revistas e artigos em um só lugar — leia online, baixe o PDF ou explore nossos artigos exclusivos.</p>
+</div>
+</section>
+<!-- BANNER DE LANÇAMENTO — 8ª EDIÇÃO -->
+<section style="padding:48px 32px 0;background:#FAFAFC;">
+<div style="max-width:1280px;margin:0 auto;">
+<a href="/revistas/8-edicao/" aria-label="Ler a 8ª edição da Revista Espaço Saúde" style="position:relative;display:block;border-radius:20px;overflow:hidden;box-shadow:0 20px 50px rgba(27,16,69,0.22);text-decoration:none;">
+<div style="position:absolute;top:20px;left:20px;z-index:2;background:#8B2BE2;color:white;font-size:12px;font-weight:900;letter-spacing:0.08em;padding:8px 18px;border-radius:999px;box-shadow:0 6px 16px rgba(139,43,226,0.4);">LANÇAMENTO OUTUBRO</div>
+<img alt="Revista Espaço Saúde — Edição 008, outubro a dezembro de 2026" src="assets/img/banner-revista-8.jpg" style="width:100%;aspect-ratio:1.91/1;object-fit:cover;display:block;" fetchpriority="high" decoding="async">
+</a>
+</div>
+</section>
+<section style="padding:64px 32px;">
+<div style="max-width:1280px;margin:0 auto;">
+<!-- Hub de conteúdos: 4 cards -->
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;margin-bottom:48px;">
+
+<a class="card-hub" href="#edicoes">
+<div style="display:inline-flex;align-items:center;justify-content:center;width:60px;height:60px;border-radius:16px;background:rgba(139,43,226,0.1);">
+<svg fill="none" stroke="#8B2BE2" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="width:32px;height:32px;" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+</div>
+<h2 style="font-size:20px;font-weight:900;color:#1B1045;">Revistas</h2>
+<p style="color:#64748b;font-size:14px;line-height:1.7;">Todas as edições da Revista Espaço Saúde para ler online.</p>
+<span style="margin-top:auto;display:inline-flex;align-items:center;font-weight:900;color:#8B2BE2;">Ver edições →</span>
+</a>
+
+<a class="card-hub" href="/artigos/">
+<div style="display:inline-flex;align-items:center;justify-content:center;width:60px;height:60px;border-radius:16px;background:rgba(22,199,110,0.12);">
+<svg fill="none" stroke="#16C76E" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="width:32px;height:32px;" viewbox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="M16 13H8"></path><path d="M16 17H8"></path><path d="M10 9H8"></path></svg>
+</div>
+<h2 style="font-size:20px;font-weight:900;color:#1B1045;">Artigos</h2>
+<p style="color:#64748b;font-size:14px;line-height:1.7;">Artigos exclusivos dos nossos profissionais sobre saúde e treino.</p>
+<span style="margin-top:auto;display:inline-flex;align-items:center;font-weight:900;color:#16C76E;">Ler artigos →</span>
+</a>
+
+<a class="card-hub" href="https://youtube.com/@espacosaudemarilia4133?si=LVwmpjufQ-9rm76E" target="_blank">
+<div style="display:inline-flex;align-items:center;justify-content:center;width:60px;height:60px;border-radius:16px;background:rgba(255,0,0,0.1);">
+<svg fill="#FF0000" style="width:32px;height:32px;" viewbox="0 0 24 24"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.54 3.5 12 3.5 12 3.5s-7.54 0-9.38.55A3.02 3.02 0 0 0 .5 6.19C0 8.04 0 12 0 12s0 3.96.5 5.81a3.02 3.02 0 0 0 2.12 2.14C4.46 20.5 12 20.5 12 20.5s7.54 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14C24 15.96 24 12 24 12s0-3.96-.5-5.81zM9.75 15.52V8.48L15.84 12l-6.09 3.52z"></path></svg>
+</div>
+<h2 style="font-size:20px;font-weight:900;color:#1B1045;">YouTube</h2>
+<p style="color:#64748b;font-size:14px;line-height:1.7;">Conteúdos em vídeo sobre saúde, bem-estar e qualidade de vida.</p>
+<span style="margin-top:auto;display:inline-flex;align-items:center;font-weight:900;color:#FF0000;">Ver canal →</span>
+</a>
+
+<a class="card-hub" href="https://www.instagram.com/espacosaudemarilia/" target="_blank">
+<div style="display:inline-flex;align-items:center;justify-content:center;width:60px;height:60px;border-radius:16px;background:linear-gradient(135deg,rgba(232,75,138,0.14),rgba(139,43,226,0.14));">
+<svg fill="none" stroke="#E84B8A" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="width:32px;height:32px;" viewbox="0 0 24 24"><rect height="18" rx="5" width="18" x="3" y="3"></rect><circle cx="12" cy="12" r="4"></circle><path d="M17.5 6.5h.01"></path></svg>
+</div>
+<h2 style="font-size:20px;font-weight:900;color:#1B1045;">Instagram</h2>
+<p style="color:#64748b;font-size:14px;line-height:1.7;">Acompanhe o dia a dia do estúdio, dicas rápidas e novidades.</p>
+<span style="margin-top:auto;display:inline-flex;align-items:center;font-weight:900;color:#E84B8A;">Seguir →</span>
+</a>
+
+</div>
+<!-- Grid de edições -->
+<h2 id="edicoes" style="font-size:22px;font-weight:900;color:#1B1045;margin-bottom:28px;">Todas as edições</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:24px;">
+<!-- 8ª edição -->
+<div style="background:white;border-radius:20px;border:2px solid #8B2BE2;box-shadow:0 4px 20px rgba(139,43,226,0.15);overflow:hidden;display:flex;flex-direction:column;position:relative;">
+<div style="position:absolute;top:10px;left:10px;z-index:2;background:#8B2BE2;color:white;font-size:10px;font-weight:700;padding:3px 9px;border-radius:999px;">NOVA</div>
+<a href="/revistas/8-edicao/" style="display:block;overflow:hidden;background:#1a1530;height:240px;text-decoration:none;">
+<img alt="Capa da 8ª edição da Revista Espaço Saúde" onmouseout="this.style.transform=''" onmouseover="this.style.transform='scale(1.04)'" src="assets/img/capa-8-edicao.jpg" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform 0.35s;" loading="lazy" decoding="async">
+</a>
+<div style="padding:18px;flex:1;display:flex;flex-direction:column;gap:12px;">
+<div>
+<h3 style="font-size:15px;font-weight:900;color:#1B1045;">Revista Espaço Saúde</h3>
+<p style="font-size:12px;color:#8B2BE2;font-weight:600;margin-top:3px;">8ª Edição · OUT-DEZ/2026</p>
+</div>
+<a href="/revistas/8-edicao/" style="border-radius:10px;padding:10px 8px;font-size:12px;font-weight:700;background:#8B2BE2;color:white;display:flex;align-items:center;justify-content:center;gap:5px;text-decoration:none;margin-top:auto;">
+<svg fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px;flex-shrink:0;" viewbox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              Ler online
+            </a>
+</div>
+</div>
+<!-- 7ª edição -->
+<div style="background:white;border-radius:20px;border:2px solid #8B2BE2;box-shadow:0 4px 20px rgba(139,43,226,0.15);overflow:hidden;display:flex;flex-direction:column;position:relative;">
+<a href="/revistas/7-edicao/" style="display:block;overflow:hidden;background:#1a1530;height:240px;text-decoration:none;">
+<img alt="7ª edição" onmouseout="this.style.transform=''" onmouseover="this.style.transform='scale(1.04)'" src="assets/img/capa-7-edicao.jpg" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform 0.35s;" loading="lazy" decoding="async">
+</a>
+<div style="padding:18px;flex:1;display:flex;flex-direction:column;gap:12px;">
+<div>
+<h3 style="font-size:15px;font-weight:900;color:#1B1045;">Revista Espaço Saúde</h3>
+<p style="font-size:12px;color:#8B2BE2;font-weight:600;margin-top:3px;">7ª Edição · AGO-SET/2026</p>
+</div>
+<a href="/revistas/7-edicao/" style="border-radius:10px;padding:10px 8px;font-size:12px;font-weight:700;background:#8B2BE2;color:white;display:flex;align-items:center;justify-content:center;gap:5px;text-decoration:none;margin-top:auto;">
+<svg fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px;flex-shrink:0;" viewbox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              Ler online
+            </a>
+</div>
+</div>
+<!-- 6ª edição com capa real -->
+<div style="background:white;border-radius:20px;border:2px solid #8B2BE2;box-shadow:0 4px 20px rgba(139,43,226,0.15);overflow:hidden;display:flex;flex-direction:column;position:relative;">
+
+<a href="https://www.espacosaudemarilia.com.br/revistas/6-edicao" style="display:block;overflow:hidden;background:#1a1530;height:240px;text-decoration:none;" target="_blank">
+<img alt="Capa 6ª edição" onmouseout="this.style.transform=''" onmouseover="this.style.transform='scale(1.04)'" src="assets/img/img-de4308118e50.jpg" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform 0.35s;"/ loading="lazy" decoding="async">
+</a>
+<div style="padding:18px;flex:1;display:flex;flex-direction:column;gap:12px;">
+<div>
+<h3 style="font-size:15px;font-weight:900;color:#1B1045;">Revista Espaço Saúde</h3>
+<p style="font-size:12px;color:#8B2BE2;font-weight:600;margin-top:3px;">6ª Edição · JUN/2026</p>
+</div>
+<a href="https://www.espacosaudemarilia.com.br/revistas/6-edicao" style="border-radius:10px;padding:10px 8px;font-size:12px;font-weight:700;background:#8B2BE2;color:white;display:flex;align-items:center;justify-content:center;gap:5px;text-decoration:none;margin-top:auto;" target="_blank">
+<svg fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px;flex-shrink:0;" viewbox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              Ler online
+            </a>
+</div>
+</div>
+<div onmouseout="this.style.transform='';this.style.boxShadow='0 4px 16px rgba(139,43,226,0.07)'" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 32px rgba(139,43,226,0.18)'" style="background:white;border-radius:20px;border:1px solid #ede9fe;box-shadow:0 4px 16px rgba(139,43,226,0.07);overflow:hidden;display:flex;flex-direction:column;transition:transform 0.2s,box-shadow 0.2s;">
+<!-- Capa real do PDF -->
+<div onclick="window.open('https://sites.google.com/view/espacosaudemarilia123/ed1?authuser=0','_blank')" style="cursor:pointer;position:relative;overflow:hidden;background:#1a1530;height:240px;">
+<img alt="Capa 1ª Edição" onmouseout="this.style.transform=''" onmouseover="this.style.transform='scale(1.04)'" src="assets/img/img-8b3bd7a3b501.jpg" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform 0.35s;"/ loading="lazy" decoding="async">
+<div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(15,12,30,0.65) 0%,transparent 50%);pointer-events:none;"></div>
+<div style="position:absolute;top:10px;left:10px;">
+<span style="background:rgba(139,43,226,0.9);color:white;font-size:10px;font-weight:700;padding:3px 10px;border-radius:999px;backdrop-filter:blur(4px);">1ª Edição</span>
+</div>
+<div style="position:absolute;bottom:10px;right:10px;">
+<span style="background:rgba(0,0,0,0.55);color:white;font-size:10px;padding:3px 8px;border-radius:8px;backdrop-filter:blur(4px);">16 págs.</span>
+</div>
+<div onmouseout="this.style.opacity='0'" onmouseover="this.style.opacity='1'" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.2s;background:rgba(139,43,226,0.15);">
+<div style="background:rgba(139,43,226,0.9);border-radius:50%;width:52px;height:52px;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px);">
+<svg fill="none" stroke="white" stroke-width="2" style="width:22px;height:22px;" viewbox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+</div>
+</div>
+</div>
+<!-- Info + botões -->
+<div style="padding:18px;flex:1;display:flex;flex-direction:column;gap:12px;">
+<div>
+<h3 style="font-size:15px;font-weight:900;color:#1B1045;">Revista Espaço Saúde</h3>
+<p style="font-size:12px;color:#8B2BE2;font-weight:600;margin-top:3px;">1ª Edição · 16 páginas</p>
+</div>
+<div style="display:flex;gap:8px;margin-top:auto;">
+<a href="https://sites.google.com/view/espacosaudemarilia123/ed1?authuser=0" style="flex:1;border-radius:10px;padding:10px 8px;font-size:12px;font-weight:700;background:#8B2BE2;color:white;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;text-decoration:none;" target="_blank">
+<svg fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px;flex-shrink:0;" viewbox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                Acesse aqui
+              </a>
+<a href="https://drive.google.com/drive/folders/19l3wxOC-iY_SgFeM3fX1vsJh20RdLI5n?usp=sharing" style="flex:1;border-radius:10px;padding:10px 8px;font-size:12px;font-weight:700;background:white;color:#8B2BE2;border:2px solid #8B2BE2;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;text-decoration:none;" target="_blank">
+<svg fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px;flex-shrink:0;" viewbox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="M7 10l5 5 5-5"></path><path d="M12 15V3"></path></svg>
+                Baixar PDF
+              </a>
+</div>
+</div>
+</div>
+<div onmouseout="this.style.transform='';this.style.boxShadow='0 4px 16px rgba(139,43,226,0.07)'" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 32px rgba(139,43,226,0.18)'" style="background:white;border-radius:20px;border:1px solid #ede9fe;box-shadow:0 4px 16px rgba(139,43,226,0.07);overflow:hidden;display:flex;flex-direction:column;transition:transform 0.2s,box-shadow 0.2s;">
+<!-- Capa real do PDF -->
+<div onclick="window.open('revista2.html','_blank')" style="cursor:pointer;position:relative;overflow:hidden;background:#1a1530;height:240px;">
+<img alt="Capa 2ª Edição" onmouseout="this.style.transform=''" onmouseover="this.style.transform='scale(1.04)'" src="assets/img/img-251f14d94c5b.jpg" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform 0.35s;"/ loading="lazy" decoding="async">
+<div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(15,12,30,0.65) 0%,transparent 50%);pointer-events:none;"></div>
+<div style="position:absolute;top:10px;left:10px;">
+<span style="background:rgba(139,43,226,0.9);color:white;font-size:10px;font-weight:700;padding:3px 10px;border-radius:999px;backdrop-filter:blur(4px);">2ª Edição</span>
+</div>
+<div style="position:absolute;bottom:10px;right:10px;">
+<span style="background:rgba(0,0,0,0.55);color:white;font-size:10px;padding:3px 8px;border-radius:8px;backdrop-filter:blur(4px);">20 págs.</span>
+</div>
+<div onmouseout="this.style.opacity='0'" onmouseover="this.style.opacity='1'" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.2s;background:rgba(139,43,226,0.15);">
+<div style="background:rgba(139,43,226,0.9);border-radius:50%;width:52px;height:52px;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px);">
+<svg fill="none" stroke="white" stroke-width="2" style="width:22px;height:22px;" viewbox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+</div>
+</div>
+</div>
+<!-- Info + botões -->
+<div style="padding:18px;flex:1;display:flex;flex-direction:column;gap:12px;">
+<div>
+<h3 style="font-size:15px;font-weight:900;color:#1B1045;">Revista Espaço Saúde</h3>
+<p style="font-size:12px;color:#8B2BE2;font-weight:600;margin-top:3px;">2ª Edição · 20 páginas</p>
+</div>
+<div style="display:flex;gap:8px;margin-top:auto;">
+<a href="revista2.html" style="flex:1;border-radius:10px;padding:10px 8px;font-size:12px;font-weight:700;background:#8B2BE2;color:white;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;text-decoration:none;" target="_blank">
+<svg fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px;flex-shrink:0;" viewbox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                Ler online
+              </a>
+<a href="revista2.pdf" style="flex:1;border-radius:10px;padding:10px 8px;font-size:12px;font-weight:700;background:white;color:#8B2BE2;border:2px solid #8B2BE2;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;text-decoration:none;" target="_blank">
+<svg fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px;flex-shrink:0;" viewbox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="M7 10l5 5 5-5"></path><path d="M12 15V3"></path></svg>
+                Baixar PDF
+              </a>
+</div>
+</div>
+</div>
+<div onmouseout="this.style.transform='';this.style.boxShadow='0 4px 16px rgba(139,43,226,0.07)'" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 32px rgba(139,43,226,0.18)'" style="background:white;border-radius:20px;border:1px solid #ede9fe;box-shadow:0 4px 16px rgba(139,43,226,0.07);overflow:hidden;display:flex;flex-direction:column;transition:transform 0.2s,box-shadow 0.2s;">
+<!-- Capa real do PDF -->
+<div onclick="window.open('revista3.html','_blank')" style="cursor:pointer;position:relative;overflow:hidden;background:#1a1530;height:240px;">
+<img alt="Capa 3ª Edição" onmouseout="this.style.transform=''" onmouseover="this.style.transform='scale(1.04)'" src="assets/img/img-b099c868bcd6.jpg" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform 0.35s;"/ loading="lazy" decoding="async">
+<div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(15,12,30,0.65) 0%,transparent 50%);pointer-events:none;"></div>
+<div style="position:absolute;top:10px;left:10px;">
+<span style="background:rgba(139,43,226,0.9);color:white;font-size:10px;font-weight:700;padding:3px 10px;border-radius:999px;backdrop-filter:blur(4px);">3ª Edição</span>
+</div>
+<div style="position:absolute;bottom:10px;right:10px;">
+<span style="background:rgba(0,0,0,0.55);color:white;font-size:10px;padding:3px 8px;border-radius:8px;backdrop-filter:blur(4px);">23 págs.</span>
+</div>
+<div onmouseout="this.style.opacity='0'" onmouseover="this.style.opacity='1'" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.2s;background:rgba(139,43,226,0.15);">
+<div style="background:rgba(139,43,226,0.9);border-radius:50%;width:52px;height:52px;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px);">
+<svg fill="none" stroke="white" stroke-width="2" style="width:22px;height:22px;" viewbox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+</div>
+</div>
+</div>
+<!-- Info + botões -->
+<div style="padding:18px;flex:1;display:flex;flex-direction:column;gap:12px;">
+<div>
+<h3 style="font-size:15px;font-weight:900;color:#1B1045;">Revista Espaço Saúde</h3>
+<p style="font-size:12px;color:#8B2BE2;font-weight:600;margin-top:3px;">3ª Edição · 23 páginas</p>
+</div>
+<div style="display:flex;gap:8px;margin-top:auto;">
+<a href="revista3.html" style="flex:1;border-radius:10px;padding:10px 8px;font-size:12px;font-weight:700;background:#8B2BE2;color:white;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;text-decoration:none;" target="_blank">
+<svg fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px;flex-shrink:0;" viewbox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                Ler online
+              </a>
+<a href="revista3.pdf" style="flex:1;border-radius:10px;padding:10px 8px;font-size:12px;font-weight:700;background:white;color:#8B2BE2;border:2px solid #8B2BE2;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;text-decoration:none;" target="_blank">
+<svg fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px;flex-shrink:0;" viewbox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="M7 10l5 5 5-5"></path><path d="M12 15V3"></path></svg>
+                Baixar PDF
+              </a>
+</div>
+</div>
+</div>
+<div onmouseout="this.style.transform='';this.style.boxShadow='0 4px 16px rgba(139,43,226,0.07)'" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 32px rgba(139,43,226,0.18)'" style="background:white;border-radius:20px;border:1px solid #ede9fe;box-shadow:0 4px 16px rgba(139,43,226,0.07);overflow:hidden;display:flex;flex-direction:column;transition:transform 0.2s,box-shadow 0.2s;">
+<!-- Capa real do PDF -->
+<div onclick="window.open('revista4.html','_blank')" style="cursor:pointer;position:relative;overflow:hidden;background:#1a1530;height:240px;">
+<img alt="Capa 4ª Edição" onmouseout="this.style.transform=''" onmouseover="this.style.transform='scale(1.04)'" src="assets/img/img-0238112c3306.jpg" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform 0.35s;"/ loading="lazy" decoding="async">
+<div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(15,12,30,0.65) 0%,transparent 50%);pointer-events:none;"></div>
+<div style="position:absolute;top:10px;left:10px;">
+<span style="background:rgba(139,43,226,0.9);color:white;font-size:10px;font-weight:700;padding:3px 10px;border-radius:999px;backdrop-filter:blur(4px);">4ª Edição</span>
+</div>
+<div style="position:absolute;bottom:10px;right:10px;">
+<span style="background:rgba(0,0,0,0.55);color:white;font-size:10px;padding:3px 8px;border-radius:8px;backdrop-filter:blur(4px);">30 págs.</span>
+</div>
+<div onmouseout="this.style.opacity='0'" onmouseover="this.style.opacity='1'" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.2s;background:rgba(139,43,226,0.15);">
+<div style="background:rgba(139,43,226,0.9);border-radius:50%;width:52px;height:52px;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px);">
+<svg fill="none" stroke="white" stroke-width="2" style="width:22px;height:22px;" viewbox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+</div>
+</div>
+</div>
+<!-- Info + botões -->
+<div style="padding:18px;flex:1;display:flex;flex-direction:column;gap:12px;">
+<div>
+<h3 style="font-size:15px;font-weight:900;color:#1B1045;">Revista Espaço Saúde</h3>
+<p style="font-size:12px;color:#8B2BE2;font-weight:600;margin-top:3px;">4ª Edição · 30 páginas</p>
+</div>
+<div style="display:flex;gap:8px;margin-top:auto;">
+<a href="revista4.html" style="flex:1;border-radius:10px;padding:10px 8px;font-size:12px;font-weight:700;background:#8B2BE2;color:white;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;text-decoration:none;" target="_blank">
+<svg fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px;flex-shrink:0;" viewbox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                Ler online
+              </a>
+<a href="revista4.pdf" style="flex:1;border-radius:10px;padding:10px 8px;font-size:12px;font-weight:700;background:white;color:#8B2BE2;border:2px solid #8B2BE2;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;text-decoration:none;" target="_blank">
+<svg fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px;flex-shrink:0;" viewbox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="M7 10l5 5 5-5"></path><path d="M12 15V3"></path></svg>
+                Baixar PDF
+              </a>
+</div>
+</div>
+</div>
+<div onmouseout="this.style.transform='';this.style.boxShadow='0 4px 16px rgba(139,43,226,0.07)'" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 32px rgba(139,43,226,0.18)'" style="background:white;border-radius:20px;border:1px solid #ede9fe;box-shadow:0 4px 16px rgba(139,43,226,0.07);overflow:hidden;display:flex;flex-direction:column;transition:transform 0.2s,box-shadow 0.2s;">
+<!-- Capa real do PDF -->
+<div onclick="window.open('revista5.html','_blank')" style="cursor:pointer;position:relative;overflow:hidden;background:#1a1530;height:240px;">
+<img alt="Capa 5ª Edição" onmouseout="this.style.transform=''" onmouseover="this.style.transform='scale(1.04)'" src="assets/img/img-b3ec41fa7f36.jpg" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform 0.35s;"/ loading="lazy" decoding="async">
+<div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(15,12,30,0.65) 0%,transparent 50%);pointer-events:none;"></div>
+<div style="position:absolute;top:10px;left:10px;">
+<span style="background:rgba(139,43,226,0.9);color:white;font-size:10px;font-weight:700;padding:3px 10px;border-radius:999px;backdrop-filter:blur(4px);">5ª Edição</span>
+</div>
+<div style="position:absolute;bottom:10px;right:10px;">
+<span style="background:rgba(0,0,0,0.55);color:white;font-size:10px;padding:3px 8px;border-radius:8px;backdrop-filter:blur(4px);">24 págs.</span>
+</div>
+<div onmouseout="this.style.opacity='0'" onmouseover="this.style.opacity='1'" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.2s;background:rgba(139,43,226,0.15);">
+<div style="background:rgba(139,43,226,0.9);border-radius:50%;width:52px;height:52px;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px);">
+<svg fill="none" stroke="white" stroke-width="2" style="width:22px;height:22px;" viewbox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+</div>
+</div>
+</div>
+<!-- Info + botões -->
+<div style="padding:18px;flex:1;display:flex;flex-direction:column;gap:12px;">
+<div>
+<h3 style="font-size:15px;font-weight:900;color:#1B1045;">Revista Espaço Saúde</h3>
+<p style="font-size:12px;color:#8B2BE2;font-weight:600;margin-top:3px;">5ª Edição · 24 páginas</p>
+</div>
+<div style="display:flex;gap:8px;margin-top:auto;">
+<a href="revista5.html" style="flex:1;border-radius:10px;padding:10px 8px;font-size:12px;font-weight:700;background:#8B2BE2;color:white;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;text-decoration:none;" target="_blank">
+<svg fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px;flex-shrink:0;" viewbox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                Ler online
+              </a>
+<a href="revista5.pdf" style="flex:1;border-radius:10px;padding:10px 8px;font-size:12px;font-weight:700;background:white;color:#8B2BE2;border:2px solid #8B2BE2;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;text-decoration:none;" target="_blank">
+<svg fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px;flex-shrink:0;" viewbox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="M7 10l5 5 5-5"></path><path d="M12 15V3"></path></svg>
+                Baixar PDF
+              </a>
+</div>
+</div>
+</div>
+</div>
+<!-- Nota -->
+<div style="margin-top:36px;background:#f8f5ff;border:1px solid #ede9fe;border-radius:16px;padding:18px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+<svg fill="none" stroke="#8B2BE2" stroke-width="2" style="width:20px;height:20px;flex-shrink:0;" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg>
+<p style="font-size:14px;color:#64748b;line-height:1.6;flex:1;"><strong style="color:#1B1045;">Ler online</strong> abre o leitor completo em uma nova aba — navegue pelas páginas e use as setas do teclado. <strong style="color:#1B1045;">Baixar PDF</strong> faz o download do arquivo para o seu dispositivo.</p>
+</div>
+</div>
+</section>
+  {FOOTER}
+
+
+<script>
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => {
+    p.classList.remove('active');
+  });
+  const page = document.getElementById('page-' + id);
+  if (page) {
+    page.classList.add('active');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+  // update nav
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.style.color = '';
+    link.style.borderBottomColor = 'transparent';
+  });
+  const activeNav = document.getElementById('nav-' + id);
+  if (activeNav) {
+    activeNav.style.color = '#8B2BE2';
+    activeNav.style.borderBottom = '2px solid #8B2BE2';
+  }
+}
+
+function abrirWhatsApp() {
+  const numero = '5514998112025';
+  const msg = encodeURIComponent('Olá! Gostaria de saber mais sobre o Espaço Saúde.');
+  window.open('https://wa.me/' + numero + '?text=' + msg, '_blank');
+}
+
+function toggleAccordion(id) {
+  const content = document.getElementById('acc-' + id);
+  const arrow = document.getElementById('arrow-' + id);
+  if (content.style.display === 'none' || !content.style.display) {
+    content.style.display = 'block';
+    arrow.style.transform = 'rotate(180deg)';
+  } else {
+    content.style.display = 'none';
+    arrow.style.transform = 'rotate(0deg)';
+  }
+}
+
+function toggleArtigo(id) {
+  const full = document.getElementById('full-' + id);
+  const preview = document.getElementById('preview-' + id);
+  const icon = document.getElementById('icon-' + id);
+  const btnText = document.getElementById('btntext-' + id);
+  if (!full) return;
+  const isOpen = full.style.display === 'block';
+  if (isOpen) {
+    full.style.display = 'none';
+    if (preview) preview.style.display = 'block';
+    if (icon) icon.style.transform = 'rotate(0deg)';
+    if (btnText) btnText.textContent = 'Ler artigo completo';
+  } else {
+    full.style.display = 'block';
+    if (preview) preview.style.display = 'none';
+    if (icon) icon.style.transform = 'rotate(180deg)';
+    if (btnText) btnText.textContent = 'Recolher';
+  }
+}
+
+// Init
+document.addEventListener('DOMContentLoaded', function() {
+  showPage('home');
+});
+
+</script>
+<div id="site-footer"></div><script src="/assets/js/loader.js" defer></script>
+<script>
+(function(){
+  'use strict';
+
+  const PREFIX = 'espacoSaudeAutosave:v1:';
+  const EXCLUDED_TYPES = new Set(['password','file','submit','button','reset','image','hidden']);
+  const selector = 'input, textarea, select';
+  const pageKey = (location.origin || '') + location.pathname;
+  let saveTimer = null;
+
+  function controlKey(el, index){
+    return el.name || el.id || el.getAttribute('data-autosave-key') || ('campo_' + index);
+  }
+
+  function storageKey(scope){
+    const id = scope.id || scope.getAttribute('name') || scope.getAttribute('data-autosave-form') || Array.prototype.indexOf.call(document.forms, scope);
+    return PREFIX + pageKey + ':form:' + id;
+  }
+
+  function shouldUse(el){
+    if(!el || el.disabled) return false;
+    const type = (el.type || '').toLowerCase();
+    if(EXCLUDED_TYPES.has(type)) return false;
+    if(el.hasAttribute('data-no-autosave')) return false;
+    return true;
+  }
+
+  function getControls(scope){
+    return Array.from(scope.querySelectorAll(selector)).filter(shouldUse);
+  }
+
+  function readScope(scope){
+    const data = {};
+    getControls(scope).forEach((el, index) => {
+      const key = controlKey(el, index);
+      const type = (el.type || '').toLowerCase();
+      if(type === 'checkbox') data[key] = !!el.checked;
+      else if(type === 'radio') { if(el.checked) data[key] = el.value; }
+      else data[key] = el.value;
+    });
+    return data;
+  }
+
+  function writeScope(scope, data){
+    if(!data || typeof data !== 'object') return;
+    getControls(scope).forEach((el, index) => {
+      const key = controlKey(el, index);
+      if(!(key in data)) return;
+      const type = (el.type || '').toLowerCase();
+      if(type === 'checkbox') el.checked = !!data[key];
+      else if(type === 'radio') el.checked = (el.value === data[key]);
+      else el.value = data[key];
+      el.dispatchEvent(new Event('change', { bubbles:true }));
+    });
+  }
+
+  function saveScope(scope){
+    try { localStorage.setItem(storageKey(scope), JSON.stringify(readScope(scope))); } catch(e) {}
+  }
+
+  function restoreScope(scope){
+    try {
+      const raw = localStorage.getItem(storageKey(scope));
+      if(raw) writeScope(scope, JSON.parse(raw));
+    } catch(e) {}
+  }
+
+  function scheduleSave(scope){
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => saveScope(scope), 250);
+  }
+
+  function bindScope(scope){
+    if(!scope || scope.dataset.autosaveReady === '1') return;
+    scope.dataset.autosaveReady = '1';
+    restoreScope(scope);
+    scope.addEventListener('input', () => scheduleSave(scope), true);
+    scope.addEventListener('change', () => scheduleSave(scope), true);
+  }
+
+  function init(){
+    const forms = Array.from(document.querySelectorAll('form'));
+    if(forms.length){ forms.forEach(bindScope); }
+    else if(document.querySelector(selector)){ bindScope(document.body); }
+  }
+
+  window.clearAutoSavedForm = function(scope){
+    try { localStorage.removeItem(storageKey(scope || document.querySelector('form') || document.body)); } catch(e) {}
+  };
+
+  document.addEventListener('DOMContentLoaded', init);
+  window.addEventListener('pageshow', init);
+  window.addEventListener('beforeunload', () => {
+    Array.from(document.querySelectorAll('form')).forEach(saveScope);
+    if(!document.querySelector('form') && document.querySelector(selector)) saveScope(document.body);
+  });
+  new MutationObserver(init).observe(document.documentElement, { childList:true, subtree:true });
+})();
+</script>
+
+</body>
+</html>

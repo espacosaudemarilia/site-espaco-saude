@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coquetel de Lançamento do Programa Longev | Estúdio Funcional Espaço Saúde</title>
+<meta name="description" content="Coquetel de Lançamento oficial do Programa Longev, com o Prof. Dr. Mauro Guiselini — evento exclusivo para alunos do Estúdio Funcional Espaço Saúde. 10 de setembro, em Marília/SP.">
+<!-- Página exclusiva para alunos: acessível somente pelo link direto, sem aparecer em buscadores nem no menu do site -->
+<meta name="robots" content="noindex, nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/menu.css">
+<link rel="stylesheet" href="/assets/css/footer.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Poppins,Arial,sans-serif;background:#0B1420;color:#E9F0F8;line-height:1.7}
+a{text-decoration:none;color:inherit}
+p{text-align:justify}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.btn{border:none;border-radius:12px;padding:17px 26px;font-family:Montserrat;font-size:15px;font-weight:900;cursor:pointer;text-align:center;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s;background:#0F2236;color:#fff}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.btn.gold{background:linear-gradient(135deg,#FFDE70,#F5A623);color:#2B1600;box-shadow:0 10px 30px rgba(245,166,35,.45)}
+.btn.blue{background:#1A3A5C}
+.btn.light{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5)}
+.btn.full{width:100%}
+.btn.giant{padding:24px 30px;font-size:19px;border-radius:16px}
+.btn[disabled]{opacity:.5;cursor:not-allowed;transform:none!important}
+
+/* HERO */
+.hero{background:radial-gradient(1200px 500px at 80% -10%,rgba(245,166,35,.22),transparent),linear-gradient(160deg,#060B14 0%,#0B1A2C 55%,#0F2236 100%);padding:26px 0 0;position:relative;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.06)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;padding-top:44px;padding-bottom:44px}
+.tag{display:inline-block;background:rgba(255,201,77,.16);border:1px solid rgba(255,201,77,.6);color:#FFC94D;font-family:Montserrat;font-weight:900;font-size:12px;letter-spacing:2.4px;text-transform:uppercase;padding:9px 18px;border-radius:999px;margin-bottom:22px}
+.hero h1{font-family:Montserrat;font-weight:900;font-size:clamp(32px,4.6vw,54px);line-height:1.1;margin-bottom:20px;text-align:left}
+.hero h1 span{color:#8FD19E}
+.hero p.lead{max-width:520px;color:#B9C9DC;font-size:17px;margin-bottom:28px;text-align:left}
+.hero .ctarow{display:flex;gap:14px;flex-wrap:wrap}
+.hero .datawrap{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.hero .datapill{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:9px 16px;font-family:Montserrat;font-weight:700;font-size:12.5px;color:#D9E6F2}
+.hero-photo{position:relative;display:flex;justify-content:center}
+.hero-photo img{width:100%;max-width:380px;aspect-ratio:3/4;object-fit:cover;object-position:top center;border-radius:24px;box-shadow:0 30px 70px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.08);display:block}
+.hero-photo .cred{position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);background:#0F2236;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:9px 20px;font-family:Montserrat;font-weight:800;font-size:12.5px;white-space:nowrap;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+
+.marquee{background:linear-gradient(90deg,#FFDE70,#F5A623);color:#2B1600;font-family:Montserrat;font-weight:900;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;padding:12px 0;overflow:hidden;white-space:nowrap}
+.marquee span{padding:0 18px}
+
+/* SECTIONS */
+section.block{padding:66px 0}
+.section-title{font-family:Montserrat;font-weight:900;font-size:clamp(24px,3.6vw,34px);text-align:center;margin-bottom:16px;color:#fff}
+.section-title span{color:#8FD19E}
+.section-sub{max-width:740px;margin:0 auto 40px;text-align:justify;color:#B9C9DC;font-size:16px}
+.tagline{display:block;text-align:center;font-family:Montserrat;font-weight:900;font-size:12px;letter-spacing:2.4px;text-transform:uppercase;color:#FFC94D;margin-bottom:12px}
+
+.card{background:#101C2C;border:1px solid rgba(255,255,255,.08);border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.25);padding:28px}
+.grid{display:grid;gap:20px}
+.grid.three{grid-template-columns:repeat(3,1fr)}
+.pilar h3{font-family:Montserrat;font-weight:900;font-size:17px;margin-bottom:10px;color:#fff}
+.pilar p{color:#B9C9DC;font-size:14.5px}
+.icon-badge{width:46px;height:46px;border-radius:12px;background:rgba(143,209,158,.12);border:1px solid rgba(143,209,158,.35);display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:14px}
+
+.speaker{display:grid;grid-template-columns:230px 1fr;gap:30px;align-items:center}
+.speaker .photo{width:100%;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.1);aspect-ratio:3/4}
+.speaker .photo img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.speaker h3{font-family:Montserrat;font-weight:900;font-size:23px;color:#fff}
+.speaker .role{color:#FFC94D;font-family:Montserrat;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px}
+.speaker p{color:#B9C9DC;font-size:15px;margin-bottom:12px}
+
+/* PRICING */
+.precos-wrap{max-width:980px;margin:0 auto}
+.destaque-preco{text-align:center;margin-bottom:34px}
+.destaque-preco .rotulo{font-family:Montserrat;font-weight:900;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#FFC94D;margin-bottom:8px}
+.destaque-preco .valor{font-family:Montserrat;font-weight:900;font-size:clamp(46px,7vw,72px);color:#fff;line-height:1}
+.destaque-preco .valor small{font-size:22px;font-weight:800;vertical-align:top;color:#B9C9DC}
+.destaque-preco .prazo{color:#8FA3BC;font-size:13.5px;margin-top:10px}
+
+.checkout-box{background:linear-gradient(180deg,#101C2C,#0C1622);border:1px solid rgba(255,201,77,.35);border-radius:22px;padding:40px 30px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.checkout-box h3{font-family:Montserrat;font-weight:900;font-size:22px;color:#fff;margin-bottom:10px}
+.checkout-box p.desc{max-width:560px;margin:0 auto 26px;color:#B9C9DC;font-size:14.5px;text-align:center}
+.pagamento-opcoes{display:grid;gap:14px;max-width:440px;margin:0 auto}
+.pix-box{background:rgba(143,209,158,.08);border:1px solid rgba(143,209,158,.3);border-radius:12px;padding:22px;text-align:left;font-size:17px;line-height:1.6;color:#DFF3E2}
+.pix-box strong{display:block;font-family:Montserrat;font-size:18px;margin-bottom:8px;color:#8FD19E}
+.pix-qr{display:block;width:100%;max-width:320px;margin:16px auto 6px;border-radius:14px;background:#fff;padding:12px}
+.cad-form{display:grid;gap:12px;max-width:440px;margin:0 auto;text-align:left}
+.cad-form label{font-family:Montserrat;font-size:11px;font-weight:900;letter-spacing:.8px;text-transform:uppercase;color:#8FA3BC;margin-bottom:4px;display:block}
+.cad-form input{width:100%;padding:14px 15px;border:2px solid rgba(255,255,255,.18);border-radius:12px;background:#0B1420;color:#fff;font-size:15px;font-family:Poppins;outline:none}
+.cad-form input:focus{border-color:#FFC94D}
+.cad-erro{display:none;background:rgba(184,50,50,.18);border:1px solid #B83232;color:#FF9B9B;border-radius:10px;padding:10px 12px;font-size:13px;font-weight:600;text-align:center}
+.cad-ok{display:none;background:rgba(143,209,158,.12);border:1px solid rgba(143,209,158,.5);color:#8FD19E;border-radius:10px;padding:10px 12px;font-size:13px;font-weight:600;text-align:center}
+.passo-pagto{display:none}
+.voltar-link{display:inline-block;margin-top:10px;color:#8FA3BC;font-size:13px;cursor:pointer;text-decoration:underline}
+
+.faixa-dark{background:linear-gradient(135deg,#0B1420,#132435);padding:50px 0;text-align:center;border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06)}
+.faixa-dark h2{font-family:Montserrat;font-weight:900;font-size:clamp(20px,3vw,28px);margin-bottom:12px;color:#fff}
+.faixa-dark p{color:#B9C9DC;max-width:640px;margin:0 auto 24px;text-align:center}
+
+.rodape-cta{padding:60px 0;text-align:center}
+
+@media(max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;padding-top:34px}
+  .hero h1,.hero p.lead{text-align:center;margin-left:auto;margin-right:auto}
+  .hero .ctarow,.hero .datawrap{justify-content:center}
+  .grid.three{grid-template-columns:1fr}
+  .speaker{grid-template-columns:1fr;text-align:center}
+  .speaker .photo{max-width:240px;margin:0 auto}
+}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+
+<section class="hero">
+<div class="wrap">
+<div>
+<span class="tag">Exclusivo para Alunos</span>
+<h1>Coquetel de Lançamento do <span>Programa Longev</span></h1>
+<p class="lead">A abertura oficial da Semana da Longevidade, com a presença do Prof. Dr. Mauro Guiselini — uma noite especial para os alunos do Estúdio Funcional Espaço Saúde celebrarem o lançamento do método que transforma a forma de envelhecer.</p>
+<div class="ctarow">
+<a href="#inscricao" class="btn gold">Garantir minha vaga</a>
+</div>
+<div class="datawrap">
+<span class="datapill">📅 10 de setembro</span>
+<span class="datapill">📍 Rua Sete de Setembro, 796 — Marília/SP</span>
+<span class="datapill">🥂 Evento exclusivo para alunos</span>
+</div>
+</div>
+<div class="hero-photo">
+<img src="/imersao-longev/assets/img/mauro.jpg" alt="Prof. Dr. Mauro Guiselini">
+<div class="cred">Prof. Dr. Mauro Guiselini</div>
+</div>
+</div>
+</section>
+
+<div class="marquee"><span>Vagas limitadas · Exclusivo para alunos · Vagas limitadas · Exclusivo para alunos · Vagas limitadas · Exclusivo para alunos · Vagas limitadas · Exclusivo para alunos</span></div>
+
+<section class="block" id="sobre">
+<div class="wrap">
+<span class="tagline">Sobre o evento</span>
+<h2 class="section-title">Uma noite para celebrar o início de um <span>movimento pela vida ativa</span></h2>
+<p class="section-sub">No dia 10 de setembro, o Estúdio Funcional Espaço Saúde abre oficialmente a Semana da Longevidade LONGEV 2026 com um coquetel especial de lançamento do Programa Longev. Você, aluno, é nosso convidado de honra para conhecer de perto o método, brindar essa conquista com a nossa equipe e conversar pessoalmente com o idealizador do programa, o Prof. Dr. Mauro Guiselini.</p>
+<div class="grid three">
+<div class="card pilar"><div class="icon-badge">🥂</div><h3>Coquetel de recepção</h3><p>Uma recepção especial preparada para os alunos, em um clima de celebração e confraternização no estúdio.</p></div>
+<div class="card pilar"><div class="icon-badge">🎤</div><h3>Lançamento oficial do Longev</h3><p>Apresentação do Programa Longev e do método exclusivo de longevidade saudável que passa a guiar a sua jornada no estúdio.</p></div>
+<div class="card pilar"><div class="icon-badge">🤝</div><h3>Encontro com o Prof. Mauro</h3><p>Momento único para conhecer pessoalmente o Prof. Dr. Mauro Guiselini, tirar fotos e conversar sobre longevidade saudável.</p></div>
+</div>
+</div>
+</section>
+
+<section class="block" style="background:#0E1826">
+<div class="wrap">
+<span class="tagline">Convidado especial</span>
+<h2 class="section-title">Quem é o <span>Prof. Dr. Mauro Guiselini</span></h2>
+<div class="card">
+<div class="speaker">
+<div class="photo"><img src="/imersao-longev/assets/img/mauro.jpg" alt="Prof. Dr. Mauro Guiselini"></div>
+<div>
+<div class="role">Idealizador do Programa LONGEV</div>
+<h3>Prof. Dr. Mauro Guiselini</h3>
+<p>Especialista em Longevidade Saudável e autor do livro "Exercício Físico na Longevidade Saudável: Fundamentos, Evidências e Aplicação Prática". Responsável pela Avaliação Multifuncional que dá base ao Programa LONGEV, adaptada com exclusividade para o Estúdio Funcional Espaço Saúde.</p>
+<p>Os protocolos de sucesso utilizados no Programa PLATINUM Longevidade Saudável, da Cia. Athletica 111 (São Paulo), no Instituto Mauro Guiselini de Ensino e Pesquisa (São Paulo) e agora no Estúdio Funcional Espaço Saúde (Marília) estarão no centro dessa nova fase — e você fará parte dela desde a primeira noite.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="block" id="inscricao">
+<div class="wrap precos-wrap">
+<span class="tagline">Investimento</span>
+<h2 class="section-title">Valor único para alunos, <span>até o dia do evento</span></h2>
+
+<div class="destaque-preco">
+<div class="rotulo" id="valorRotulo">Ingresso do aluno</div>
+<div class="valor" id="valorDestaque"><small>R$</small> 120,00</div>
+<div class="prazo">Valor único, válido até o dia do evento (10 de setembro) ou enquanto durarem as vagas.</div>
+</div>
+
+<div class="checkout-box">
+<h3>Garanta sua vaga no coquetel</h3>
+<p class="desc">Evento exclusivo para alunos do Estúdio Funcional Espaço Saúde, com vagas limitadas. Preencha o cadastro abaixo e escolha a forma de pagamento para confirmar sua presença.</p>
+
+<!-- PASSO 1: CADASTRO -->
+<div class="cad-form" id="passoCadastro">
+<div><label>Nome completo *</label><input id="cadNome" placeholder="Seu nome completo" autocomplete="name"></div>
+<div><label>Idade *</label><input id="cadIdade" inputmode="numeric" placeholder="Ex.: 35" autocomplete="off"></div>
+<div><label>E-mail *</label><input id="cadEmail" type="email" placeholder="seuemail@exemplo.com" autocomplete="email"></div>
+<div><label>WhatsApp *</label><input id="cadWhats" inputmode="tel" placeholder="(14) 99999-9999" autocomplete="tel"></div>
+<div><label>Cidade *</label><input id="cadCidade" placeholder="Sua cidade" autocomplete="address-level2"></div>
+<div class="cad-erro" id="cadErro">Preencha todos os campos para continuar.</div>
+<button class="btn gold full giant" id="btnContinuar" type="button">Continuar</button>
+</div>
+
+<!-- PASSO 2: PAGAMENTO -->
+<div class="pagamento-opcoes passo-pagto" id="passoPagamento">
+<div class="cad-ok" id="cadOk">Cadastro realizado com sucesso! Agora escolha a forma de pagamento:</div>
+<a class="btn gold full giant" id="btnPagarCartao" href="#" target="_blank" rel="noopener" style="display:none">💳 Pagamento no cartão</a>
+<button class="btn blue full giant" id="btnPagarPix" type="button" style="display:none">Pagamento no Pix</button>
+<div class="pix-box" id="pixBox" style="display:none">
+<strong>Pagamento via Pix</strong>
+<img class="pix-qr" id="pixQrImg" style="display:none" alt="QR Code do Pix">
+<span id="pixTexto"></span>
+</div>
+<a class="btn blue full giant" id="btnFallbackWhats" href="https://wa.me/5514998112025?text=Ol%C3%A1!%20Sou%20aluno(a)%20e%20quero%20garantir%20minha%20vaga%20no%20Coquetel%20de%20Lan%C3%A7amento%20do%20Programa%20Longev." target="_blank" rel="noopener" style="display:none">Falar no WhatsApp para se inscrever</a>
+<a class="btn full giant" id="btnComprovanteWhats" href="#" target="_blank" rel="noopener" style="display:none;background:linear-gradient(135deg,#8FD19E,#4CAF6E);color:#06210F">📎 Enviar comprovante no WhatsApp</a>
+<span class="voltar-link" id="btnVoltarCadastro">← Voltar e editar meus dados</span>
+</div>
+</div>
+</div>
+</section>
+
+<section class="faixa-dark">
+<div class="wrap">
+<h2>Uma noite única para quem faz parte da família Espaço Saúde</h2>
+<p>O Coquetel de Lançamento é o momento de celebrarmos juntos o início do Programa Longev — com brinde, boas conversas e a presença especial do Prof. Dr. Mauro Guiselini.</p>
+</div>
+</section>
+
+<section class="rodape-cta">
+<div class="wrap">
+<h2 class="section-title">Ainda com dúvidas?</h2>
+<p class="section-sub">Fale com a equipe do Estúdio Funcional Espaço Saúde e confirme sua presença no Coquetel de Lançamento do Programa Longev.</p>
+<div style="text-align:center">
+<a class="btn blue" href="https://wa.me/5514998112025" target="_blank" rel="noopener">Falar com a equipe no WhatsApp</a>
+</div>
+</div>
+</section>
+
+<div id="site-footer"></div>
+<script src="/assets/js/loader.js" defer></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyAl2-ZsiA-CH516vPT0S_c-ep4lt-r8HmY",
+  authDomain: "siteespacosaude-a8f6c.firebaseapp.com",
+  projectId: "siteespacosaude-a8f6c",
+  storageBucket: "siteespacosaude-a8f6c.firebasestorage.app",
+  messagingSenderId: "957459647178",
+  appId: "1:957459647178:web:22d68c5875433dd6a88233",
+  measurementId: "G-R3HFTNQDPW"
+};
+if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+const dbFS = firebase.firestore();
+
+function formatBRL(v){
+  const n = Number(v)||0;
+  return n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+
+// ---------- Configuração do Coquetel (controlada pelo painel admin) ----------
+let configCoquetel = {};
+let temCartao = false, temPix = false;
+let inscritoDocId = null;
+let dadosInscrito = null;
+const VALOR_PADRAO = 120;
+// Valores padrão do Pix: usados se o painel admin (aba "Coquetel Longev") ainda
+// não tiver sido configurado. Assim que a Fernanda preencher a chave/QR Code por lá,
+// os dados do Firestore passam a valer no lugar destes.
+const PIX_PADRAO = {
+  chave: '397.415.328-49',
+  instrucoes: 'NECESSÁRIO ENVIO DO COMPROVANTE PELO WHATSAPP - 14 99811-2025'
+};
+
+function valorCoquetel(){
+  return (configCoquetel && Number(configCoquetel.valor)) ? Number(configCoquetel.valor) : VALOR_PADRAO;
+}
+
+async function carregarConfigCoquetel(){
+  try{
+    const doc = await dbFS.collection('coquetel_config').doc('principal').get();
+    if(doc.exists) configCoquetel = doc.data() || {};
+  } catch(e){ console.warn('Não foi possível carregar a configuração do Coquetel.', e); }
+
+  // Valor exibido (padrão R$ 120, mas o administrador pode ajustar pelo painel)
+  document.getElementById('valorDestaque').innerHTML = `<small>R$</small> ${formatBRL(valorCoquetel())}`;
+
+  temCartao = !!configCoquetel.linkPagamentoCartao;
+  // Pix fica disponível mesmo sem configuração no painel, usando os dados padrão
+  // (chave e instruções). Se a Fernanda preencher e ativar pelo painel, os dados
+  // do Firestore têm prioridade sobre o padrão.
+  temPix = configCoquetel.pixAtivo === false ? false : true;
+  if(temCartao) document.getElementById('btnPagarCartao').href = configCoquetel.linkPagamentoCartao;
+
+  // Se o administrador desligar as inscrições, o formulário fica oculto.
+  if(configCoquetel.inscricoesFechadas){
+    document.getElementById('passoCadastro').innerHTML = '<p style="text-align:center;color:#8FA3BC">As inscrições para o Coquetel estão encerradas. Fale com a equipe do estúdio para mais informações.</p>';
+  }
+}
+
+// ---------- Cadastro + escolha de pagamento ----------
+function validarCadastro(){
+  const campos = ['cadNome','cadIdade','cadEmail','cadWhats','cadCidade'];
+  const dados = {};
+  let ok = true;
+  campos.forEach(id=>{
+    const el = document.getElementById(id);
+    const v = el.value.trim();
+    if(!v){ ok = false; el.style.borderColor = '#B83232'; }
+    else el.style.borderColor = 'rgba(255,255,255,.18)';
+    dados[id] = v;
+  });
+  const email = dados.cadEmail;
+  if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    ok = false; document.getElementById('cadEmail').style.borderColor = '#B83232';
+  }
+  return ok ? dados : null;
+}
+
+async function continuarCadastro(){
+  const erro = document.getElementById('cadErro');
+  const dados = validarCadastro();
+  if(!dados){ erro.style.display = 'block'; return; }
+  erro.style.display = 'none';
+  dadosInscrito = dados;
+
+  const btn = document.getElementById('btnContinuar');
+  btn.disabled = true; btn.innerText = 'Salvando...';
+
+  const registro = {
+    nome: dados.cadNome,
+    idade: dados.cadIdade,
+    email: dados.cadEmail,
+    whatsapp: dados.cadWhats,
+    cidade: dados.cadCidade,
+    valor: valorCoquetel(),
+    formaPagamento: '',
+    origem: 'site',
+    criadoEm: firebase.firestore.FieldValue.serverTimestamp()
+  };
+
+  try{
+    const ref = await dbFS.collection('coquetel_inscritos').add(registro);
+    inscritoDocId = ref.id;
+  } catch(e){
+    console.warn('Não foi possível salvar o cadastro, mas o fluxo continua.', e);
+  }
+
+  btn.disabled = false; btn.innerText = 'Continuar';
+
+  // Passo 2: mostra as opções de pagamento
+  document.getElementById('passoCadastro').style.display = 'none';
+  const passo2 = document.getElementById('passoPagamento');
+  passo2.style.display = 'grid';
+  document.getElementById('cadOk').style.display = 'block';
+  document.getElementById('btnPagarCartao').style.display = temCartao ? 'inline-flex' : 'none';
+  document.getElementById('btnPagarPix').style.display = temPix ? 'inline-flex' : 'none';
+  document.getElementById('btnFallbackWhats').style.display = (!temCartao && !temPix) ? 'inline-flex' : 'none';
+  passo2.scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+function registrarFormaPagamento(forma){
+  mostrarBotaoComprovante(forma);
+  if(!inscritoDocId) return;
+  dbFS.collection('coquetel_inscritos').doc(inscritoDocId)
+    .update({formaPagamento: forma, atualizadoEm: firebase.firestore.FieldValue.serverTimestamp()})
+    .catch(e=>console.warn('Não foi possível registrar a forma de pagamento.', e));
+}
+
+// Botão para enviar o comprovante de pagamento no WhatsApp, com mensagem pré-preenchida
+function mostrarBotaoComprovante(forma){
+  const btn = document.getElementById('btnComprovanteWhats');
+  const nome = dadosInscrito ? dadosInscrito.cadNome : '';
+  const formaTxt = forma === 'pix' ? 'Pix' : 'cartão';
+  const msg = `Olá! Sou ${nome}, aluno(a) do Espaço Saúde, e acabei de me inscrever no Coquetel de Lançamento do Programa Longev (R$ ${formatBRL(valorCoquetel())}). Estou enviando o comprovante do pagamento no ${formaTxt}:`;
+  btn.href = 'https://wa.me/5514998112025?text=' + encodeURIComponent(msg);
+  btn.style.display = 'inline-flex';
+}
+
+function mostrarPix(){
+  registrarFormaPagamento('pix');
+  const pixBox = document.getElementById('pixBox');
+  const pixTextoEl = document.getElementById('pixTexto');
+  const qrImg = document.getElementById('pixQrImg');
+  const chave = configCoquetel.pixChave || PIX_PADRAO.chave;
+  const instrucoes = configCoquetel.pixInstrucoes || PIX_PADRAO.instrucoes;
+  pixTextoEl.innerHTML = `${instrucoes ? instrucoes + '<br><br>' : ''}<strong style="font-size:20px;color:#fff;letter-spacing:.3px">Chave Pix: ${chave}</strong>`;
+  if(configCoquetel.pixQrCode){
+    qrImg.src = configCoquetel.pixQrCode;
+    qrImg.style.display = 'block';
+  } else {
+    qrImg.style.display = 'none';
+  }
+  pixBox.style.display = 'block';
+  document.getElementById('btnPagarPix').style.display = 'none';
+  pixBox.scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+function voltarCadastro(){
+  document.getElementById('passoPagamento').style.display = 'none';
+  document.getElementById('pixBox').style.display = 'none';
+  document.getElementById('btnComprovanteWhats').style.display = 'none';
+  document.getElementById('passoCadastro').style.display = 'grid';
+}
+
+document.addEventListener('DOMContentLoaded', ()=>{
+  carregarConfigCoquetel();
+  document.getElementById('btnContinuar').addEventListener('click', continuarCadastro);
+  document.getElementById('btnPagarPix').addEventListener('click', mostrarPix);
+  document.getElementById('btnPagarCartao').addEventListener('click', ()=>registrarFormaPagamento('cartao'));
+  document.getElementById('btnVoltarCadastro').addEventListener('click', voltarCadastro);
+});
+</script>
+</body>
+</html>

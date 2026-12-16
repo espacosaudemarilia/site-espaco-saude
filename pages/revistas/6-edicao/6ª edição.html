@@ -1,0 +1,2193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Revista Espaço Saúde — Edição 006 · Junho e Julho 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --roxo:#8B2FC9; --roxo-c:#A855F7;
+  --verde:#0F7C6B; --verde-c:#1BA891;
+  --ouro:#C9A227; --ouro-c:#F0C040;
+  --navy:#0D1B2A; --navy-m:#1A2F45;
+  --bg:#F8F6F3; --txt:#1C1C1C; --soft:#555;
+  --F:'Montserrat',sans-serif;
+  --S:'Lora',Georgia,serif;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--S);background:var(--bg);color:var(--txt);font-size:19px;line-height:1.88}
+section[id]{scroll-margin-top:68px}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:100;background:var(--navy);border-bottom:3px solid var(--ouro);
+  display:flex;align-items:stretch;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.nav::-webkit-scrollbar{height:0}
+.nav-logo{padding:0 16px;display:flex;align-items:center;border-right:1px solid rgba(255,255,255,.1);flex-shrink:0}
+.nav-logo img{height:30px}
+.nav-links{display:flex;align-items:stretch;flex:1}
+.nav-links a{display:flex;align-items:center;gap:6px;padding:13px 14px;font-family:var(--F);
+  font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  color:rgba(255,255,255,.55);text-decoration:none;white-space:nowrap;
+  border-bottom:3px solid transparent;transition:color .2s,border-color .2s;margin-bottom:-3px}
+.nav-links a:hover{color:white;border-color:var(--ouro-c)}
+.nav-links a.active{color:white;border-color:var(--ouro)}
+
+
+
+
+/* DIVISOR */
+.div{height:6px;background:linear-gradient(90deg,var(--roxo),var(--verde-c),var(--ouro))}
+
+/* HEADER DE SEÇÃO */
+.sh{padding:44px 24px 48px;position:relative;overflow:hidden}
+.sh::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--roxo),var(--verde-c),var(--ouro))}
+.sh-in{max-width:780px;margin:0 auto}
+.sh-tag{display:inline-block;background:var(--ouro);color:var(--navy);font-family:var(--F);
+  font-size:10px;font-weight:800;letter-spacing:3px;text-transform:uppercase;
+  padding:6px 16px;border-radius:3px;margin-bottom:18px}
+.sh-h{font-family:var(--F);font-size:clamp(24px,5.5vw,46px);font-weight:900;color:white;
+  line-height:1.1;margin-bottom:12px;text-transform:uppercase}
+.sh-h em{color:var(--verde-c);font-style:italic;text-transform:none;font-weight:700}
+.sh-sub{font-family:var(--S);font-size:18px;font-style:italic;color:rgba(255,255,255,.72);
+  max-width:580px;line-height:1.65;margin-bottom:28px}
+.chip{display:inline-flex;align-items:center;gap:14px;background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.14);border-radius:50px;padding:10px 20px 10px 10px}
+.chip img,.chip-av{width:52px;height:52px;border-radius:50%;object-fit:cover;
+  object-position:top center;flex-shrink:0}
+.chip-av{background:linear-gradient(135deg,var(--roxo),var(--verde));display:flex;
+  align-items:center;justify-content:center;font-family:var(--F);font-size:17px;font-weight:800;color:white}
+.chip-name{font-family:var(--F);font-size:14px;font-weight:700;color:white}
+.chip-role{font-family:var(--S);font-size:13px;color:rgba(255,255,255,.55);font-style:italic}
+
+/* CORPO */
+.corpo{max-width:780px;margin:0 auto;padding:48px 24px 64px}
+.corpo h2{font-family:var(--F);font-size:clamp(17px,3.2vw,22px);font-weight:800;color:var(--navy);
+  margin:52px 0 16px;padding-bottom:10px;border-bottom:3px solid var(--roxo-c);
+  text-transform:uppercase;letter-spacing:.5px}
+.corpo p{font-size:19px;line-height:1.9;color:var(--txt);margin-bottom:20px;text-align:justify}
+.corpo strong{font-family:var(--F);font-weight:700}
+
+/* CAIXAS */
+.caixa-ouro{background:linear-gradient(135deg,var(--navy),var(--navy-m));border-radius:16px;
+  padding:32px 28px;margin:36px 0;position:relative;overflow:hidden;
+  box-shadow:0 8px 32px rgba(13,27,42,.18)}
+.caixa-ouro::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--ouro),var(--ouro-c))}
+.caixa-label{font-family:var(--F);font-size:10px;font-weight:800;letter-spacing:4px;
+  color:var(--ouro-c);text-transform:uppercase;margin-bottom:12px}
+.caixa-ouro h3{font-family:var(--F);font-size:19px;font-weight:700;color:white;
+  margin-bottom:14px;line-height:1.35}
+.caixa-ouro p{color:rgba(255,255,255,.85);font-size:18px;line-height:1.8;margin-bottom:12px;text-align:justify}
+.stat{display:inline-block;background:var(--ouro);color:var(--navy);font-family:var(--F);
+  font-size:21px;font-weight:900;padding:3px 14px;border-radius:6px;margin:3px;vertical-align:middle}
+
+/* LISTAS */
+.lista{border-radius:14px;padding:22px 26px;margin:22px 0;list-style:none}
+.lista.azul{background:#F0F7FF;border:2px solid #93C5FD}
+.lista.aviso{background:#FFF8F0;border:2px solid #FFCB6B}
+.lista.verde{background:#F0FFF8;border:2px solid #6EE7B7}
+.lista li{font-family:var(--S);font-size:18px;padding:10px 0;text-align:left;
+  display:flex;align-items:center;gap:14px}
+.lista.azul  li{color:#1e3a5f;border-bottom:1px dashed #93C5FD}
+.lista.aviso li{color:#5C3D00;border-bottom:1px dashed #FFCB6B}
+.lista.verde li{color:#064E3B;border-bottom:1px dashed #6EE7B7}
+.lista li:last-child{border-bottom:none}
+.lista.aviso li::before{content:'⚠️';font-size:20px;flex-shrink:0}
+.lista li .ico{font-size:22px;flex-shrink:0}
+
+/* NUMERAÇÃO ARTIGO */
+.num-sec{display:inline-flex;align-items:center;gap:12px;margin-bottom:16px}
+.num-badge{background:var(--roxo);color:white;font-family:var(--F);font-size:13px;
+  font-weight:900;width:32px;height:32px;border-radius:50%;display:flex;
+  align-items:center;justify-content:center;flex-shrink:0}
+
+/* PULL QUOTE */
+.pullquote{border-left:5px solid var(--verde-c);background:white;border-radius:0 14px 14px 0;
+  padding:24px 28px;margin:32px 0;box-shadow:0 2px 20px rgba(0,0,0,.07)}
+.pullquote q{font-family:var(--S);font-size:20px;font-style:italic;color:var(--navy);
+  line-height:1.65;quotes:none}
+.pullquote cite{display:block;margin-top:12px;font-family:var(--F);font-size:13px;
+  font-weight:700;color:var(--verde);letter-spacing:1px}
+
+/* AVISO CIENTÍFICO */
+.aviso-cientifico{background:#FFF8F0;border:2px solid #F59E0B;border-radius:14px;
+  padding:20px 24px;margin:32px 0;display:flex;gap:14px;align-items:flex-start}
+.aviso-cientifico .ico{font-size:24px;flex-shrink:0;margin-top:2px}
+.aviso-cientifico p{font-family:var(--S);font-size:16px;color:#78350F;
+  line-height:1.7;margin:0;font-style:italic}
+
+/* REFS */
+.refs{background:white;border-radius:14px;padding:24px 28px;margin:32px 0;
+  box-shadow:0 2px 16px rgba(0,0,0,.06)}
+.refs h4{font-family:var(--F);font-size:12px;font-weight:800;letter-spacing:3px;
+  text-transform:uppercase;color:var(--navy);margin-bottom:16px}
+.refs a{display:block;font-family:var(--S);font-size:15px;color:var(--roxo);
+  text-decoration:none;padding:8px 0;border-bottom:1px solid #eee;line-height:1.5}
+.refs a:last-child{border-bottom:none}
+.refs a:hover{color:var(--verde)}
+.refs .ref-fonte{font-family:var(--F);font-size:11px;font-weight:700;color:var(--soft);
+  letter-spacing:1px;text-transform:uppercase;margin-bottom:2px}
+
+/* CARDS BENEFÍCIOS */
+.bcards{display:grid;gap:16px;margin:28px 0}
+.bc{background:white;border-radius:14px;padding:20px 22px;display:flex;gap:18px;
+  align-items:flex-start;box-shadow:0 2px 16px rgba(0,0,0,.06);border-left:5px solid transparent;
+  transition:transform .2s,box-shadow .2s}
+.bc:hover{transform:translateX(4px);box-shadow:0 4px 24px rgba(0,0,0,.10)}
+.bc:nth-child(odd){border-color:var(--roxo)}
+.bc:nth-child(even){border-color:var(--verde)}
+.bc-ico{font-size:28px;flex-shrink:0;margin-top:2px}
+.bc-h{font-family:var(--F);font-size:14px;font-weight:800;color:var(--navy);
+  text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.bc-p{font-family:var(--S);font-size:17px;color:var(--soft);line-height:1.75;margin:0;text-align:justify}
+
+/* CTA */
+.cta{border-radius:18px;padding:40px 28px;text-align:center;margin:40px 0;
+  position:relative;overflow:hidden}
+.cta::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--roxo),var(--verde-c),var(--ouro))}
+.cta.grad{background:linear-gradient(135deg,var(--roxo),var(--verde));
+  box-shadow:0 8px 40px rgba(139,47,201,.25)}
+.cta.navy{background:linear-gradient(135deg,var(--navy),var(--navy-m));
+  box-shadow:0 8px 40px rgba(13,27,42,.2)}
+.cta.evento{background:linear-gradient(135deg,#1a0533,#2d1060,#0a2e28);
+  box-shadow:0 8px 40px rgba(139,47,201,.25)}
+.cta h3{font-family:var(--F);font-size:21px;font-weight:900;color:white;
+  margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px}
+.cta p{font-family:var(--S);font-size:17px;color:rgba(255,255,255,.85);
+  font-style:italic;line-height:1.7;margin:0 0 28px}
+.btns{display:flex;flex-direction:column;align-items:center;gap:14px}
+.btn-wa{display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  background:#25D366;color:white;font-family:var(--F);font-size:15px;font-weight:800;
+  letter-spacing:1px;text-transform:uppercase;border:none;border-radius:50px;
+  padding:15px 30px;cursor:pointer;text-decoration:none;
+  box-shadow:0 6px 24px rgba(37,211,102,.35);transition:transform .2s;width:100%;max-width:380px}
+.btn-form{display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  background:var(--ouro);color:var(--navy);font-family:var(--F);font-size:15px;font-weight:800;
+  letter-spacing:1px;text-transform:uppercase;border:none;border-radius:50px;
+  padding:15px 30px;cursor:pointer;text-decoration:none;
+  box-shadow:0 6px 24px rgba(201,162,39,.35);transition:transform .2s;width:100%;max-width:380px}
+.btn-wa:hover,.btn-form:hover{transform:translateY(-2px)}
+
+/* CAMINHADA */
+#caminhada .sh{background:linear-gradient(160deg,#1a0533,#2d1060,#0a2e28)}
+#caminhada .sh::before{background:linear-gradient(90deg,var(--roxo),#7CFC00,var(--verde-c))}
+#caminhada .sh-tag{background:rgba(124,252,0,.12);border:2px solid #7CFC00;color:#7CFC00}
+#caminhada .sh-h em{color:#7CFC00}
+.ev-badge{display:inline-flex;align-items:center;gap:12px;margin-top:6px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);
+  border-radius:12px;padding:12px 20px}
+.ev-n{font-family:var(--F);font-size:48px;font-weight:900;color:#7CFC00;line-height:1}
+.ev-m{font-family:var(--F);font-size:19px;font-weight:800;color:white;
+  letter-spacing:3px;text-transform:uppercase;line-height:1}
+.ev-a{font-family:var(--F);font-size:11px;color:rgba(255,255,255,.5);letter-spacing:3px}
+.arte-outer{background:var(--navy);padding:32px 24px 0}
+.arte-in{max-width:780px;margin:0 auto}
+.arte-wrap{border-radius:20px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3);
+  border:3px solid rgba(139,47,201,.3)}
+.arte-wrap img{width:100%;display:block}
+.arte-cap{background:#0a1520;padding:10px 20px;font-family:var(--F);font-size:10px;
+  letter-spacing:3px;color:rgba(255,255,255,.35);text-align:center;
+  text-transform:uppercase;font-weight:600}
+.dg{display:grid;gap:12px;margin:24px 0 36px}
+.dc{background:white;border-radius:14px;padding:16px 20px;display:flex;
+  align-items:center;gap:16px;box-shadow:0 2px 16px rgba(0,0,0,.06);border-left:5px solid}
+.dc.p{border-color:#ccc;opacity:.5}
+.dc.x{border-color:#7CFC00;background:linear-gradient(135deg,#f0fff0,white)}
+.dc.f{border-color:var(--roxo-c)}
+.dc-n{font-family:var(--F);font-size:32px;font-weight:900;line-height:1;min-width:48px}
+.dc.p .dc-n{color:#bbb} .dc.x .dc-n{color:#2E8B00} .dc.f .dc-n{color:var(--roxo)}
+.dc-m{font-family:var(--F);font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:1px}
+.dc.p .dc-m{color:#bbb} .dc.x .dc-m{color:#2E8B00} .dc.f .dc-m{color:var(--roxo)}
+.dc-d{font-family:var(--S);font-size:14px;color:#999;font-style:italic}
+.dc-b{margin-left:auto;background:#7CFC00;color:#1a3300;font-family:var(--F);font-size:10px;
+  font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:5px 12px;
+  border-radius:50px;white-space:nowrap}
+
+/* SERVIÇOS */
+#servicos .sh{text-align:center;padding:52px 24px 56px}
+.cat{margin-bottom:44px}
+.cat-hd{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.cat-ln{flex:1;height:2px;border-radius:2px}
+.cat-t{font-family:var(--F);font-size:12px;font-weight:800;letter-spacing:4px;
+  text-transform:uppercase;white-space:nowrap;padding:0 4px}
+.cat-tr .cat-t{color:var(--roxo)} .cat-tr .cat-ln{background:linear-gradient(90deg,var(--roxo),transparent)}
+.cat-bw .cat-t{color:var(--verde)} .cat-bw .cat-ln{background:linear-gradient(90deg,var(--verde),transparent)}
+.cat-th .cat-t{color:var(--ouro)}  .cat-th .cat-ln{background:linear-gradient(90deg,var(--ouro),transparent)}
+.cat-es .cat-t{color:var(--roxo-c)}.cat-es .cat-ln{background:linear-gradient(90deg,var(--roxo-c),transparent)}
+.sv-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:14px}
+.sv{background:white;border-radius:14px;padding:20px 16px;box-shadow:0 2px 16px rgba(0,0,0,.06);
+  display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;
+  transition:transform .2s,box-shadow .2s;border-top:4px solid transparent}
+.sv:hover{transform:translateY(-4px);box-shadow:0 8px 28px rgba(0,0,0,.12)}
+.cat-tr .sv{border-color:var(--roxo)} .cat-bw .sv{border-color:var(--verde)}
+.cat-th .sv{border-color:var(--ouro)} .cat-es .sv{border-color:var(--roxo-c)}
+.sv-ico{font-size:30px}
+.sv-n{font-family:var(--F);font-size:14px;font-weight:800;color:var(--navy);line-height:1.25}
+.sv-d{font-family:var(--S);font-size:13px;color:#999;font-style:italic;line-height:1.5}
+
+/* RODAPÉ */
+.rodape{background:var(--navy);padding:48px 24px 40px;text-align:center;
+  border-top:5px solid;border-image:linear-gradient(90deg,var(--roxo),var(--verde-c),var(--ouro)) 1}
+.rodape img{width:200px;margin-bottom:20px;opacity:.9}
+.rodape p{font-family:var(--F);font-size:11px;letter-spacing:3px;font-weight:600;
+  text-transform:uppercase;color:rgba(255,255,255,.45);margin-top:6px}
+
+@media print{
+  .nav{display:none}
+  .arte-outer{background:white}
+  body{font-size:16px;background:white}
+  .bc:hover,.sv:hover{transform:none;box-shadow:none}
+}
+
+/* ===== Figuras inline do artigo Espaço Saúde Esportes ===== */
+.es-fig{margin:34px 0;border-radius:10px;overflow:hidden;box-shadow:0 8px 30px rgba(13,27,42,.18);background:var(--navy)}
+.es-fig img{width:100%;display:block}
+.es-fig figcaption{font-family:var(--F);font-size:12px;letter-spacing:.4px;color:rgba(255,255,255,.75);
+  background:var(--navy);padding:11px 16px;text-align:center;line-height:1.5}
+.es-fig2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:34px 0}
+.es-fig2 .es-fig{margin:0}
+@media(max-width:640px){.es-fig2{grid-template-columns:1fr}}
+
+
+/* ===== Faixa do header — Espaço Saúde Esportes ===== */
+#esportes .sh{background:linear-gradient(160deg,#2d1060,#0D1B2A,#0a3a32)}
+#esportes .sh::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--roxo),var(--ouro-c),var(--verde-c))}
+#esportes .sh-tag{background:rgba(27,168,145,.14);border:2px solid var(--verde-c);color:var(--verde-c)}
+#esportes .sh-h em{color:var(--verde-c);font-style:italic}
+</style>
+
+<link rel="stylesheet" href="/assets/css/menu.css">
+<link rel="stylesheet" href="/assets/css/footer.css">
+
+<style id="mobile-performance-optimizations">
+@media (max-width: 900px){
+  section:not(:first-of-type), .card, article{content-visibility:auto;contain-intrinsic-size:1px 800px;}
+  img{max-width:100%;height:auto;}
+}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+
+<!-- ═══════════ NAV ═══════════ -->
+<nav class="nav">
+  <div class="nav-logo"><img src="assets/img/img-87ea6b9b50e3.png" alt="Espaço Saúde" loading="lazy" decoding="async"></div>
+  <div class="nav-links">
+    <a href="javascript:void(0)" data-goto="capa">🏠 Início</a>
+    <a href="javascript:void(0)" data-goto="fernanda">✍️ Editorial</a>
+    <a href="javascript:void(0)" data-goto="artigo">❤️ Colunista</a>
+    <a href="javascript:void(0)" data-goto="karla">💬 Depoimento</a>
+    <a href="javascript:void(0)" data-goto="leticia">🦴 Fisioterapia</a>
+    <a href="javascript:void(0)" data-goto="rota28">🏃 Rota 28</a>
+    <a href="javascript:void(0)" data-goto="caminhada">🏃 Caminhada</a>
+    <a href="javascript:void(0)" data-goto="festa-julina">🌽 Festa Julina</a>
+    <a href="javascript:void(0)" data-goto="esportes">⚽ Esportes</a>
+    <a href="javascript:void(0)" data-goto="instituto-vida">🔬 Instituto Vida</a>
+    <a href="javascript:void(0)" data-goto="servicos">💼 Serviços</a>
+    <a href="javascript:void(0)" data-goto="patrocinadores">🤝 Parceiros</a>
+  </div>
+  </nav>
+
+<!-- ═══════════ CAPA ═══════════ -->
+<section id="capa" style="background:linear-gradient(160deg,var(--navy) 0%,#0e2540 45%,#0a2e2a 100%);
+  padding:64px 24px 72px;text-align:center;position:relative;overflow:hidden">
+  <div style="position:absolute;top:0;left:0;right:0;height:5px;
+    background:linear-gradient(90deg,var(--roxo),var(--verde-c),var(--ouro))"></div>
+  <div style="position:absolute;bottom:-100px;left:50%;transform:translateX(-50%);
+    width:400px;height:400px;border-radius:50%;
+    background:radial-gradient(circle,rgba(201,162,39,.1),transparent 70%);pointer-events:none"></div>
+
+  <div style="font-family:var(--F);font-size:11px;font-weight:800;letter-spacing:5px;
+    color:var(--ouro-c);text-transform:uppercase;margin-bottom:20px">
+    ✦ Edição 006 · Junho e Julho 2026 ✦
+  </div>
+  <img src="assets/img/img-87ea6b9b50e3.png" alt="Espaço Saúde"
+    style="width:300px;max-width:80%;margin:0 auto 28px;display:block;filter:drop-shadow(0 4px 20px rgba(0,0,0,.5))" loading="lazy" decoding="async">
+  <h1 style="font-family:var(--F);font-size:clamp(32px,8vw,70px);font-weight:900;color:white;
+    line-height:1;text-transform:uppercase;letter-spacing:-1px;margin-bottom:8px">
+    Revista<span style="color:var(--verde-c);display:block">Espaço Saúde</span>
+  </h1>
+  <p style="font-family:var(--S);font-size:clamp(16px,3vw,21px);font-style:italic;
+    color:rgba(255,255,255,.6);margin:14px auto 40px;max-width:500px;line-height:1.6">
+    Conhecimento, saúde e movimento para transformar sua qualidade de vida.
+  </p>
+  <div style="display:inline-flex;gap:20px;align-items:center;background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.12);border-radius:50px;padding:12px 28px;
+    font-family:var(--F);font-size:12px;font-weight:600;letter-spacing:3px;
+    color:rgba(255,255,255,.7);text-transform:uppercase">
+    <span style="color:var(--ouro-c)">Edição 006</span> · Junho e Julho 2026 ·
+    <span style="color:var(--ouro-c)">Marília – SP</span>
+  </div>
+
+  <!-- ÍNDICE -->
+  <div style="max-width:700px;margin:52px auto 0;display:grid;gap:14px">
+    <a href="javascript:void(0)" data-goto="fernanda" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+      border-radius:14px;padding:18px 22px;display:flex;align-items:center;gap:18px;
+      text-decoration:none;text-align:left;transition:background .2s,transform .2s"
+      onmouseover="this.style.background='rgba(255,255,255,.10)';this.style.transform='translateX(6px)'"
+      onmouseout="this.style.background='rgba(255,255,255,.05)';this.style.transform='none'">
+      <div style="font-family:var(--F);font-size:28px;font-weight:900;color:var(--ouro);min-width:44px;text-align:center">01</div>
+      <div>
+        <div style="font-family:var(--F);font-size:10px;font-weight:700;letter-spacing:3px;color:var(--ouro-c);text-transform:uppercase;margin-bottom:4px">✍️ Matéria de Capa</div>
+        <div style="font-family:var(--F);font-size:16px;font-weight:800;color:white;line-height:1.25">
+          Canetas Emagrecedoras: o que ninguém conta sobre o músculo<br>
+          <small style="font-weight:500;font-size:13px">Fernanda Gimenes · CEO Espaço Saúde</small>
+        </div>
+      </div>
+      <div style="margin-left:auto;color:rgba(255,255,255,.3);font-size:22px;flex-shrink:0">›</div>
+    </a>
+    <a href="javascript:void(0)" data-goto="artigo" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+      border-radius:14px;padding:18px 22px;display:flex;align-items:center;gap:18px;
+      text-decoration:none;text-align:left;transition:background .2s,transform .2s"
+      onmouseover="this.style.background='rgba(255,255,255,.10)';this.style.transform='translateX(6px)'"
+      onmouseout="this.style.background='rgba(255,255,255,.05)';this.style.transform='none'">
+      <div style="font-family:var(--F);font-size:28px;font-weight:900;color:var(--ouro);min-width:44px;text-align:center">02</div>
+      <div>
+        <div style="font-family:var(--F);font-size:10px;font-weight:700;letter-spacing:3px;color:#A78BFA;text-transform:uppercase;margin-bottom:4px">❤️ Coluna Especialista</div>
+        <div style="font-family:var(--F);font-size:16px;font-weight:800;color:white;line-height:1.25">
+          Exercício e Saúde Cardiorrespiratória<br>
+          <small style="font-weight:500;font-size:13px">Prof. Dr. Mauro Guiselini</small>
+        </div>
+      </div>
+      <div style="margin-left:auto;color:rgba(255,255,255,.3);font-size:22px;flex-shrink:0">›</div>
+    </a>
+    <a href="javascript:void(0)" data-goto="karla" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+      border-radius:14px;padding:18px 22px;display:flex;align-items:center;gap:18px;
+      text-decoration:none;text-align:left;transition:background .2s,transform .2s"
+      onmouseover="this.style.background='rgba(255,255,255,.10)';this.style.transform='translateX(6px)'"
+      onmouseout="this.style.background='rgba(255,255,255,.05)';this.style.transform='none'">
+      <div style="font-family:var(--F);font-size:28px;font-weight:900;color:var(--ouro);min-width:44px;text-align:center">03</div>
+      <div>
+        <div style="font-family:var(--F);font-size:10px;font-weight:700;letter-spacing:3px;color:#F9A8D4;text-transform:uppercase;margin-bottom:4px">💬 Depoimento</div>
+        <div style="font-family:var(--F);font-size:16px;font-weight:800;color:white;line-height:1.25">
+          Ser Mãe Atípica: Entre Diagnósticos, Lutas e Esperança<br>
+          <small style="font-weight:500;font-size:13px">Karla — Mãe do Lucca Rossi</small>
+        </div>
+      </div>
+      <div style="margin-left:auto;color:rgba(255,255,255,.3);font-size:22px;flex-shrink:0">›</div>
+    </a>
+    <a href="javascript:void(0)" data-goto="leticia" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+      border-radius:14px;padding:18px 22px;display:flex;align-items:center;gap:18px;
+      text-decoration:none;text-align:left;transition:background .2s,transform .2s"
+      onmouseover="this.style.background='rgba(255,255,255,.10)';this.style.transform='translateX(6px)'"
+      onmouseout="this.style.background='rgba(255,255,255,.05)';this.style.transform='none'">
+      <div style="font-family:var(--F);font-size:28px;font-weight:900;color:var(--ouro);min-width:44px;text-align:center">04</div>
+      <div>
+        <div style="font-family:var(--F);font-size:10px;font-weight:700;letter-spacing:3px;color:#FDE68A;text-transform:uppercase;margin-bottom:4px">🦴 Coluna Especialista</div>
+        <div style="font-family:var(--F);font-size:16px;font-weight:800;color:white;line-height:1.25">
+          Dor Lombar Crônica e o Pilates<br>
+          <small style="font-weight:500;font-size:13px">Dra. Leticia Pereira Lorandi</small>
+        </div>
+      </div>
+      <div style="margin-left:auto;color:rgba(255,255,255,.3);font-size:22px;flex-shrink:0">›</div>
+    </a>
+    <a href="javascript:void(0)" data-goto="rota28" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+      border-radius:14px;padding:18px 22px;display:flex;align-items:center;gap:18px;
+      text-decoration:none;text-align:left;transition:background .2s,transform .2s"
+      onmouseover="this.style.background='rgba(255,255,255,.10)';this.style.transform='translateX(6px)'"
+      onmouseout="this.style.background='rgba(255,255,255,.05)';this.style.transform='none'">
+      <div style="font-family:var(--F);font-size:28px;font-weight:900;color:var(--ouro);min-width:44px;text-align:center">05</div>
+      <div>
+        <div style="font-family:var(--F);font-size:10px;font-weight:700;letter-spacing:3px;color:#86EFAC;text-transform:uppercase;margin-bottom:4px">🏃 Programa Espaço Saúde</div>
+        <div style="font-family:var(--F);font-size:16px;font-weight:800;color:white;line-height:1.25">
+          Rota 28 — Mudança de Rota<br>
+          <small style="font-weight:500;font-size:13px">Fernanda Gimenes & Érica Debiazi</small>
+        </div>
+      </div>
+      <div style="margin-left:auto;color:rgba(255,255,255,.3);font-size:22px;flex-shrink:0">›</div>
+    </a>
+    <a href="javascript:void(0)" data-goto="instituto-vida" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+      border-radius:14px;padding:18px 22px;display:flex;align-items:center;gap:18px;
+      text-decoration:none;text-align:left;transition:background .2s,transform .2s"
+      onmouseover="this.style.background='rgba(255,255,255,.10)';this.style.transform='translateX(6px)'"
+      onmouseout="this.style.background='rgba(255,255,255,.05)';this.style.transform='none'">
+      <div style="font-family:var(--F);font-size:28px;font-weight:900;color:var(--ouro);min-width:44px;text-align:center">05</div>
+      <div>
+        <div style="font-family:var(--F);font-size:10px;font-weight:700;letter-spacing:3px;color:#FCA5A5;text-transform:uppercase;margin-bottom:4px">🔬 Parceiro Oficial</div>
+        <div style="font-family:var(--F);font-size:16px;font-weight:800;color:white;line-height:1.25">
+          Instituto Vida Unimed Marília<br>
+          <small style="font-weight:500;font-size:13px">VITROS 5600 + Calendário Junho & Julho</small>
+        </div>
+      </div>
+      <div style="margin-left:auto;color:rgba(255,255,255,.3);font-size:22px;flex-shrink:0">›</div>
+    </a>
+    <a href="javascript:void(0)" data-goto="caminhada" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+      border-radius:14px;padding:18px 22px;display:flex;align-items:center;gap:18px;
+      text-decoration:none;text-align:left;transition:background .2s,transform .2s"
+      onmouseover="this.style.background='rgba(255,255,255,.10)';this.style.transform='translateX(6px)'"
+      onmouseout="this.style.background='rgba(255,255,255,.05)';this.style.transform='none'">
+      <div style="font-family:var(--F);font-size:28px;font-weight:900;color:var(--ouro);min-width:44px;text-align:center">06</div>
+      <div>
+        <div style="font-family:var(--F);font-size:10px;font-weight:700;letter-spacing:3px;color:#86EFAC;text-transform:uppercase;margin-bottom:4px">🏃 Agenda & Eventos</div>
+        <div style="font-family:var(--F);font-size:16px;font-weight:800;color:white;line-height:1.25">
+          26.2 Caminhada Espaço Saúde<br>
+          <small style="font-weight:500;font-size:13px">21 de Junho de 2026</small>
+        </div>
+      </div>
+      <div style="margin-left:auto;color:rgba(255,255,255,.3);font-size:22px;flex-shrink:0">›</div>
+    </a>
+    <a href="javascript:void(0)" data-goto="servicos" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+      border-radius:14px;padding:18px 22px;display:flex;align-items:center;gap:18px;
+      text-decoration:none;text-align:left;transition:background .2s,transform .2s"
+      onmouseover="this.style.background='rgba(255,255,255,.10)';this.style.transform='translateX(6px)'"
+      onmouseout="this.style.background='rgba(255,255,255,.05)';this.style.transform='none'">
+      <div style="font-family:var(--F);font-size:28px;font-weight:900;color:var(--ouro);min-width:44px;text-align:center">08</div>
+      <div>
+        <div style="font-family:var(--F);font-size:10px;font-weight:700;letter-spacing:3px;color:var(--ouro-c);text-transform:uppercase;margin-bottom:4px">💼 Espaço Saúde</div>
+        <div style="font-family:var(--F);font-size:16px;font-weight:800;color:white;line-height:1.25">
+          Nossos Serviços<br>
+          <small style="font-weight:500;font-size:13px">Agende sua avaliação gratuita</small>
+        </div>
+      </div>
+      <div style="margin-left:auto;color:rgba(255,255,255,.3);font-size:22px;flex-shrink:0">›</div>
+    </a>
+  </div>
+</section>
+<div class="div"></div>
+
+
+<!-- ═══════════ ARTIGO FERNANDA ═══════════ -->
+<section id="fernanda">
+  <div class="sh" style="background:linear-gradient(160deg,#1C0A2E 0%,#2A1245 45%,#0D2E2A 100%)">
+    <div class="sh-in">
+      <div class="sh-tag" style="background:rgba(255,255,255,.12);color:var(--ouro-c);border:1px solid rgba(255,255,255,.2)">✍️ Matéria de Capa · Edição 006</div>
+      <h2 class="sh-h" style="font-size:clamp(22px,5vw,42px)">
+        Canetas Emagrecedoras:<br>
+        <em style="color:var(--ouro-c)">o que ninguém conta sobre o músculo</em>
+      </h2>
+      <p class="sh-sub">Pesquisas recentes mostram que o que sai na balança pode não ser só gordura — e por que isso importa ainda mais depois dos 50 anos.</p>
+      <div class="chip">
+        <img src="assets/img/img-72ce9edb51c8.jpg"
+             alt="Fernanda Gimenes"
+             style="width:56px;height:56px;border-radius:50%;object-fit:cover;
+             object-position:top center;flex-shrink:0;border:2px solid rgba(255,255,255,.25)" loading="lazy" decoding="async">
+        <div>
+          <div class="chip-name">Fernanda Gimenes</div>
+          <div class="chip-role">CEO & Fundadora · Espaço Saúde Studio Funcional</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="corpo">
+    <!-- FOTO DA AUTORA + INTRO -->
+    <div style="float:right;margin:0 0 28px 28px;max-width:230px;width:40%">
+      <div style="border-radius:16px;overflow:hidden;box-shadow:0 8px 32px rgba(13,27,42,.18);
+        border:3px solid var(--ouro)">
+        <img src="assets/img/img-72ce9edb51c8.jpg"
+             alt="Fernanda Gimenes" style="width:100%;display:block;object-fit:cover" loading="lazy" decoding="async">
+      </div>
+      <div style="background:var(--navy);padding:12px 14px;border-radius:0 0 13px 13px;margin-top:-4px">
+        <div style="font-family:var(--F);font-size:13px;font-weight:800;color:white;line-height:1.3">Fernanda Gimenes</div>
+        <div style="font-family:var(--S);font-size:12px;color:rgba(255,255,255,.55);font-style:italic;margin-top:2px">CEO · Espaço Saúde</div>
+        <div style="font-family:var(--S);font-size:12px;color:rgba(255,255,255,.55);font-style:italic">Treinamento & Longevidade</div>
+      </div>
+    </div>
+
+    <div class="num-sec"><div class="num-badge">01</div>
+      <h2 style="margin:0;padding:0;border:none;font-size:clamp(16px,3vw,20px)">O que são essas canetas e para que foram criadas?</h2>
+    </div>
+    <p>Esses medicamentos foram desenvolvidos inicialmente para o tratamento do diabetes tipo 2 e da obesidade. Eles atuam imitando um hormônio produzido pelo intestino, o GLP-1, aumentando a saciedade e reduzindo o apetite. Os estudos mostram resultados importantes na perda de peso e melhora metabólica.</p>
+    <p>Em pessoas com indicação médica, os benefícios podem incluir melhora do controle glicêmico, da pressão arterial e redução do risco cardiovascular. O que a ciência confirma:</p>
+    <ul class="lista verde">
+      <li><span class="ico">✓</span>Redução significativa do peso corporal</li>
+      <li><span class="ico">✓</span>Melhora do controle do açúcar no sangue</li>
+      <li><span class="ico">✓</span>Benefícios cardiovasculares em pacientes específicos</li>
+      <li><span class="ico">✓</span>Redução de fatores ligados à obesidade</li>
+    </ul>
+    <div style="clear:both"></div>
+
+    <div class="num-sec" style="margin-top:44px"><div class="num-badge">02</div>
+      <h2 style="margin:0;padding:0;border:none;font-size:clamp(16px,3vw,20px)">O que a balança não mostra: a perda de músculo</h2>
+    </div>
+    
+    <div style="float:right;margin:0 0 24px 24px;max-width:260px;width:42%">
+      <div style="border-radius:14px;overflow:hidden;
+        box-shadow:0 6px 24px rgba(0,0,0,.14);border:3px solid var(--roxo-c)">
+        <img src="assets/img/img-6b48ceb2b1c8.jpg" alt="Exercício e saúde"
+             style="width:100%;display:block;object-fit:cover;max-height:280px" loading="lazy" decoding="async">
+      </div>
+      <div style="background:var(--navy);padding:9px 12px;border-radius:0 0 11px 11px;margin-top:-3px">
+        <div style="font-family:var(--F);font-size:11px;font-weight:600;letter-spacing:1.5px;
+          color:rgba(255,255,255,.45);text-transform:uppercase">Treino & Saúde</div>
+      </div>
+    </div>
+    <p>Quando alguém perde peso rapidamente, nem tudo o que sai na balança é gordura. Parte dessa perda pode ser <strong>massa muscular</strong> — principalmente quando não existe treino de força associado.</p>
+    <p>Pesquisas recentes apontam que uma parcela relevante do peso perdido durante o uso dessas medicações pode vir da massa magra, dependendo especialmente da prática de exercícios resistidos e da ingestão adequada de proteínas. Na prática, isso significa que <strong>emagrecer sem preservar músculo pode reduzir força, disposição e funcionalidade do corpo ao longo do tempo.</strong></p>
+
+    
+    <div style="margin:32px 0;border-radius:16px;overflow:hidden;
+      box-shadow:0 8px 32px rgba(0,0,0,.12);border:3px solid var(--verde-c)">
+      <img src="assets/img/img-220d5f04b3b6.jpg" alt="Preservação muscular"
+           style="width:100%;display:block;max-height:340px;object-fit:cover;object-position:center" loading="lazy" decoding="async">
+      <div style="background:var(--navy);padding:10px 16px;display:flex;align-items:center;gap:10px">
+        <span style="font-family:var(--F);font-size:11px;font-weight:600;letter-spacing:2px;
+          color:rgba(255,255,255,.45);text-transform:uppercase">Massa Muscular · Preservação é Essencial</span>
+      </div>
+    </div>
+    <div class="num-sec" style="margin-top:44px"><div class="num-badge">03</div>
+      <h2 style="margin:0;padding:0;border:none;font-size:clamp(16px,3vw,20px)">Depois dos 50 anos, o cuidado precisa ser ainda maior</h2>
+    </div>
+    <p>Com o envelhecimento, o corpo naturalmente perde massa muscular. Esse processo é chamado de <strong>sarcopenia</strong> e está diretamente ligado à redução da força, da mobilidade e da independência funcional.</p>
+
+    <div class="caixa-ouro">
+      <div class="caixa-label">⚠️ Alerta — Sociedade Brasileira de Geriatria e Gerontologia</div>
+      <h3>O emagrecimento rápido em idosos exige atenção especial</h3>
+      <p>A SBGG alerta que a combinação entre <strong>redução do apetite, perda acelerada de peso e baixa ingestão proteica</strong> pode acelerar a perda muscular e aumentar o risco de fragilidade física — especialmente quando ocorre sem treino de força e sem acompanhamento adequado.</p>
+    </div>
+
+    <div class="num-sec" style="margin-top:44px"><div class="num-badge">04</div>
+      <h2 style="margin:0;padding:0;border:none;font-size:clamp(16px,3vw,20px)">O uso estético e o alerta da ciência</h2>
+    </div>
+    <p>Pesquisadores da Universidade de São Paulo, em parceria com universidades internacionais, publicaram em 2025 um estudo na revista <em>Obesity</em> analisando o crescimento do uso dessas medicações por pessoas <strong>sem diabetes e sem obesidade</strong>, motivadas principalmente por padrões estéticos e influência das redes sociais.</p>
+    <p>Os pesquisadores alertam que ainda faltam estudos robustos sobre os efeitos de longo prazo em pessoas sem indicação clínica — e chamam atenção para o impacto das redes sociais na popularização dessas medicações como soluções rápidas, muitas vezes sem orientação adequada ou necessidade clínica.</p>
+
+    <div class="num-sec" style="margin-top:44px"><div class="num-badge">05</div>
+      <h2 style="margin:0;padding:0;border:none;font-size:clamp(16px,3vw,20px)">Por que o treino de força muda tudo isso</h2>
+    </div>
+    <p>O treino de força é um dos principais estímulos para que o corpo <strong>preserve músculo durante o emagrecimento</strong>. Quando o músculo é usado regularmente, o organismo entende que aquela estrutura é necessária. Sem esse estímulo, a tendência é perder massa muscular junto com o peso.</p>
+    <p>Além da estética, o músculo está ligado ao metabolismo, equilíbrio, postura, proteção das articulações, autonomia funcional e qualidade de vida no envelhecimento.</p>
+
+    <div class="num-sec" style="margin-top:44px"><div class="num-badge">06</div>
+      <h2 style="margin:0;padding:0;border:none;font-size:clamp(16px,3vw,20px)">O que defendemos no Estúdio Espaço Saúde</h2>
+    </div>
+    <p>Aqui no estúdio, nosso olhar vai além da balança. O foco é desenvolver capacidades fundamentais para a vida: <strong>força, equilíbrio, mobilidade, coordenação e resistência</strong>. São elas que ajudam uma pessoa a viver com autonomia hoje e no futuro.</p>
+
+    <div class="pullquote">
+      <q>Subir escadas com segurança, carregar compras, brincar com os filhos ou netos, viajar com independência. Tudo isso depende da preservação muscular.</q>
+      <cite>— Fernanda Gimenes, CEO Espaço Saúde</cite>
+    </div>
+
+    
+    <div style="margin:32px 0;border-radius:16px;overflow:hidden;
+      box-shadow:0 8px 32px rgba(0,0,0,.12);border:3px solid var(--ouro)">
+      <img src="assets/img/img-8794a58d8fbb.jpg" alt="Alimentação saudável e proteína"
+           style="width:100%;display:block;max-height:340px;object-fit:cover;object-position:center" loading="lazy" decoding="async">
+      <div style="background:var(--navy);padding:10px 16px;display:flex;align-items:center;gap:10px">
+        <span style="font-family:var(--F);font-size:11px;font-weight:600;letter-spacing:2px;
+          color:rgba(255,255,255,.45);text-transform:uppercase">Nutrição · Proteína & Equilíbrio</span>
+      </div>
+    </div>
+    <div class="refs">
+      <h4>📚 Referências Científicas</h4>
+      <a href="https://jornal.usp.br/ciencias/estetica-cultura-e-classe-o-que-esta-por-tras-do-uso-de-canetas-emagrecedoras-sem-indicacao/" target="_blank">
+        <div class="ref-fonte">Universidade de São Paulo · Obesity, 2025</div>
+        Estudo sobre uso off-label de agonistas GLP-1 — Estetica, cultura e classe social
+      </a>
+      <a href="https://sbgg.org.br/canetas-emagrecedoras-podem-acelerar-declinio-funcional-em-pessoas-idosas/" target="_blank">
+        <div class="ref-fonte">SBGG · Sociedade Brasileira de Geriatria e Gerontologia, 2026</div>
+        Canetas emagrecedoras podem acelerar declínio funcional em pessoas idosas
+      </a>
+      <a href="https://sbgg.org.br/diagnostico-e-tratamento-da-sarcopenia/" target="_blank">
+        <div class="ref-fonte">SBGG</div>
+        Recomendações para diagnóstico e tratamento da sarcopenia no Brasil
+      </a>
+    </div>
+
+    <div class="aviso-cientifico">
+      <div class="ico">ℹ️</div>
+      <p>Este conteúdo possui caráter exclusivamente educativo e informativo, baseado em literatura científica publicada. Não representa indicação nem contraindicação de medicamentos e não substitui avaliação, diagnóstico ou acompanhamento médico.</p>
+    </div>
+
+    
+    <!-- VÍDEO YOUTUBE — FERNANDA -->
+    <div style="margin:48px 0 8px">
+      <div style="font-family:var(--F);font-size:11px;font-weight:800;letter-spacing:4px;
+        color:var(--roxo);text-transform:uppercase;margin-bottom:16px;text-align:center">
+        🎬 Assista no YouTube
+      </div>
+      <a href="https://youtu.be/mDMHr_OjOZU" target="_blank" rel="noopener"
+         style="display:block;border-radius:18px;overflow:hidden;text-decoration:none;
+         box-shadow:0 10px 36px rgba(13,27,42,.22);position:relative;transition:transform .2s">
+        <img src="assets/img/img-4fa794189703.jpg" alt="Vídeo: Canetas Emagrecedoras — a verdade sobre o músculo, com Fernanda Gimenes"
+             style="width:100%;display:block" loading="lazy" decoding="async">
+        <div style="background:var(--navy);display:flex;align-items:center;gap:12px;
+          padding:16px 22px">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="#FF0000"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>
+          <div style="flex:1">
+            <div style="font-family:var(--F);font-size:16px;font-weight:800;color:#fff;line-height:1.2">
+              Canetas Emagrecedoras: a verdade sobre o músculo</div>
+            <div style="font-family:var(--F);font-size:12px;color:rgba(255,255,255,.55);
+              letter-spacing:.5px;margin-top:3px">youtu.be/mDMHr_OjOZU</div>
+          </div>
+          <span style="font-family:var(--F);font-size:12px;font-weight:700;color:var(--navy);
+            background:#F0C040;padding:8px 16px;border-radius:50px;white-space:nowrap">▶ Assistir</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="cta grad">
+      <h3>Vamos preservar o que importa juntos?</h3>
+      <p>Agende uma avaliação e conheça o treino certo para o seu momento de vida.</p>
+      <div class="btns">
+        <a class="btn-wa" href="https://wa.me/5514998112025?text=Ol%C3%A1%21%20Vi%20a%20Revista%20Espa%C3%A7o%20Sa%C3%BAde%20Edi%C3%A7%C3%A3o%20006%20e%20quero%20agendar%20minha%20avalia%C3%A7%C3%A3o%21" target="_blank"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> &nbsp;Falar pelo WhatsApp</a>
+        <a class="btn-form" href="https://forms.gle/gAqBU1NqvcuZ7rKi9" target="_blank">📋 &nbsp;Acessar formulário</a>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="div"></div>
+
+
+<!-- ═══════════ ARTIGO MAURO ═══════════ -->
+<section id="artigo">
+  <div class="sh" style="background:linear-gradient(180deg,var(--navy-m),#0A2235)">
+    <div class="sh-in">
+      <div class="sh-tag">❤️ Coluna Especialista</div>
+      <h2 class="sh-h">Exercício e Saúde<br><em>Cardiorrespiratória:</em><br>o que você precisa saber!</h2>
+      <p class="sh-sub">Entenda como o movimento fortalece o coração, aumenta a longevidade e transforma sua qualidade de vida.</p>
+      <div class="chip">
+        <img src="assets/img/img-e5189b4f0aec.jpg"
+             alt="Prof. Dr. Mauro Guiselini"
+             style="width:56px;height:56px;border-radius:50%;object-fit:cover;
+             object-position:top center;flex-shrink:0;border:2px solid rgba(255,255,255,.25)" loading="lazy" decoding="async">
+        <div>
+          <div class="chip-name">Prof. Dr. Mauro Guiselini</div>
+          <div class="chip-role">Dr. em Ciências do Movimento Humano · Colunista</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="corpo">
+    <div style="float:right;margin:0 0 28px 28px;max-width:230px;width:40%">
+      <div style="border-radius:16px;overflow:hidden;box-shadow:0 8px 32px rgba(13,27,42,.18);
+        border:3px solid var(--roxo-c)">
+        <img src="assets/img/img-e5189b4f0aec.jpg"
+             alt="Prof. Dr. Mauro Guiselini" style="width:100%;display:block;object-fit:cover" loading="lazy" decoding="async">
+      </div>
+      <div style="background:var(--navy);padding:12px 14px;border-radius:0 0 13px 13px;margin-top:-4px">
+        <div style="font-family:var(--F);font-size:13px;font-weight:800;color:white;line-height:1.3">Prof. Dr. Mauro Guiselini</div>
+        <div style="font-family:var(--S);font-size:12px;color:rgba(255,255,255,.55);font-style:italic;margin-top:2px">Dr. em Ciências do Movimento Humano</div>
+      </div>
+    </div>
+
+    <h2 style="margin-top:0">Sobre o Coração</h2>
+    <p>O coração, o nosso amigo do peito, é uma máquina fantástica que trabalha sem parar, desde o nascimento até não se sabe quando. Nenhum engenheiro conseguiu construir uma engenhoca que trabalha, trabalha, sem descanso, com um mínimo de combustível. Porém, para ser saudável, ele precisa ser estimulado.</p>
+    <p>Diferente das outras máquinas que se desgastam com o trabalho, o coração precisa ser solicitado para que o músculo cardíaco seja fortalecido e consiga bombear sangue para todo o corpo. Em repouso ele pulsa cerca de <strong>60 a 80 batidas por minuto</strong> — a famosa frequência cardíaca em repouso (F.C.Rp).</p>
+    <div style="clear:both;padding-top:8px"></div>
+
+    <div class="caixa-ouro">
+      <div class="caixa-label">✦ Curiosidade Pedagógica</div>
+      <h3>Sabe quantos litros de sangue o coração bombeia por minuto?</h3>
+      <p>Imagine um adulto saudável em repouso, com frequência cardíaca de <span class="stat">70 bpm</span> e volume sistólico de <span class="stat">70 mL/batida</span></p>
+      <p>Multiplicando: <strong>70 mL × 70 bpm =</strong> <span class="stat">5,0 L/min</span> — exatamente o valor médio encontrado na literatura científica.</p>
+      <p>Durante exercício intenso, esse débito pode aumentar <strong>5 a 7 vezes</strong>, chegando a <span class="stat">20–35 L/min</span> em atletas bem treinados!</p>
+    </div>
+
+    <h2>O que é Saúde Cardiorrespiratória?</h2>
+    <p>A saúde cardiorrespiratória é definida pela eficiência com que os sistemas cardiovascular e respiratório trabalham juntos durante o esforço físico, realizando quatro funções essenciais:</p>
+    <ul class="lista azul">
+      <li><span class="ico">💨</span>Captar oxigênio do ar</li>
+      <li><span class="ico">🩸</span>Transferi-lo para o sangue</li>
+      <li><span class="ico">🏃</span>Transportá-lo até os músculos</li>
+      <li><span class="ico">⚡</span>Utilizá-lo para produzir energia durante o esforço</li>
+    </ul>
+
+    <h2>Por que Treinar a Resistência Aeróbica?</h2>
+    
+    <div style="margin:32px 0;border-radius:16px;overflow:hidden;
+      box-shadow:0 8px 32px rgba(0,0,0,.12);border:3px solid var(--roxo-c)">
+      <img src="assets/img/img-e5dd5f804917.jpg" alt="Exercício aeróbico"
+           style="width:100%;display:block;max-height:340px;object-fit:cover;object-position:center 40%" loading="lazy" decoding="async">
+      <div style="background:var(--navy);padding:10px 16px;display:flex;align-items:center;gap:10px">
+        <span style="font-family:var(--F);font-size:11px;font-weight:600;letter-spacing:2px;
+          color:rgba(255,255,255,.45);text-transform:uppercase">Treinamento Aeróbico · Coração em Movimento</span>
+      </div>
+    </div>
+    <p>A American Heart Association recomenda que a aptidão cardiorrespiratória seja tratada como um <strong>"sinal vital"</strong> clínico — fortemente associada ao risco de doenças cardiovasculares e à mortalidade geral.</p>
+    <p>Pessoas com <strong>baixa aptidão cardiorrespiratória</strong> têm risco maior de:</p>
+    <ul class="lista aviso">
+      <li>Doenças cardíacas</li>
+      <li>AVC (derrame cerebral)</li>
+      <li>Hipertensão arterial</li>
+      <li>Diabetes tipo 2</li>
+      <li>Morte prematura por todas as causas</li>
+    </ul>
+
+    <h2
+    <div style="margin:32px 0;border-radius:16px;overflow:hidden;
+      box-shadow:0 8px 32px rgba(0,0,0,.12);border:3px solid var(--roxo-c)">
+      <img src="assets/img/img-7319bc58d3dd.jpg" alt="Modelo anatômico do coração humano"
+           style="width:100%;display:block;max-height:320px;object-fit:cover;object-position:center 30%" loading="lazy" decoding="async">
+      <div style="background:var(--navy);padding:10px 16px;display:flex;align-items:center;gap:10px">
+        <span style="font-family:var(--F);font-size:11px;font-weight:600;letter-spacing:2px;
+          color:rgba(255,255,255,.45);text-transform:uppercase">❤️ Saúde Cardiovascular · O Coração em Detalhe</span>
+      </div>
+    </div>
+
+    <h2>Benefícios Baseados em Evidências</h2>
+    <div class="bcards">
+      <div class="bc"><div class="bc-ico">🫀</div><div><div class="bc-h">1. Redução do Risco Cardiovascular</div><p class="bc-p">A atividade física regular diminui significativamente o risco de infarto e AVC, atuando como prevenção primária e secundária.</p></div></div>
+      <div class="bc"><div class="bc-ico">💨</div><div><div class="bc-h">2. Melhora do VO₂ Máximo</div><p class="bc-p">O exercício aumenta a eficiência do coração e dos pulmões — o VO₂ máx é um dos maiores preditores de longevidade conhecidos pela ciência.</p></div></div>
+      <div class="bc"><div class="bc-ico">🩸</div><div><div class="bc-h">3. Controle de Pressão, Colesterol e Glicemia</div><p class="bc-p">Adaptações metabólicas e vasculares que ajudam a controlar hipertensão, diabetes e dislipidemia — fatores centrais para a saúde do coração.</p></div></div>
+      <div class="bc"><div class="bc-ico">⚖️</div><div><div class="bc-h">4. Controle do Peso e Metabolismo</div><p class="bc-p">Combinado com alimentação adequada e treinamento resistido, é fundamental nos programas de emagrecimento e preservação muscular.</p></div></div>
+      <div class="bc"><div class="bc-ico">🧠</div><div><div class="bc-h">5. Saúde Mental e Bem-estar</div><p class="bc-p">Reduz estresse, ansiedade e depressão — fatores que também aumentam o risco cardiovascular quando não tratados.</p></div></div>
+      <div class="bc"><div class="bc-ico">🩺</div><div><div class="bc-h">6. Mais Longevidade</div><p class="bc-p">Pessoas fisicamente ativas vivem mais e com melhor qualidade de vida, com menor mortalidade por doenças cardíacas.</p></div></div>
+      <div class="bc"><div class="bc-ico">🔄</div><div><div class="bc-h">7. Benefícios para Quem já tem Doença Cardíaca</div><p class="bc-p">O exercício é eficaz também na prevenção secundária, sendo aliado essencial para pacientes em reabilitação cardiovascular.</p></div></div>
+    </div>
+
+    <!-- PLAYER YOUTUBE MAURO -->
+    <a href="https://youtu.be/nbeOzrRP-ic" target="_blank"
+       style="display:block;text-decoration:none;margin:40px 0;border-radius:18px;
+       overflow:hidden;box-shadow:0 12px 48px rgba(0,0,0,.25);position:relative;
+       cursor:pointer">
+
+      <!-- THUMBNAIL — foto do Mauro como capa -->
+      <div style="position:relative;width:100%;padding-top:56.25%;overflow:hidden;
+        background:var(--navy)">
+        <img src="assets/img/img-e5189b4f0aec.jpg"
+             alt="Vídeo Prof. Dr. Mauro Guiselini"
+             style="position:absolute;top:0;left:0;width:100%;height:100%;
+             object-fit:cover;object-position:top center;
+             filter:brightness(.55) saturate(1.1)" loading="lazy" decoding="async">
+
+        <!-- GRADIENTE SOBRE A FOTO -->
+        <div style="position:absolute;inset:0;
+          background:linear-gradient(135deg,rgba(139,47,201,.55) 0%,rgba(15,124,107,.45) 100%)">
+        </div>
+
+        <!-- BOTÃO PLAY -->
+        <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);
+          width:72px;height:72px;border-radius:50%;
+          background:rgba(255,255,255,.95);
+          display:flex;align-items:center;justify-content:center;
+          box-shadow:0 4px 24px rgba(0,0,0,.4);
+          transition:transform .2s">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="#FF0000">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+        </div>
+
+        <!-- BADGE DISPONÍVEL -->
+        <div style="position:absolute;top:16px;right:16px;
+          background:#FF0000;color:white;font-family:var(--F);
+          font-size:11px;font-weight:800;letter-spacing:1.5px;
+          text-transform:uppercase;padding:6px 14px;border-radius:50px">
+          📅 Disponível em 01/06/2026
+        </div>
+
+        <!-- TEXTO NA PARTE INFERIOR -->
+        <div style="position:absolute;bottom:0;left:0;right:0;
+          padding:24px 20px 20px;
+          background:linear-gradient(to top,rgba(0,0,0,.85) 0%,transparent 100%)">
+          <div style="font-family:var(--F);font-size:11px;font-weight:700;
+            letter-spacing:3px;color:rgba(255,255,255,.65);text-transform:uppercase;
+            margin-bottom:6px">▶ Assista no YouTube</div>
+          <div style="font-family:var(--F);font-size:clamp(15px,3.5vw,20px);
+            font-weight:900;color:white;line-height:1.25">
+            Escolha dos Exercícios para a Saúde Cardiorrespiratória
+          </div>
+          <div style="font-family:var(--S);font-size:14px;color:rgba(255,255,255,.7);
+            font-style:italic;margin-top:4px">
+            Prof. Dr. Mauro Guiselini
+          </div>
+        </div>
+      </div>
+
+      <!-- BARRA INFERIOR -->
+      <div style="background:var(--navy);padding:14px 20px;display:flex;
+        align-items:center;gap:12px">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="#FF0000">
+          <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+        </svg>
+        <span style="font-family:var(--F);font-size:13px;font-weight:700;
+          color:white;letter-spacing:1px">Assistir no YouTube</span>
+        <span style="margin-left:auto;font-family:var(--F);font-size:11px;
+          color:rgba(255,255,255,.45);letter-spacing:1px">youtu.be/nbeOzrRP-ic</span>
+      </div>
+    </a>
+
+    <!-- CURRÍCULO DR. MAURO -->
+    <div style="background:white;border-radius:18px;padding:36px 28px;margin:40px 0;
+      box-shadow:0 4px 24px rgba(0,0,0,.08);border-top:5px solid var(--roxo)">
+
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:24px">
+        <img src="assets/img/img-e5189b4f0aec.jpg"
+             alt="Prof. Dr. Mauro Guiselini"
+             style="width:72px;height:72px;border-radius:50%;object-fit:cover;
+             object-position:top center;flex-shrink:0;border:3px solid var(--roxo-c)" loading="lazy" decoding="async">
+        <div>
+          <div style="font-family:var(--F);font-size:17px;font-weight:900;color:var(--navy);line-height:1.2">Prof. Dr. Mauro Guiselini</div>
+          <div style="font-family:var(--S);font-size:13px;color:var(--soft);font-style:italic;margin-top:3px">Dr. em Ciências do Movimento Humano · CREF 0042-SP/G</div>
+        </div>
+      </div>
+
+      <div style="font-family:var(--F);font-size:10px;font-weight:800;letter-spacing:4px;
+        color:var(--roxo);text-transform:uppercase;margin-bottom:20px;
+        padding-bottom:10px;border-bottom:2px solid var(--roxo-c)">Sobre o Colunista</div>
+
+      <ul style="list-style:none;padding:0;margin:0 0 28px;display:grid;gap:12px">
+        <li style="display:flex;align-items:flex-start;gap:12px;font-family:var(--S);font-size:17px;color:var(--txt);line-height:1.7">
+          <span style="color:var(--roxo);font-weight:900;flex-shrink:0;margin-top:2px">◆</span>
+          Doutor em Ciências do Movimento Humano.
+        </li>
+        <li style="display:flex;align-items:flex-start;gap:12px;font-family:var(--S);font-size:17px;color:var(--txt);line-height:1.7">
+          <span style="color:var(--roxo);font-weight:900;flex-shrink:0;margin-top:2px">◆</span>
+          Especialista em atividade física, saúde e longevidade.
+        </li>
+        <li style="display:flex;align-items:flex-start;gap:12px;font-family:var(--S);font-size:17px;color:var(--txt);line-height:1.7">
+          <span style="color:var(--roxo);font-weight:900;flex-shrink:0;margin-top:2px">◆</span>
+          Criador do Treinamento MultiFuncional.
+        </li>
+        <li style="display:flex;align-items:flex-start;gap:12px;font-family:var(--S);font-size:17px;color:var(--txt);line-height:1.7">
+          <span style="color:var(--roxo);font-weight:900;flex-shrink:0;margin-top:2px">◆</span>
+          Autor de 40 livros na área de Educação Física e saúde.
+        </li>
+        <li style="display:flex;align-items:flex-start;gap:12px;font-family:var(--S);font-size:17px;color:var(--txt);line-height:1.7">
+          <span style="color:var(--roxo);font-weight:900;flex-shrink:0;margin-top:2px">◆</span>
+          Mais de 50 anos de atuação profissional e acadêmica.
+        </li>
+        <li style="display:flex;align-items:flex-start;gap:12px;font-family:var(--S);font-size:17px;color:var(--txt);line-height:1.7">
+          <span style="color:var(--roxo);font-weight:900;flex-shrink:0;margin-top:2px">◆</span>
+          Diretor do Instituto Mauro Guiselini de Ensino e Pesquisa.
+        </li>
+        <li style="display:flex;align-items:flex-start;gap:12px;font-family:var(--S);font-size:17px;color:var(--txt);line-height:1.7">
+          <span style="color:var(--roxo);font-weight:900;flex-shrink:0;margin-top:2px">◆</span>
+          CREF: 0042-SP/G.
+        </li>
+      </ul>
+
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a href="https://www.youtube.com/@mauroguiselini" target="_blank"
+           style="display:inline-flex;align-items:center;gap:8px;background:#FF0000;
+           color:white;font-family:var(--F);font-size:12px;font-weight:700;
+           letter-spacing:1px;text-transform:uppercase;text-decoration:none;
+           border-radius:50px;padding:10px 20px;box-shadow:0 4px 14px rgba(255,0,0,.25)">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          YouTube
+        </a>
+        <a href="https://www.instagram.com/mauroguiselini" target="_blank"
+           style="display:inline-flex;align-items:center;gap:8px;
+           background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);
+           color:white;font-family:var(--F);font-size:12px;font-weight:700;
+           letter-spacing:1px;text-transform:uppercase;text-decoration:none;
+           border-radius:50px;padding:10px 20px;box-shadow:0 4px 14px rgba(188,24,136,.25)">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          Instagram
+        </a>
+        <a href="https://www.mauroguiselini.com.br" target="_blank"
+           style="display:inline-flex;align-items:center;gap:8px;background:var(--navy);
+           color:white;font-family:var(--F);font-size:12px;font-weight:700;
+           letter-spacing:1px;text-transform:uppercase;text-decoration:none;
+           border-radius:50px;padding:10px 20px;box-shadow:0 4px 14px rgba(13,27,42,.25)">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          Site oficial
+        </a>
+      </div>
+    </div>
+  </div>
+
+</section>
+<div class="div"></div>
+
+
+<!-- ═══════════ DEPOIMENTO KARLA ═══════════ -->
+<section id="karla">
+  <div class="sh" style="background:linear-gradient(160deg,#1a0a2e 0%,#2e1060 50%,#1a2e1a 100%)">
+    <div class="sh-in">
+      <!-- Hero photo Karla+Lucca -->
+    <div style="margin:-44px -24px 36px;position:relative;overflow:hidden;max-height:340px">
+      <img src="assets/img/img-93b384c34693.jpg"
+           alt="Karla e Lucca"
+           style="width:100%;display:block;object-fit:cover;object-position:center 20%;
+           filter:brightness(0.72) saturate(1.1)" loading="lazy" decoding="async">
+
+      <div style="position:absolute;bottom:24px;left:24px;right:24px">
+        <div style="font-family:var(--F);font-size:10px;font-weight:800;letter-spacing:4px;
+          color:#F9A8D4;text-transform:uppercase;margin-bottom:8px">💬 Depoimento · Edição 006</div>
+        <div style="font-family:var(--F);font-size:clamp(11px,2.5vw,14px);font-weight:700;
+          color:rgba(255,255,255,.65);letter-spacing:1px">Karla e Lucca Rossi</div>
+      </div>
+    </div>
+    <div class="sh-tag" style="display:none">💬 Depoimento · Edição 006</div>
+      <h2 class="sh-h" style="font-size:clamp(20px,5vw,40px)">
+        Ser Mãe Atípica:<br>
+        <em style="color:#F9A8D4">Entre Diagnósticos,<br>Lutas e Esperança</em>
+      </h2>
+      <p class="sh-sub">A história de Karla e do Lucca — e como o Espaço Saúde fez parte dessa jornada.</p>
+      <div class="chip" style="background:rgba(249,168,212,.08);border-color:rgba(249,168,212,.2)">
+        <img src="assets/img/img-9974ea5aafaf.jpg" alt="Karla" style="width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:top center;flex-shrink:0;border:2px solid rgba(249,168,212,.4)" loading="lazy" decoding="async">
+        <div>
+          <div class="chip-name">Karla</div>
+          <div class="chip-role">Mãe do Lucca Rossi · Profissional da Educação</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="corpo">
+
+    <!-- ABERTURA COM DESTAQUE -->
+    <div style="background:white;border-radius:18px;padding:32px 28px;margin:0 0 40px;
+      box-shadow:0 4px 24px rgba(0,0,0,.08);border-top:5px solid #DB2777;position:relative">
+      <div style="font-family:var(--F);font-size:10px;font-weight:800;letter-spacing:4px;
+        color:#DB2777;text-transform:uppercase;margin-bottom:14px">✦ Relato em primeira pessoa</div>
+      <p style="font-family:var(--S);font-size:20px;font-style:italic;color:var(--navy);
+        line-height:1.85;margin:0;text-align:justify">
+        "Ser uma mãe atípica transformou completamente a minha vida. Descobri que meu filho era autista quando ele tinha apenas 2 anos. E mãe não se engana… o coração da gente sente quando algo é diferente."
+      </p>
+    </div>
+
+    <!-- Lucca portrait -->
+    <div style="float:right;margin:0 0 24px 24px;max-width:200px;width:38%">
+      <div style="border-radius:14px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.18);
+        border:3px solid rgba(249,168,212,.4)">
+        <img src="assets/img/img-b2c580ac8ce1.jpg" alt="Lucca" style="width:100%;display:block" loading="lazy" decoding="async">
+      </div>
+      <div style="background:var(--navy);padding:10px 12px;border-radius:0 0 11px 11px;margin-top:-3px;text-align:center">
+        <div style="font-family:var(--F);font-size:12px;font-weight:800;color:#F9A8D4">Lucca Rossi</div>
+      </div>
+    </div>
+    <p>Desde muito pequeno o Lucca era muito agitado, tinha dificuldade para se comunicar e alguns comportamentos diferentes das outras crianças. Mesmo assim, receber a confirmação não foi fácil. Passei por momentos de medo, insegurança e muitas dúvidas sobre o futuro. Depois dele passar por avaliações e acompanhamentos, veio o diagnóstico. Foi um misto de sentimentos: preocupação, mas também alívio por finalmente entender meu filho e poder ajudá-lo da melhor forma.</p>
+
+    <div style="clear:both"></div>
+    <p>Com o tempo aprendi que ser mãe atípica é viver uma luta diária cheia de amor, dedicação e descobertas. Cada pequena conquista do meu filho se tornou enorme para mim. Aprendi a comemorar coisas simples, como um olhar, uma palavra nova, um abraço ou uma evolução no desenvolvimento.</p>
+
+    <p>Hoje entendo que meu filho não é limitado pelo diagnóstico. Ele é uma criança cheia de potencial, carinho e luz. A caminhada não é fácil, existem dias difíceis, preconceitos e cansaço, mas também existem momentos inesquecíveis e muito amor envolvido.</p>
+
+    <!-- DIAGNÓSTICOS -->
+    <div class="caixa-ouro" style="background:linear-gradient(135deg,#1a0a2e,#2e1060)">
+      <div class="caixa-label" style="color:#F9A8D4">💜 Os diagnósticos do Lucca</div>
+      <h3>Autismo nível 1 + TDAH + Frouxidão Ligamentar</h3>
+      <p>Além do autismo nível 1 de suporte e do TDAH, veio outra descoberta: frouxidão ligamentar. Ainda no 2º ano escolar, o Lucca reclamava de dores nas articulações e chorava porque não conseguia fazer a letra manuscrita. <strong>Eu sabia que não era normal uma criança de 6 anos sofrer daquela forma.</strong></p>
+    </div>
+
+    <!-- Foto atendimento 1: avaliação postural -->
+    <div style="margin:32px 0;border-radius:16px;overflow:hidden;
+      box-shadow:0 8px 32px rgba(0,0,0,.15);border:3px solid rgba(147,51,234,.25)">
+      <img src="assets/img/img-99c384a01e96.jpg" alt="Avaliação postural do Lucca no Espaço Saúde"
+           style="width:100%;display:block;max-height:380px;object-fit:cover;object-position:top" loading="lazy" decoding="async">
+      <div style="background:var(--navy);padding:10px 16px;display:flex;align-items:center;gap:10px">
+        <span style="font-size:18px">📋</span>
+        <span style="font-family:var(--F);font-size:11px;font-weight:700;letter-spacing:2px;
+          color:rgba(255,255,255,.55);text-transform:uppercase">Avaliação postural do Lucca no Espaço Saúde</span>
+      </div>
+    </div>
+    <p>Então começou novamente a busca por respostas. Consultas, exames, médicos… até que veio o diagnóstico da frouxidão ligamentar. Passamos por vários médicos e fisioterapeutas, e todos recomendavam exercícios para fortalecimento muscular. Tentei natação, karatê, crossfit infantil — enfim, quase tudo.</p>
+
+    <p>Existia também o Pilates, mas naquela época em Marília quase não havia Pilates voltado para crianças, apenas para adultos. Até tentei iniciar com ele, mas não deu muito certo porque ele ainda era pequeno e os exercícios eram difíceis para a idade.</p>
+
+    <!-- VIRADA -->
+    <div style="display:flex;gap:20px;align-items:flex-start;margin:32px 0;
+      background:white;border-radius:16px;padding:24px;
+      box-shadow:0 4px 24px rgba(0,0,0,.08);border-left:5px solid #DB2777">
+      <div style="flex-shrink:0;width:90px">
+        <img src="assets/img/img-9974ea5aafaf.jpg" alt="Karla"
+             style="width:90px;height:90px;border-radius:50%;object-fit:cover;
+             object-position:top center;border:3px solid #DB2777;display:block" loading="lazy" decoding="async">
+        <div style="font-family:var(--F);font-size:10px;font-weight:700;
+          color:#DB2777;text-align:center;margin-top:8px;letter-spacing:1px">Karla</div>
+      </div>
+      <div style="flex:1">
+        <q style="font-family:var(--S);font-size:18px;font-style:italic;color:var(--navy);
+          line-height:1.7;quotes:none;display:block;text-align:justify">
+          Quando somos mães atípicas, vivemos constantemente procurando caminhos que possam aliviar as dores dos nossos filhos e dar a eles mais qualidade de vida — e foi aí que uma nova história começou.
+        </q>
+        <cite style="display:block;margin-top:12px;font-family:var(--F);font-size:12px;
+          font-weight:700;color:#DB2777;letter-spacing:1px">— Karla, mãe do Lucca</cite>
+      </div>
+    </div>
+
+    <p>Foi então que Lucas Herculiani Amaral veio falar comigo sobre o Pilates. Lembro como se fosse hoje. Em meio a tantas dúvidas, medos e buscas, ele apareceu me dizendo que o Pilates poderia fazer muito bem para o Lucca e que no Espaço Saúde existiam ótimos profissionais preparados para acolhê-lo e cuidar do seu desenvolvimento.</p>
+
+    <p>Talvez ele nem imaginasse o quanto aquelas palavras trouxeram esperança para o meu coração de mãe.</p>
+
+    <!-- Foto atendimento 2: pilates reformer -->
+    <div style="margin:32px 0;border-radius:16px;overflow:hidden;
+      box-shadow:0 8px 32px rgba(0,0,0,.15);border:3px solid rgba(219,39,119,.25)">
+      <img src="assets/img/img-5f7f365281b8.jpg" alt="Lucca no Pilates com o instrutor no Espaço Saúde"
+           style="width:100%;display:block;max-height:380px;object-fit:cover;object-position:top" loading="lazy" decoding="async">
+      <div style="background:var(--navy);padding:10px 16px;display:flex;align-items:center;gap:10px">
+        <span style="font-size:18px">🧘</span>
+        <span style="font-family:var(--F);font-size:11px;font-weight:700;letter-spacing:2px;
+          color:rgba(255,255,255,.55);text-transform:uppercase">Lucca em sessão de Pilates no Espaço Saúde</span>
+      </div>
+    </div>
+    <h2>O que o Pilates trouxe para o Lucca</h2>
+    <div class="bcards">
+      <div class="bc" style="border-color:#9333EA"><div class="bc-ico">💪</div><div><div class="bc-h">Fortalecimento Muscular</div><p class="bc-p">Os exercícios ajudaram diretamente nas dores causadas pela frouxidão ligamentar, dando mais suporte às articulações.</p></div></div>
+      <div class="bc" style="border-color:#DB2777"><div class="bc-ico">⚖️</div><div><div class="bc-h">Equilíbrio e Coordenação</div><p class="bc-p">Ganhos significativos que impactaram diretamente na qualidade de vida e na autonomia do dia a dia.</p></div></div>
+      <div class="bc" style="border-color:#9333EA"><div class="bc-ico">🧠</div><div><div class="bc-h">Concentração</div><p class="bc-p">O método Pilates favoreceu o foco e a atenção — benefício especialmente importante para crianças com TDAH.</p></div></div>
+      <div class="bc" style="border-color:#DB2777"><div class="bc-ico">😊</div><div><div class="bc-h">Qualidade de Vida</div><p class="bc-p">Menos dores, mais autonomia, mais independência. Uma vida mais digna e feliz para o Lucca.</p></div></div>
+    </div>
+
+    <p>Sempre fomos muito bem acolhidos, tanto eu quanto meu filho. Cada atendimento, cada conversa e cada cuidado fizeram toda diferença durante o tratamento dele. O Pilates no Espaço Saúde foi — e continua sendo — essencial para o desenvolvimento do Lucca.</p>
+
+    <div style="background:linear-gradient(135deg,#1a0a2e,#2e1060,#1a2e1a);border-radius:18px;
+      padding:36px 28px;text-align:center;margin:40px 0;position:relative;overflow:hidden;
+      box-shadow:0 8px 40px rgba(147,51,234,.25)">
+      <div style="position:absolute;top:0;left:0;right:0;height:4px;
+        background:linear-gradient(90deg,#9333EA,#DB2777,var(--ouro))"></div>
+      <div style="font-size:36px;margin-bottom:14px">💜</div>
+      <p style="font-family:var(--S);font-size:19px;font-style:italic;color:white;
+        line-height:1.8;margin:0 0 12px">
+        "Como mãe, sou imensamente grata por ter encontrado profissionais tão preparados e acolhedores quando mais precisei. Quando encontramos pessoas que realmente se importam com nossos filhos, tudo fica um pouco mais leve."
+      </p>
+      <div style="font-family:var(--F);font-size:13px;font-weight:700;color:#F9A8D4;
+        letter-spacing:2px;text-transform:uppercase;margin-top:18px">— Karla, mãe do Lucca Rossi</div>
+    </div>
+
+  </div>
+</section>
+<div class="div"></div>
+
+
+
+
+
+<!-- ═══════════ LETICIA LORANDI ═══════════ -->
+<section id="leticia">
+  <div class="sh" style="background:linear-gradient(160deg,#1a1008 0%,#2e200a 50%,#0D1E2A 100%)">
+    <div style="position:absolute;top:0;left:0;right:0;height:4px;
+      background:linear-gradient(90deg,var(--ouro),#D4A017,var(--verde-c))"></div>
+    <div class="sh-in">
+      <div class="sh-tag" style="background:rgba(201,162,39,.15);border:2px solid var(--ouro);color:var(--ouro-c)">
+        🦴 Fisioterapia & Pilates
+      </div>
+      <h2 class="sh-h" style="font-size:clamp(22px,5vw,42px)">
+        Dor Lombar Crônica:<br>
+        <em style="color:var(--ouro-c)">O que a ciência diz e como o Pilates pode ajudar</em>
+      </h2>
+      <p class="sh-sub">Entenda por que tratar a lombar vai muito além dos exames de imagem — e como o movimento pode ser seu maior aliado.</p>
+      <div class="chip" style="background:rgba(201,162,39,.08);border-color:rgba(201,162,39,.3)">
+        <img src="assets/img/img-71b4142cd62a.jpg"
+             alt="Dra. Leticia Pereira Lorandi"
+             style="width:56px;height:56px;border-radius:50%;object-fit:cover;
+             object-position:top center;flex-shrink:0;border:2px solid var(--ouro)" loading="lazy" decoding="async">
+        <div>
+          <div class="chip-name">Dra. Leticia Pereira Lorandi</div>
+          <div class="chip-role">Fisioterapeuta Traumato-Ortopédica · Instrutora de Pilates</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="corpo">
+
+    <!-- FOTO DA DRA. LETICIA (flutuando à direita) -->
+    <div style="float:right;margin:0 0 28px 28px;max-width:230px;width:40%">
+      <div style="border-radius:16px;overflow:hidden;
+        box-shadow:0 8px 32px rgba(13,27,42,.18);border:3px solid var(--ouro)">
+        <img src="assets/img/img-71b4142cd62a.jpg"
+             alt="Dra. Leticia Pereira Lorandi"
+             style="width:100%;display:block;object-fit:cover" loading="lazy" decoding="async">
+      </div>
+      <div style="background:var(--navy);padding:12px 14px;border-radius:0 0 13px 13px;margin-top:-4px">
+        <div style="font-family:var(--F);font-size:13px;font-weight:800;color:white;line-height:1.3">Dra. Leticia Lorandi</div>
+        <div style="font-family:var(--S);font-size:12px;color:rgba(255,255,255,.55);font-style:italic;margin-top:2px">Fisioterapeuta · Instrutora de Pilates</div>
+      </div>
+    </div>
+
+    <h2 style="margin-top:0;border-color:var(--ouro)">Introdução</h2>
+    <p>A <strong>dor lombar crônica (DLC)</strong>, definida como dor lombar com duração superior a 12 semanas, representa um importante problema de saúde pública. Apesar de sua alta prevalência, a maioria dos casos é classificada como dor lombar inespecífica, sem uma causa estrutural claramente identificável.</p>
+    <p>Estudos demonstram alta prevalência de alterações como protrusões discais, degeneração e hérnias em indivíduos assintomáticos. Dessa forma, exames de imagem apresentam baixa capacidade de explicar a intensidade, duração ou prognóstico da dor lombar crônica. A interpretação estrutural excessiva pode contribuir para <strong>medo, evitação do movimento e maior incapacidade funcional.</strong></p>
+    <div style="clear:both"></div>
+
+    <h2 style="border-color:var(--ouro)">Modelo Biopsicossocial</h2>
+    <p>A dor lombar crônica deve ser compreendida como resultado da interação entre múltiplos fatores:</p>
+
+    <div class="bcards">
+      <div class="bc" style="border-color:var(--ouro)">
+        <div class="bc-ico">🧬</div>
+        <div>
+          <div class="bc-h">Fatores Biológicos</div>
+          <p class="bc-p">Sensibilização do sistema nervoso e descondicionamento físico.</p>
+        </div>
+      </div>
+      <div class="bc" style="border-color:var(--ouro)">
+        <div class="bc-ico">🧠</div>
+        <div>
+          <div class="bc-h">Fatores Psicológicos</div>
+          <p class="bc-p">Cinesiofobia (medo do movimento), catastrofização e crenças negativas.</p>
+        </div>
+      </div>
+      <div class="bc" style="border-color:var(--ouro)">
+        <div class="bc-ico">🌐</div>
+        <div>
+          <div class="bc-h">Fatores Sociais</div>
+          <p class="bc-p">Estresse, contexto ocupacional e experiências prévias de dor.</p>
+        </div>
+      </div>
+    </div>
+    <p>Esse modelo orienta intervenções mais eficazes e <strong>centradas no paciente</strong>.</p>
+
+    <h2 style="border-color:var(--ouro)">Educação em Dor</h2>
+    <p>A educação em dor reduz crenças disfuncionais, melhora a compreensão do paciente sobre sua condição e favorece o engajamento no tratamento ativo.</p>
+
+    <div class="pullquote" style="border-color:var(--ouro)">
+      <q>O movimento é seguro. Não existe exercício proibido para a lombar — existem adaptações em determinados casos. Dor leve ou desconforto durante o exercício é diferente de lesão. Progressão é mais importante que perfeição.</q>
+      <cite style="color:var(--dourado)">— Dra. Leticia Pereira Lorandi</cite>
+    </div>
+
+    <h2 style="border-color:var(--ouro)">Exercício Terapêutico</h2>
+    <p>O exercício é uma das intervenções com <strong>maior nível de evidência</strong> para dor lombar crônica. Não há superioridade de um método específico, desde que o exercício seja progressivo, individualizado e funcional. No método Pilates, por exemplo, existem exercícios que trabalham o corpo de forma global, sempre respeitando a individualidade e o perfil de cada paciente.</p>
+
+    <!-- EXERCÍCIO 1: FLEXÃO DO TRONCO -->
+    <div style="background:white;border-radius:16px;overflow:hidden;margin:32px 0;
+      box-shadow:0 4px 24px rgba(0,0,0,.08);border-top:4px solid var(--ouro)">
+      <img src="assets/img/img-f52de58ab2a8.jpg"
+           alt="Exercício — Flexão do Tronco Sentado"
+           style="width:100%;display:block;max-height:280px;object-fit:cover;object-position:center" loading="lazy" decoding="async">
+      <div style="padding:20px 22px">
+        <div style="font-family:var(--F);font-size:11px;font-weight:800;color:var(--dourado);
+          letter-spacing:3px;text-transform:uppercase;margin-bottom:8px">Exercício 01</div>
+        <div style="font-family:var(--F);font-size:17px;font-weight:800;color:var(--navy);
+          margin-bottom:10px">Flexão do Tronco Sentado</div>
+        <div style="display:grid;gap:8px">
+          <p style="font-family:var(--S);font-size:16px;color:var(--soft);line-height:1.7;margin:0;text-align:justify">
+            <strong>Objetivo:</strong> Exposição à flexão da coluna e redução do medo de fletir o tronco.
+          </p>
+          <p style="font-family:var(--S);font-size:16px;color:var(--soft);line-height:1.7;margin:0;text-align:justify">
+            <strong>Execução:</strong> Sentado, o paciente flexiona o tronco à frente de forma lenta e controlada, respeitando o conforto.
+          </p>
+          <p style="font-family:var(--S);font-size:16px;color:var(--soft);line-height:1.7;margin:0;text-align:justify">
+            <strong>Por que ajuda:</strong> Flexão não é perigosa. Este exercício ajuda a dessensibilizar o sistema nervoso e melhorar a mobilidade funcional.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXERCÍCIO 2: GATO-VACA -->
+    <div style="background:white;border-radius:16px;overflow:hidden;margin:32px 0;
+      box-shadow:0 4px 24px rgba(0,0,0,.08);border-top:4px solid var(--verde-c)">
+      <img src="assets/img/img-caadfddcdb63.jpg"
+           alt="Exercício — Gato-Vaca"
+           style="width:100%;display:block;max-height:280px;object-fit:cover;object-position:center" loading="lazy" decoding="async">
+      <div style="padding:20px 22px">
+        <div style="font-family:var(--F);font-size:11px;font-weight:800;color:var(--verde-c);
+          letter-spacing:3px;text-transform:uppercase;margin-bottom:8px">Exercício 02</div>
+        <div style="font-family:var(--F);font-size:17px;font-weight:800;color:var(--navy);
+          margin-bottom:10px">Gato–Vaca</div>
+        <div style="display:grid;gap:8px">
+          <p style="font-family:var(--S);font-size:16px;color:var(--soft);line-height:1.7;margin:0;text-align:justify">
+            <strong>Objetivo:</strong> Mobilidade ativa da coluna e modulação da dor.
+          </p>
+          <p style="font-family:var(--S);font-size:16px;color:var(--soft);line-height:1.7;margin:0;text-align:justify">
+            <strong>Execução:</strong> Em quatro apoios, alternar flexão e extensão da coluna com respiração fluida.
+          </p>
+          <p style="font-family:var(--S);font-size:16px;color:var(--soft);line-height:1.7;margin:0;text-align:justify">
+            <strong>Por que ajuda:</strong> Promove movimento global da coluna e reduz a rigidez percebida, além de ter efeito calmante no sistema nervoso.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <h2 style="border-color:var(--ouro)">Pilates e a Cinesiofobia</h2>
+    <p>Muitas pessoas com dor lombar desenvolvem <strong>cinesiofobia</strong> — o medo de se movimentar por acreditar que o movimento pode piorar a dor. O Pilates ajuda a quebrar esse ciclo ao mostrar, na prática, que o movimento pode ser seguro, controlado e benéfico.</p>
+    <p>Por meio de exercícios controlados, progressivos e individualizados, o paciente é encorajado a se movimentar de forma segura, <strong>reduzindo crenças disfuncionais</strong> associadas à fragilidade da coluna. São exercícios que ajudam o corpo a voltar a confiar no movimento — não é sobre alinhar a coluna, mas sobre deixá-la mais forte, móvel e confiante.</p>
+
+    <div class="cta navy">
+      <div class="cta-ico">🩺</div>
+      <h3>Quer saber mais sobre o tratamento?</h3>
+      <p>A Dra. Leticia Pereira Lorandi atende no Espaço Saúde. Fale com a nossa equipe e agende uma avaliação!</p>
+      <div class="btns">
+        <a class="btn-wa" href="https://wa.me/5514998112025?text=Ol%C3%A1%21%20Vi%20a%20Revista%20Espa%C3%A7o%20Sa%C3%BAde%20e%20quero%20saber%20mais%20sobre%20o%20atendimento%20de%20fisioterapia%21" target="_blank">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          &nbsp;Agendar avaliação
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+<div class="div"></div>
+
+
+<!-- ═══════════ ROTA 28 ═══════════ -->
+<section id="rota28">
+
+  <!-- HEADER com logo e foto das profissionais -->
+  <div style="background:linear-gradient(160deg,#0D0820 0%,#1A0E35 50%,#0D1E2A 100%);
+    padding:44px 24px 48px;position:relative;overflow:hidden">
+    <div style="position:absolute;top:0;left:0;right:0;height:5px;
+      background:linear-gradient(90deg,#D800D8,#5B0FAD,#00BFA5)"></div>
+
+    <div style="max-width:780px;margin:0 auto">
+
+      <!-- LOGO ROTA 28 -->
+      <div style="text-align:center;margin-bottom:28px">
+        <img src="assets/img/img-eb08844e3a07.png"
+             alt="Rota 28 — Desafio de Emagrecimento"
+             style="max-width:320px;width:80%;display:inline-block" loading="lazy" decoding="async">
+      </div>
+
+      <!-- SUBTÍTULO -->
+      <div style="text-align:center;margin-bottom:32px">
+        <div style="font-family:var(--F);font-size:10px;font-weight:800;letter-spacing:4px;
+          color:#00BFA5;text-transform:uppercase;margin-bottom:8px">🏃 Programa Espaço Saúde</div>
+        <h2 style="font-family:var(--F);font-size:clamp(20px,4.5vw,36px);font-weight:900;
+          color:white;line-height:1.1;margin-bottom:10px;text-transform:uppercase">
+          Muito além de um desafio,
+        </h2>
+        <h2 style="font-family:var(--S);font-size:clamp(18px,4vw,30px);font-weight:400;
+          font-style:italic;color:#00BFA5;line-height:1.2;margin:0">
+          uma mudança de rota
+        </h2>
+      </div>
+
+      <!-- CHIPS COM FOTOS REAIS -->
+      <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center">
+
+        <div style="display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.07);
+          border:1px solid rgba(255,255,255,.14);border-radius:50px;
+          padding:8px 18px 8px 8px">
+          <img src="assets/img/img-c21128143c9b.jpg"
+               alt="Fernanda Gimenes"
+               style="width:50px;height:50px;border-radius:50%;object-fit:cover;
+               object-position:top center;flex-shrink:0;
+               border:2px solid #D800D8" loading="lazy" decoding="async">
+          <div>
+            <div style="font-family:var(--F);font-size:14px;font-weight:700;color:white">Fernanda Gimenes</div>
+            <div style="font-family:var(--S);font-size:12px;color:rgba(255,255,255,.55);font-style:italic">Personal Trainer · Coordenadora</div>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.07);
+          border:1px solid rgba(255,255,255,.14);border-radius:50px;
+          padding:8px 18px 8px 8px">
+          <img src="assets/img/img-9e9f8effd995.jpg"
+               alt="Érica Debiazi"
+               style="width:50px;height:50px;border-radius:50%;object-fit:cover;
+               object-position:top center;flex-shrink:0;
+               border:2px solid #00BFA5" loading="lazy" decoding="async">
+          <div>
+            <div style="font-family:var(--F);font-size:14px;font-weight:700;color:white">Érica Debiazi</div>
+            <div style="font-family:var(--S);font-size:12px;color:rgba(255,255,255,.55);font-style:italic">Nutricionista · Suporte Diário</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="corpo">
+
+    <p>O Rota 28 nasceu de um propósito muito claro da Equipe Espaço Saúde: criar um protocolo acessível, humano e eficiente para pessoas que desejam emagrecer, melhorar a saúde e recuperar a confiança no próprio corpo.</p>
+
+    <p>Desenvolvido exclusivamente pela equipe do Espaço Saúde, o programa contou com acompanhamento próximo da nutricionista <strong>Érica Debiazi</strong> e da personal trainer <strong>Fernanda Gimenes</strong>, unindo estratégia nutricional, atividade física e apoio diário durante toda a jornada.</p>
+
+    <p>Durante os 28 dias, os participantes receberam conteúdos informativos diariamente, orientações práticas sobre alimentação, incentivo constante e acompanhamento individualizado. A nutrição foi trabalhada de forma leve e possível, com suporte diário da nutricionista — ajudando nas escolhas, corrigindo erros e mostrando que emagrecer não precisa ser sinônimo de sofrimento.</p>
+
+    <!-- DEPOIMENTO 1 — ELIETE -->
+    <div class="pullquote" style="border-color:#D800D8">
+      <q>A segunda semana do Rota foi de dedicação e atenção nas rotinas do dia a dia. Me fez pensar na hora de comer: o que comer e o quanto comer. Já não se trata mais dos pontos da competição, mas dos benefícios que o protocolo proporciona. Já sinto o quanto ganhei — e que bom ganhar!</q>
+      <cite style="color:#5B0FAD">— Eliete, participante do Rota 28</cite>
+    </div>
+
+    <p>Mas o Rota 28 foi muito além da alimentação. Todos os dias os participantes tinham acesso a treinos que podiam ser realizados em casa ou presencialmente no Espaço Saúde. E foi justamente essa flexibilidade que tornou o programa tão especial.</p>
+
+    <h2 style="border-color:#00BFA5">Três perfis de participantes</h2>
+    <ul class="lista" style="background:#F0FBF9;border:2px solid #00BFA5">
+      <li style="color:#0D3D33;border-bottom:1px dashed #00BFA5"><span class="ico">🌐</span><strong>Online:</strong> pessoas que participaram de outras cidades, totalmente à distância</li>
+      <li style="color:#0D3D33;border-bottom:1px dashed #00BFA5"><span class="ico">🔀</span><strong>Híbridos:</strong> participantes que ainda não eram alunos e passaram a treinar conosco durante o desafio</li>
+      <li style="color:#0D3D33;"><span class="ico">⭐</span><strong>Alunos:</strong> nossos próprios alunos, que abraçaram a proposta e viveram intensamente essa experiência</li>
+    </ul>
+
+    <h2 style="border-color:#00BFA5">Desafios especiais ao longo dos 28 dias</h2>
+    <ul class="lista" style="background:#F0FBF9;border:2px solid #00BFA5">
+      <li style="color:#0D3D33;border-bottom:1px dashed #00BFA5"><span class="ico">🥗</span>Desafios de receitas saudáveis</li>
+      <li style="color:#0D3D33;border-bottom:1px dashed #00BFA5"><span class="ico">💪</span>Desafio de burpee</li>
+      <li style="color:#0D3D33;border-bottom:1px dashed #00BFA5"><span class="ico">🧘</span>Desafio de prancha</li>
+      <li style="color:#0D3D33;border-bottom:1px dashed #00BFA5"><span class="ico">🚶</span>Caminhadas</li>
+      <li style="color:#0D3D33;border-bottom:1px dashed #00BFA5"><span class="ico">🎯</span>Metas de movimento</li>
+      <li style="color:#0D3D33;"><span class="ico">🏆</span>Atividades pensadas para incentivar constância e superação</li>
+    </ul>
+
+    <!-- DEPOIMENTO 2 — NAIANE -->
+    <div class="pullquote" style="border-color:#00BFA5">
+      <q>A principal descoberta foi parar para pensar se realmente estava com fome ou apenas com vontade de comer algo gostoso. Esse exercício de consciência tem me ajudado a entender melhor meus hábitos e minha relação com a alimentação.</q>
+      <cite style="color:#00BFA5">— Naiane, participante do Rota 28</cite>
+    </div>
+
+    <p>E talvez o maior resultado não tenha sido apenas a perda de peso. Foi a melhora da disposição, da autoestima, da energia e da percepção de que <strong>pequenas mudanças diárias realmente transformam vidas.</strong></p>
+
+    <!-- DEPOIMENTO 3 — MARIZABEL -->
+    <div class="pullquote" style="border-color:#D800D8">
+      <q>Nesta terceira semana, percebi o quanto evoluí desde o início. Passei a pensar melhor nas minhas escolhas nas refeições. Em alguns dias não consegui realizar todos os exercícios propostos, mas aprendi a lidar com isso de forma leve, sem cobranças. Notei que meu sono melhorou, as dores diminuíram, a força física aumentou e o corpo parece mais disposto. Eu realmente precisava traçar uma nova rota para a minha vida.</q>
+      <cite style="color:#5B0FAD">— Marizabel, participante do Rota 28</cite>
+    </div>
+
+    <!-- DEPOIMENTO 4 — ALINE -->
+    <div class="pullquote" style="border-color:#00BFA5">
+      <q>Não só nesta semana, mas desde o início do Rota me vejo analisando minha alimentação. Estava na copa quase pegando uma bolacha e pensei: é melhor comer uma fruta e esperar chegar em casa para jantar. Nunca teria pensado dessa forma antes. Em relação aos treinos: adoro! Não comecei antes por ter vergonha do meu tamanho. Estou superando isso. No Rota, faltei apenas dois dias — em todos os outros: tá pago! 💪</q>
+      <cite style="color:#00BFA5">— Aline, participante do Rota 28</cite>
+    </div>
+
+    <!-- MENSAGEM DA FERNANDA -->
+    <div style="background:#E0F7F4;border-radius:16px;
+      padding:28px 24px;margin:36px 0;position:relative;overflow:hidden;
+      border:2px solid #00BFA5">
+      <div style="position:absolute;top:0;left:0;right:0;height:4px;
+        background:linear-gradient(90deg,#D800D8,#5B0FAD,#00BFA5)"></div>
+      <div style="font-family:var(--F);font-size:10px;font-weight:800;letter-spacing:4px;
+        color:#00BFA5;text-transform:uppercase;margin-bottom:10px">✦ Mensagem da Equipe</div>
+      <p style="font-family:var(--S);font-size:19px;font-style:italic;color:#0D3530;
+        line-height:1.8;margin:0 0 10px;text-align:justify">
+        "Tinha certeza desde sempre que este protocolo faria a diferença na vida de todos — e agora vem a confirmação! Toda a nossa equipe está muito satisfeita em ver a evolução de cada participante!"
+      </p>
+      <div style="font-family:var(--F);font-size:12px;font-weight:700;color:#4A5568;
+        letter-spacing:2px;text-transform:uppercase">— Fernanda Gimenes · Espaço Saúde</div>
+    </div>
+
+    <p>O Rota 28 mostrou que saúde não é sobre perfeição. É sobre direção. Sobre fazer escolhas melhores todos os dias e entender que <strong>ninguém precisa caminhar sozinho.</strong></p>
+
+    <h2 style="border-color:#00BFA5">E essa caminhada continua</h2>
+
+    <p>Nossa próxima grande atividade será a <strong>Caminhada Espaço Saúde, no dia 21 de junho</strong> — um evento aberto para todas as pessoas que desejam viver mais saúde, movimento e qualidade de vida conosco.</p>
+
+    <p>E em julho teremos uma <strong>nova edição do Rota 28:</strong></p>
+
+    <ul class="lista" style="background:#F0FBF9;border:2px solid #00BFA5">
+      <li style="color:#0D3D33;border-bottom:1px dashed #00BFA5"><span class="ico">🔄</span>Quem já participou seguirá para o <strong>Módulo 2</strong></li>
+      <li style="color:#0D3D33;"><span class="ico">🆕</span>Quem ainda não viveu essa experiência poderá começar no <strong>Módulo 1</strong></li>
+    </ul>
+
+    <div class="cta" style="background:linear-gradient(135deg,#0D0820,#1A0E35);
+      box-shadow:0 8px 40px rgba(216,0,216,.2)">
+      <div style="position:absolute;top:0;left:0;right:0;height:4px;
+        background:linear-gradient(90deg,#D800D8,#5B0FAD,#00BFA5)"></div>
+      <div style="font-size:36px;margin-bottom:12px">🏃</div>
+      <h3 style="font-size:19px">Porque mudar de vida começa com uma decisão.</h3>
+      <p>Às vezes, tudo o que você precisa é escolher uma nova rota. Fale com a gente e garanta sua vaga!</p>
+      <div class="btns">
+        <a class="btn-wa" href="https://wa.me/5514998112025?text=Ol%C3%A1%21%20Vi%20a%20Revista%20Espa%C3%A7o%20Sa%C3%BAde%20Edi%C3%A7%C3%A3o%20006%20e%20quero%20saber%20mais%20sobre%20o%20Rota%2028%21" target="_blank">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          &nbsp;Participar do Rota&nbsp;28
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+<div class="div"></div>
+
+
+<!-- ═══════════ CAMINHADA ═══════════ -->
+<section id="caminhada">
+  <div class="sh">
+    <div class="sh-in">
+      <div class="sh-tag">🏃 Próximo Evento · Confirme Presença!</div>
+      <h2 class="sh-h">26.2 Caminhada<br><em>Espaço Saúde</em></h2>
+      <div class="ev-badge">
+        <div class="ev-n">21</div>
+        <div><div class="ev-m">Junho</div><div class="ev-a">2026</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="arte-outer">
+    <div class="arte-in">
+      <div class="arte-wrap">
+        <img src="assets/img/img-0bc988f6e3be.jpg" alt="Save The Date — 26.2 Caminhada Espaço Saúde, 21 de Junho" loading="lazy" decoding="async">
+        <div class="arte-cap">Arte oficial · 26.2 Caminhada Espaço Saúde · 21 de Junho de 2026</div>
+      </div>
+    </div>
+  </div>
+  <div class="corpo">
+    <h2>Movimento que transforma</h2>
+    <p>A <strong>Caminhada Espaço Saúde</strong> é muito mais do que um evento de atividade física — é um encontro da nossa comunidade em torno de um objetivo em comum: <strong>saúde, movimento e conexão</strong>. Você nos faz falta lá!</p>
+    <h2>Calendário 2026</h2>
+    <div class="dg">
+      <div class="dc p"><div class="dc-n">15</div><div><div class="dc-m">Março</div><div class="dc-d">1ª edição — Realizada com sucesso ✓</div></div></div>
+      <div class="dc x"><div class="dc-n">21</div><div><div class="dc-m">Junho</div><div class="dc-d">2ª edição — Próxima caminhada</div></div><span class="dc-b">Próxima!</span></div>
+      <div class="dc f"><div class="dc-n">20</div><div><div class="dc-m">Setembro</div><div class="dc-d">3ª edição — Reserve na agenda</div></div></div>
+      <div class="dc f"><div class="dc-n">20</div><div><div class="dc-m">Dezembro</div><div class="dc-d">4ª edição — Encerramento do ano</div></div></div>
+    </div>
+    <div class="cta evento">
+      <h3>Garanta sua vaga!</h3>
+      <p>Inscreva-se pelo formulário ou fale com a nossa equipe pelo WhatsApp. 21 de Junho de 2026 — não fique de fora!</p>
+      <div class="btns">
+        <a class="btn-form" href="https://forms.gle/gAqBU1NqvcuZ7rKi9" target="_blank">📋 &nbsp;Fazer minha inscrição</a>
+        <a class="btn-wa" href="https://wa.me/5514998112025?text=Ol%C3%A1%21%20Vi%20a%20Revista%20Espa%C3%A7o%20Sa%C3%BAde%20Edi%C3%A7%C3%A3o%20006%20e%20quero%20agendar%20minha%20avalia%C3%A7%C3%A3o%21" target="_blank"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> &nbsp;Falar pelo WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="div"></div>
+
+<!-- ═══════════ FESTA JULINA ═══════════ -->
+<section id="festa-julina" style="background:linear-gradient(160deg,#3d1a05,#5c2d10,#1a0a02);padding:0">
+  <div class="sh" style="background:transparent;padding-bottom:18px">
+    <div class="sh-in">
+      <div class="sh-tag" style="background:rgba(240,192,64,.16);border:2px solid #F0C040;color:#F0C040">🌽 Agenda · Evento Julino</div>
+      <h2 class="sh-h">Festa Julina<br><em style="color:#F0C040">Espaço Saúde</em></h2>
+    </div>
+  </div>
+  <div style="max-width:560px;margin:0 auto;padding:0 24px 56px">
+    <a href="https://wa.me/5514998112025?text=Ol%C3%A1%21%20Vi%20a%20Revista%20Espa%C3%A7o%20Sa%C3%BAde%20e%20quero%20saber%20mais%20sobre%20a%20Festa%20Julina%20do%20dia%2018%20de%20Julho%21" target="_blank" rel="noopener" style="display:block;border-radius:18px;overflow:hidden;
+       box-shadow:0 14px 44px rgba(0,0,0,.5);text-decoration:none">
+      <img src="assets/img/img-8dbb093e3d88.png" alt="Festa Julina Espaço Saúde · 18 de Julho" style="width:100%;display:block" loading="lazy" decoding="async">
+    </a>
+    <div style="text-align:center;margin-top:30px">
+      <p style="font-family:var(--S);font-style:italic;font-size:clamp(17px,3.4vw,22px);
+        color:rgba(255,255,255,.9);line-height:1.5;margin-bottom:26px">
+        Comida boa, música, quadrilha e muita saúde! Venha celebrar o São João com a família Espaço Saúde.</p>
+      <a href="https://wa.me/5514998112025?text=Ol%C3%A1%21%20Vi%20a%20Revista%20Espa%C3%A7o%20Sa%C3%BAde%20e%20quero%20saber%20mais%20sobre%20a%20Festa%20Julina%20do%20dia%2018%20de%20Julho%21" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;
+        background:#25D366;color:#fff;font-family:var(--F);font-weight:700;font-size:16px;letter-spacing:.5px;
+        text-decoration:none;padding:16px 34px;border-radius:50px;box-shadow:0 6px 20px rgba(37,211,102,.4)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Quero participar!
+      </a>
+    </div>
+  </div>
+</section>
+<div class="div"></div>
+
+
+<!-- ═══════════ ESPAÇO SAÚDE ESPORTES ═══════════ -->
+<section id="esportes">
+  <div class="sh">
+    <div class="sh-in">
+      <div class="sh-tag">⚽ Esporte · Inclusão · Transformação</div>
+      <h2 class="sh-h">Espaço Saúde<br><em>Esportes</em></h2>
+      <p style="font-family:var(--S);font-style:italic;font-size:clamp(15px,3vw,20px);color:rgba(255,255,255,.8);margin-top:8px">Futebol com Propósito, Inclusão e Transformação</p>
+    </div>
+  </div>
+  <div class="corpo">
+    <p>O <strong>Estúdio Funcional Espaço Saúde</strong> nasceu com um propósito claro: promover saúde, movimento, qualidade de vida e desenvolvimento humano de forma integrada. Ao longo dos anos, essa missão ultrapassou os limites do estúdio multidisciplinar e ganhou um novo espaço de transformação através do esporte.</p>
+
+    <p>Foi desse propósito que nasceu a <strong>Escolinha de Futebol Espaço Saúde</strong>, idealizada por <strong>Fernanda Gimenes</strong>. Mais do que uma escolinha, o projeto surgiu como um movimento de inclusão, acolhimento e oportunidades, utilizando o futebol como ferramenta de formação humana, social e emocional.</p>
+
+      <figure class="es-fig">
+        <img src="assets/img/img-aac94e5af609.jpg" alt="Atletas da Escolinha de Futebol Espaço Saúde durante o hino, antes da partida." loading="lazy" decoding="async">
+        <figcaption>Atletas da Escolinha de Futebol Espaço Saúde durante o hino, antes da partida.</figcaption>
+      </figure>
+
+    <p>Na <strong>Espaço Saúde Esportes</strong>, acreditamos que o futebol vai muito além da competição. O esporte ensina valores, fortalece vínculos, desenvolve disciplina, constrói autoconfiança e cria experiências capazes de transformar histórias.</p>
+
+    <p>O projeto atende crianças a partir dos 5 anos, sempre respeitando a individualidade, o tempo e o potencial de cada aluno. Nosso compromisso é oferecer um ambiente seguro, acolhedor e humano, onde cada criança tenha espaço para participar, evoluir e se sentir pertencente.</p>
+
+    <p>A <strong>inclusão</strong> faz parte da essência do projeto. A escolinha também acolhe crianças com espectro autista, crianças especiais e crianças que muitas vezes não teriam acesso ao esporte e às experiências proporcionadas pelo convívio coletivo. Aqui, cada conquista é valorizada e cada evolução importa.</p>
+
+      <figure class="es-fig">
+        <img src="assets/img/img-81556f732a47.jpg" alt="Reunião com atletas, famílias e equipe técnica durante o campeonato da escolinha." loading="lazy" decoding="async">
+        <figcaption>Reunião com atletas, famílias e equipe técnica durante o campeonato da escolinha.</figcaption>
+      </figure>
+
+    <h2>Uma história construída com propósito</h2>
+
+    <p>Nossa trajetória começou com o <strong>Torneio da Amizade – Futebol com Propósito</strong>, um evento criado para unir famílias, incentivar o esporte saudável e fortalecer os valores que fazem parte da nossa missão. O torneio marcou o início de uma história construída com dedicação, amor e propósito.</p>
+
+    <p>Recentemente, demos mais um importante passo com a realização do <strong>primeiro campeonato oficial da escolinha</strong>. O evento reuniu atletas, famílias, parceiros e comunidade em um momento histórico para o projeto, consolidando um trabalho que acredita no esporte como instrumento de transformação social.</p>
+
+      <figure class="es-fig">
+        <img src="assets/img/img-0b34b899f7d9.jpg" alt="Troféus do 1º Campeonato da Amizade 2026 — Espaço Saúde Esportes." loading="lazy" decoding="async">
+        <figcaption>Troféus do 1º Campeonato da Amizade 2026 — Espaço Saúde Esportes.</figcaption>
+      </figure>
+
+    <p>Mais do que jogos, o campeonato representou crescimento, desenvolvimento e a força de um projeto fundamentado em respeito, amizade, inclusão, disciplina, superação e espírito esportivo.</p>
+
+    <h2>Cada treino vai além do esporte</h2>
+
+    <p>Na <strong>Escolinha de Futebol Espaço Saúde</strong>, cada treino vai além da prática esportiva. Trabalhamos o desenvolvimento da coordenação motora, socialização, autoestima, inteligência emocional, responsabilidade, convivência social e espírito de equipe.</p>
+
+      <div class="es-fig2">
+        <figure class="es-fig">
+          <img src="assets/img/img-02cf55528cbf.jpg" alt="Equipe do projeto ao lado do vereador Élio Ajeka, parceiro e apoiador da iniciativa." loading="lazy" decoding="async">
+          <figcaption>Equipe do projeto ao lado do vereador Élio Ajeka, parceiro e apoiador da iniciativa.</figcaption>
+        </figure>
+        <figure class="es-fig">
+          <img src="assets/img/img-2623da5c3121.jpg" alt="Visita do vereador Élio Ajeka à Escolinha de Futebol Espaço Saúde." loading="lazy" decoding="async">
+          <figcaption>Visita do vereador Élio Ajeka à Escolinha de Futebol Espaço Saúde.</figcaption>
+        </figure>
+      </div>
+
+    <p>Seguimos construindo um projeto onde <strong>o esporte é caminho, inclusão é compromisso e o propósito sempre será maior que o resultado.</strong></p>
+  </div>
+</section>
+<div class="div"></div>
+
+
+<!-- ═══════════ INSTITUTO VIDA ═══════════ -->
+<section id="instituto-vida">
+
+  <!-- HEADER PATROCINADOR -->
+  <div style="background:#F6F5F1;padding:44px 24px 48px;position:relative;overflow:hidden;text-align:center">
+    <div style="position:absolute;top:0;left:0;right:0;height:4px;
+      background:linear-gradient(90deg,#C8102E,#A0131A,#C8102E)"></div>
+    <div style="font-family:var(--F);font-size:10px;font-weight:800;letter-spacing:5px;
+      color:#8C8070;text-transform:uppercase;margin-bottom:20px">
+      ✦ Conteúdo Patrocinado · Parceiro Oficial
+    </div>
+    <img src="assets/img/img-f4820cd560cb.png"
+         alt="Instituto Vida Unimed Marília"
+         style="max-width:340px;width:85%;display:inline-block;object-fit:contain" loading="lazy" decoding="async">
+    <p style="font-family:var(--S);font-size:16px;font-style:italic;
+      color:#3D3D3D;margin-top:16px;line-height:1.6">
+      Diagnóstico Laboratorial · Marília – SP
+    </p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px">
+      <a href="https://www.instagram.com/institutovidamarilia?igsh=OTN5eXJseHYwbW85" target="_blank"
+         style="display:inline-flex;align-items:center;gap:8px;
+         background:#C8102E;
+         color:white;font-family:var(--F);font-size:12px;font-weight:700;
+         letter-spacing:1px;text-transform:uppercase;text-decoration:none;
+         border-radius:50px;padding:10px 20px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        Instagram
+      </a>
+      <a href="https://institutovida.com.br/novo/" target="_blank"
+         style="display:inline-flex;align-items:center;gap:8px;background:#016644;
+         color:white;font-family:var(--F);font-size:12px;font-weight:700;
+         letter-spacing:1px;text-transform:uppercase;text-decoration:none;
+         border-radius:50px;padding:10px 20px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        Site oficial
+      </a>
+    </div>
+  </div>
+
+  <!-- ARTIGO EDITORIAL VITROS -->
+  <div class="corpo" style="border-top:4px solid #016644">
+
+    <div style="font-family:var(--F);font-size:10px;font-weight:800;letter-spacing:4px;
+      color:#016644;text-transform:uppercase;margin-bottom:6px">Diagnóstico Laboratorial · Artigo Editorial</div>
+
+    <h2 style="margin-top:0;border-color:#016644">VITROS 5600: Química Seca e Inovação<br>
+      <span style="font-family:var(--S);font-size:clamp(16px,3vw,22px);font-weight:400;
+        font-style:italic;color:var(--soft);text-transform:none;letter-spacing:0">
+        a serviço da excelência diagnóstica
+      </span>
+    </h2>
+
+    <p>Em um cenário laboratorial cada vez mais exigente, onde precisão, eficiência e responsabilidade ambiental caminham juntas, a escolha da plataforma analítica é uma decisão estratégica. No <strong>Instituto Vida – Unimed Marília</strong>, contamos com o VITROS 5600 Integrated System, desenvolvido pela QuidelOrtho, uma referência global em automação laboratorial que reúne, em um único equipamento, tecnologia de ponta e uma proposta diferenciada: a química seca.</p>
+
+    <h2 style="border-color:#016644">O que é a Tecnologia de Química Seca?</h2>
+
+    <p>A tecnologia de química seca é o principal diferencial da linha VITROS. Diferentemente dos sistemas convencionais de química úmida — que utilizam reagentes líquidos preparados manualmente e dependem de complexos circuitos hidráulicos —, o VITROS opera com reagentes estabilizados em suportes sólidos multicamadas, os chamados <strong>MicroSlides</strong>.</p>
+
+    <p>Cada MicroSlide é um elemento analítico completo: contém as substâncias reativas necessárias para um ensaio específico, dispostas em camadas secas de precisão. Basta a adição de uma pequena quantidade da amostra do paciente para que as reações ocorram de forma controlada e reprodutível, sem a necessidade de preparo ou diluição de reagentes.</p>
+
+    <!-- DIAGRAMA MICROSLIDE -->
+    <div style="background:#f9f9f9;border-radius:14px;overflow:hidden;margin:28px 0;
+      border:2px solid #eee;display:flex;flex-direction:column">
+      <img src="assets/img/img-5809408a27a9.jpg"
+           alt="Tecnologia MicroSlide — VITROS 5600"
+           style="width:100%;display:block;object-fit:cover;max-height:260px;object-position:center 30%" loading="lazy" decoding="async">
+      <div style="padding:14px 18px;background:white">
+        <div style="font-family:var(--F);font-size:12px;font-weight:800;color:#016644;
+          letter-spacing:1px;text-transform:uppercase;margin-bottom:4px">Princípio da Tecnologia MicroSlide</div>
+        <p style="font-family:var(--S);font-size:15px;color:var(--soft);margin:0;line-height:1.7;text-align:justify">
+          Os reagentes permanecem estabilizados em formato seco, em camadas sobrepostas de alta precisão. Ao receber a amostra, as camadas se ativam em sequência, gerando a reação analítica de forma controlada e sem interferência de variáveis externas.
+        </p>
+      </div>
+    </div>
+
+    <!-- BENEFÍCIOS -->
+    <h2 style="border-color:#016644">Benefícios para os Pacientes</h2>
+    <div class="bcards">
+      <div class="bc" style="border-color:#016644"><div class="bc-ico">✅</div><div>
+        <div class="bc-h" style="color:#016644">Resultados mais confiáveis</div>
+        <p class="bc-p">Detecção automática de interferências — hemólise, lipemia e icterícia — evita que amostras comprometidas gerem laudos equivocados antes da liberação do resultado.</p>
+      </div></div>
+      <div class="bc" style="border-color:#016644"><div class="bc-ico">🔬</div><div>
+        <div class="bc-h" style="color:#016644">Maior sensibilidade diagnóstica</div>
+        <p class="bc-p">Os ensaios imunológicos baseados em MicroWell detectam marcadores em concentrações muito baixas, essenciais para o diagnóstico precoce de infarto, distúrbios tireoidianos e doenças infecciosas.</p>
+      </div></div>
+      <div class="bc" style="border-color:#016644"><div class="bc-ico">⚡</div><div>
+        <div class="bc-h" style="color:#016644">Agilidade no atendimento</div>
+        <p class="bc-p">Com throughput superior a 900 testes por hora, o VITROS 5600 reduz o tempo de resposta dos exames, contribuindo para decisões clínicas mais rápidas em situações de urgência.</p>
+      </div></div>
+      <div class="bc" style="border-color:#016644"><div class="bc-ico">📋</div><div>
+        <div class="bc-h" style="color:#016644">Menu abrangente em um único sistema</div>
+        <p class="bc-p">Mais de 160 ensaios disponíveis — bioquímica, hormônios, marcadores cardíacos, doenças infecciosas, toxicologia e muito mais. O paciente realiza ampla bateria de exames de uma única coleta.</p>
+      </div></div>
+    </div>
+
+    <h2 style="border-color:#016644">Benefícios para o Laboratório</h2>
+    <div class="bcards">
+      <div class="bc" style="border-color:#016644"><div class="bc-ico">📊</div><div>
+        <div class="bc-h" style="color:#016644">Padronização e rastreabilidade</div>
+        <p class="bc-p">Os reagentes em formato seco garantem estabilidade entre lotes, eliminam variações do preparo manual e aumentam a reprodutibilidade dos resultados.</p>
+      </div></div>
+      <div class="bc" style="border-color:#016644"><div class="bc-ico">🌱</div><div>
+        <div class="bc-h" style="color:#016644">Sustentabilidade e meio ambiente</div>
+        <p class="bc-p">Sem sistemas hidráulicos, o laboratório reduz significativamente o consumo de água purificada e a geração de resíduos químicos líquidos — uma operação ambientalmente mais responsável.</p>
+      </div></div>
+    </div>
+
+    <div style="background:linear-gradient(135deg,#016644,#2D7A50);border-radius:16px;
+      padding:28px 24px;margin:36px 0;text-align:center">
+      <p style="font-family:var(--S);font-size:18px;font-style:italic;color:white;
+        line-height:1.8;margin:0 0 10px">
+        "Ao optar por essa tecnologia, o Instituto Vida reafirma seu compromisso com a excelência diagnóstica e com a responsabilidade — para com os pacientes, para com a equipe e para com o planeta."
+      </p>
+      <div style="font-family:var(--F);font-size:11px;font-weight:700;letter-spacing:2px;
+        color:rgba(255,255,255,.65);text-transform:uppercase">Instituto Vida · Unimed Marília</div>
+    </div>
+
+    <!-- CALENDÁRIO DE SAÚDE -->
+    <h2 style="border-color:#016644;margin-top:52px">📅 Calendário de Saúde — Junho & Julho 2026</h2>
+    <p>Fique por dentro das datas e campanhas de conscientização mais importantes dos próximos dois meses. Toque em cada item para saber mais.</p>
+
+    <style>
+      .cal-item {
+        background:white;border-radius:14px;margin-bottom:12px;
+        box-shadow:0 2px 14px rgba(0,0,0,.06);overflow:hidden;
+        border-left:5px solid #016644;
+      }
+      .cal-summary {
+        display:flex;align-items:center;gap:14px;padding:16px 18px;
+        cursor:pointer;list-style:none;user-select:none;
+        transition:background .15s;
+      }
+      .cal-summary::-webkit-details-marker { display:none; }
+      .cal-summary:hover { background:#fafafa; }
+      .cal-item[open] .cal-summary { background:#f0fdf4;border-bottom:1px solid #bbf7d0; }
+      .cal-emoji { font-size:28px;flex-shrink:0; }
+      .cal-info { flex:1;min-width:0; }
+      .cal-date { font-family:var(--F);font-size:11px;font-weight:800;color:#016644;
+        letter-spacing:2px;text-transform:uppercase;margin-bottom:3px; }
+      .cal-titulo { font-family:var(--F);font-size:15px;font-weight:700;color:var(--navy);
+        line-height:1.3; }
+      .cal-arrow { font-family:var(--F);font-size:24px;color:#016644;flex-shrink:0;
+        transition:transform .2s;font-weight:700; }
+      .cal-item[open] .cal-arrow { transform:rotate(90deg); }
+      .cal-body { padding:0 18px 20px 62px; }
+      .cal-body p { font-family:var(--S);font-size:17px;color:var(--soft);
+        line-height:1.85;margin:0;text-align:justify; }
+    </style>
+
+    <div style="margin-top:24px">
+        <details class="cal-item">
+          <summary class="cal-summary">
+            <div class="cal-emoji">🩸</div>
+            <div class="cal-info">
+              <div class="cal-date">01/06</div>
+              <div class="cal-titulo">Junho Laranja: Consciência que Protege desde a Infância</div>
+            </div>
+            <div class="cal-arrow">›</div>
+          </summary>
+          <div class="cal-body">
+            <p>O diagnóstico precoce é uma das ferramentas mais poderosas da medicina, e o Junho Laranja acende um alerta fundamental para o combate e a conscientização sobre a <strong>Anemia e a Leucemia</strong>. Embora sejam condições completamente diferentes, ambas partilham de um ponto crucial: quando identificadas no início, as chances de um tratamento bem-sucedido e de preservação da qualidade de vida aumentam drasticamente. A anemia, muitas vezes associada à deficiência de ferro, pode afetar diretamente a sua disposição diária e o rendimento nos treinos. Já a leucemia exige um olhar atento aos menores sinais do corpo, como cansaço extremo e hematomas sem motivo aparente. <em>Fique atento aos sinais e mantenha sua rotina médica atualizada.</em></p>
+          </div>
+        </details>
+        <details class="cal-item">
+          <summary class="cal-summary">
+            <div class="cal-emoji">👶</div>
+            <div class="cal-info">
+              <div class="cal-date">06/06</div>
+              <div class="cal-titulo">Dia Nacional do Teste do Pezinho: O Primeiro Grande Passo para uma Vida Saudável</div>
+            </div>
+            <div class="cal-arrow">›</div>
+          </summary>
+          <div class="cal-body">
+            <p>O amor e o cuidado com o futuro começam logo nos primeiros dias de vida. O <strong>Teste do Pezinho</strong> deve ser realizado preferencialmente entre o 3º e o 5º dia após o nascimento. Através de apenas algumas gotinhas de sangue do calcanhar do recém-nascido, é possível detectar precocemente uma série de doenças metabólicas, genéticas e infecciosas que não manifestam sintomas imediatos. Identificar essas condições permite o início imediato de tratamentos específicos, evitando sequelas graves e garantindo o desenvolvimento pleno e saudável da criança.</p>
+          </div>
+        </details>
+        <details class="cal-item">
+          <summary class="cal-summary">
+            <div class="cal-emoji">💉</div>
+            <div class="cal-info">
+              <div class="cal-date">09/06</div>
+              <div class="cal-titulo">Dia da Imunização: A Proteção Coletiva que Fortalece a Vida</div>
+            </div>
+            <div class="cal-arrow">›</div>
+          </summary>
+          <div class="cal-body">
+            <p>Cuidar de si mesmo é também um ato de responsabilidade com toda a comunidade. No <strong>Dia da Imunização</strong>, celebramos uma das maiores conquistas da saúde pública: a capacidade de prevenir doenças graves através da vacinação. Manter a carteirinha de vacinação atualizada, tanto na infância quanto na idade adulta, é fundamental para construir uma barreira de proteção no organismo. Para quem mantém uma rotina ativa e pratica exercícios físicos, estar imunizado é a garantia de que o corpo continuará forte e protegido para superar novos desafios.</p>
+          </div>
+        </details>
+        <details class="cal-item">
+          <summary class="cal-summary">
+            <div class="cal-emoji">❤️</div>
+            <div class="cal-info">
+              <div class="cal-date">14/06</div>
+              <div class="cal-titulo">Dia Mundial do Doador de Sangue: Solidariedade que Salva Vidas</div>
+            </div>
+            <div class="cal-arrow">›</div>
+          </summary>
+          <div class="cal-body">
+            <p>Uma única doação leva apenas alguns minutos e pode salvar até <strong>quatro vidas</strong>. Se você pratica atividades físicas, pode doar sem medo! O seu corpo é uma estrutura incrível e começa a repor o sangue doado imediatamente. O único cuidado necessário é dar uma pausa nos treinos mais pesados por 24 horas após a doação e caprichar na hidratação. É um descanso merecido por fazer o bem.</p>
+          </div>
+        </details>
+        <details class="cal-item">
+          <summary class="cal-summary">
+            <div class="cal-emoji">🔬</div>
+            <div class="cal-info">
+              <div class="cal-date">14/06</div>
+              <div class="cal-titulo">Dia do Laboratório Clínico: Bastidores da Ciência a Serviço da Sua Saúde</div>
+            </div>
+            <div class="cal-arrow">›</div>
+          </summary>
+          <div class="cal-body">
+            <p>Por trás de cada diagnóstico seguro existe o trabalho minucioso da <strong>medicina laboratorial</strong>. No Dia do Laboratório Clínico, celebramos a ciência, a tecnologia e a dedicação dos profissionais que transformam amostras biológicas em respostas fundamentais para a preservação da vida. Mais do que emitir laudos, o papel de um laboratório moderno é ser um aliado estratégico da sua saúde.</p>
+          </div>
+        </details>
+        <details class="cal-item">
+          <summary class="cal-summary">
+            <div class="cal-emoji">🩺</div>
+            <div class="cal-info">
+              <div class="cal-date">26/06</div>
+              <div class="cal-titulo">Dia Nacional do Diabetes: Consciência e Equilíbrio no Controle</div>
+            </div>
+            <div class="cal-arrow">›</div>
+          </summary>
+          <div class="cal-body">
+            <p>O <strong>diabetes tipo 2</strong> acontece quando o corpo encontra dificuldades para usar a glicose como fonte de energia. Quando você pratica musculação ou exercícios funcionais, seus músculos passam a consumir esse açúcar de forma muito mais eficiente. Como o diabetes no início não costuma causar sintomas claros, os exames preventivos são os maiores aliados: <strong>Glicemia de Jejum</strong> (taxa de açúcar no momento da coleta) e <strong>Hemoglobina Glicada</strong> (média dos últimos 3 meses).</p>
+          </div>
+        </details>
+        <details class="cal-item">
+          <summary class="cal-summary">
+            <div class="cal-emoji">🌿</div>
+            <div class="cal-info">
+              <div class="cal-date">29/06–05/07</div>
+              <div class="cal-titulo">Semana Mundial da Alergia: Harmonia entre o Organismo e o Ambiente</div>
+            </div>
+            <div class="cal-arrow">›</div>
+          </summary>
+          <div class="cal-body">
+            <p>Espirros constantes, coceiras na pele ou desconfortos digestivos? O corpo frequentemente utiliza pequenos sinais para avisar que algo não vai bem. Viver com <strong>alergias não diagnosticadas</strong> prejudica o sono, afeta a performance no trabalho e limita a prática de atividades físicas ao ar livre. Descobrir a causa exata através de mapeamentos e painéis alérgicos é o primeiro passo para recuperar o bem-estar.</p>
+          </div>
+        </details>
+        <details class="cal-item">
+          <summary class="cal-summary">
+            <div class="cal-emoji">⚖️</div>
+            <div class="cal-info">
+              <div class="cal-date">01/07</div>
+              <div class="cal-titulo">Check-up Hormonal: O Equilíbrio Invisível que Move o Corpo</div>
+            </div>
+            <div class="cal-arrow">›</div>
+          </summary>
+          <div class="cal-body">
+            <p>Os <strong>hormônios</strong> coordenam desde a velocidade do metabolismo até o humor, o sono, a regeneração muscular e a disposição diária. Na saúde feminina, o monitoramento hormonal ajuda a compreender os ciclos e a transição para a menopausa. Na saúde masculina, o acompanhamento dos níveis de testosterona auxilia na manutenção da massa magra e na vitalidade geral. Para quem pratica musculação ou esportes de alta intensidade, manter esse eixo equilibrado é essencial para a recuperação muscular.</p>
+          </div>
+        </details>
+        <details class="cal-item">
+          <summary class="cal-summary">
+            <div class="cal-emoji">💛</div>
+            <div class="cal-info">
+              <div class="cal-date">01/07</div>
+              <div class="cal-titulo">Julho Amarelo: Prevenção no Combate às Hepatites Virais</div>
+            </div>
+            <div class="cal-arrow">›</div>
+          </summary>
+          <div class="cal-body">
+            <p>O <strong>Julho Amarelo</strong> traz uma campanha de extrema importância sobre as hepatites virais — infecções que atacam o fígado e que, na maioria das vezes, progridem de forma silenciosa por anos. O diagnóstico tardio pode levar a complicações graves como a cirrose ou o câncer de fígado. As hepatites têm prevenção (inclusive por vacinas para os tipos A e B) e os tipos crônicos como a Hepatite C contam com tratamentos altamente eficazes.</p>
+          </div>
+        </details>
+        <details class="cal-item">
+          <summary class="cal-summary">
+            <div class="cal-emoji">🎗️</div>
+            <div class="cal-info">
+              <div class="cal-date">27/07</div>
+              <div class="cal-titulo">Dia Mundial do Câncer de Cabeça e Pescoço: O Poder da Atenção aos Sinais</div>
+            </div>
+            <div class="cal-arrow">›</div>
+          </summary>
+          <div class="cal-body">
+            <p>Enquadram-se nessa denominação tumores localizados na boca, língua, faringe, laringe e tireoide. O principal desafio é que os sintomas iniciais — como <strong>rouquidão prolongada, feridas na boca que não cicatrizam ou pequenos nódulos no pescoço</strong> — são frequentemente negligenciados. A conscientização sobre os fatores de risco (tabagismo, álcool em excesso) e a busca por avaliação especializada precoce mudam completamente o prognóstico, elevando significativamente as taxas de cura.</p>
+          </div>
+        </details>
+    </div>
+
+    <!-- ENCERRAMENTO INSTITUTO VIDA -->
+    <div style="background:#F6F5F1;border-radius:16px;padding:32px 24px;text-align:center;margin-top:44px;border:2px solid #E0DDD8">
+      <img src="assets/img/img-f4820cd560cb.png"
+           alt="Instituto Vida" style="max-width:260px;width:75%;margin-bottom:18px;display:inline-block;object-fit:contain" loading="lazy" decoding="async">
+      <p style="font-family:var(--S);font-size:17px;font-style:italic;color:#3D3D3D;
+        line-height:1.8;margin:0 0 20px">
+        Para dar suporte a cada etapa de prevenção e diagnóstico, o Instituto Vida Unimed une tecnologia analítica de ponta, ética e rigor técnico. Nossa missão é traduzir a ciência em cuidado real.
+      </p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <a href="https://www.instagram.com/institutovidamarilia?igsh=OTN5eXJseHYwbW85" target="_blank"
+           style="display:inline-flex;align-items:center;gap:8px;
+           background:#C8102E;
+           color:white;font-family:var(--F);font-size:12px;font-weight:700;
+           letter-spacing:1px;text-transform:uppercase;text-decoration:none;
+           border-radius:50px;padding:10px 20px">
+          Instagram
+        </a>
+        <a href="https://institutovida.com.br/novo/" target="_blank"
+           style="display:inline-flex;align-items:center;gap:8px;background:#8B0000;
+           color:white;font-family:var(--F);font-size:12px;font-weight:700;
+           letter-spacing:1px;text-transform:uppercase;text-decoration:none;
+           border-radius:50px;padding:10px 20px">
+          Site oficial
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+<div class="div"></div>
+
+
+<!-- ═══════════ SERVIÇOS ═══════════ -->
+<section id="servicos">
+  <div class="sh" style="text-align:center;padding:52px 24px 56px;background:linear-gradient(135deg,var(--navy) 0%,var(--navy-m) 60%,#0D2E35 100%)">
+    <div class="sh-in">
+      <div class="sh-tag">✦ Espaço Saúde · Studio Funcional</div>
+      <h2 class="sh-h" style="text-align:center">Nossos Serviços
+        <span style="display:block;font-family:var(--S);font-size:clamp(16px,3vw,21px);
+          font-weight:400;font-style:italic;color:rgba(255,255,255,.6);text-transform:none;
+          letter-spacing:0;margin-top:8px">Cuidado completo para o seu corpo e sua mente</span>
+      </h2>
+    </div>
+  </div>
+  <div class="corpo">
+    <div class="cat cat-tr">
+      <div class="cat-hd"><div class="cat-t">💪 Treinamento Físico</div><div class="cat-ln"></div></div>
+      <div class="sv-g">
+        <div class="sv"><div class="sv-ico">🤸</div><div class="sv-n">Treino Funcional</div><div class="sv-d">Movimentos que melhoram sua vida dentro e fora do estúdio</div></div>
+        <div class="sv"><div class="sv-ico">🏋️</div><div class="sv-n">Personal Trainer</div><div class="sv-d">Acompanhamento individual com foco nos seus objetivos</div></div>
+        <div class="sv"><div class="sv-ico">🔁</div><div class="sv-n">Musculação Circuitada</div><div class="sv-d">Treinamento em circuito para força e condicionamento</div></div>
+      </div>
+    </div>
+    <div class="cat cat-bw">
+      <div class="cat-hd"><div class="cat-t">🌿 Bem-estar e Corpo</div><div class="cat-ln"></div></div>
+      <div class="sv-g">
+        <div class="sv"><div class="sv-ico">🩰</div><div class="sv-n">Ballet Fitness</div><div class="sv-d">Elegância e força inspiradas no balé clássico</div></div>
+        <div class="sv"><div class="sv-ico">🧘</div><div class="sv-n">Pilates</div><div class="sv-d">Equilíbrio, postura e controle do corpo</div></div>
+      </div>
+    </div>
+    <div class="cat cat-th">
+      <div class="cat-hd"><div class="cat-t">✨ Terapias e Relaxamento</div><div class="cat-ln"></div></div>
+      <div class="sv-g">
+        <div class="sv"><div class="sv-ico">🤲</div><div class="sv-n">Liberação Miofascial</div><div class="sv-d">Alívio de tensões e dores musculares profundas</div></div>
+        <div class="sv"><div class="sv-ico">🔮</div><div class="sv-n">Terapias Integrativas</div><div class="sv-d">Abordagem holística para o equilíbrio do organismo</div></div>
+        <div class="sv"><div class="sv-ico">💆</div><div class="sv-n">Massoterapia</div><div class="sv-d">Massagem terapêutica para relaxamento e recuperação</div></div>
+        <div class="sv"><div class="sv-ico">🦶</div><div class="sv-n">Reflexologia</div><div class="sv-d">Estímulo de pontos reflexos para o bem-estar geral</div></div>
+        <div class="sv"><div class="sv-ico">🌱</div><div class="sv-n">Naturopatia</div><div class="sv-d">Saúde com base em recursos naturais e integradores</div></div>
+        <div class="sv"><div class="sv-ico">🦴</div><div class="sv-n">Quiropraxia</div><div class="sv-d">Ajustes vertebrais para alívio de dores e melhora postural</div></div>
+        <div class="sv"><div class="sv-ico">🪡</div><div class="sv-n">Acupuntura</div><div class="sv-d">Medicina tradicional chinesa para equilíbrio e saúde</div></div>
+      </div>
+    </div>
+    <div class="cat cat-es">
+      <div class="cat-hd"><div class="cat-t">💎 Estética</div><div class="cat-ln"></div></div>
+      <div class="sv-g">
+        <div class="sv"><div class="sv-ico">✨</div><div class="sv-n">Estética</div><div class="sv-d">Tratamentos estéticos com cuidado e profissionalismo</div></div>
+      </div>
+    </div>
+    <div class="cta navy">
+      <h3>Agende sua avaliação gratuita!</h3>
+      <p>Entre em contato e descubra qual serviço é ideal para você. Estamos prontos para cuidar da sua saúde!</p>
+      <div class="btns">
+        <a class="btn-wa" href="https://wa.me/5514998112025?text=Ol%C3%A1%21%20Vi%20a%20Revista%20Espa%C3%A7o%20Sa%C3%BAde%20Edi%C3%A7%C3%A3o%20006%20e%20quero%20agendar%20minha%20avalia%C3%A7%C3%A3o%21" target="_blank"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> &nbsp;Falar pelo WhatsApp</a>
+        <a class="btn-form" href="https://forms.gle/gAqBU1NqvcuZ7rKi9" target="_blank">📋 &nbsp;Acessar formulário de inscrição</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════ PATROCINADORES ═══════════ -->
+<section id="patrocinadores" style="background:var(--bg);padding:0">
+
+  <div style="background:linear-gradient(135deg,var(--navy) 0%,var(--navy-m) 100%);
+    padding:48px 24px 52px;position:relative;overflow:hidden;text-align:center">
+    <div style="position:absolute;top:0;left:0;right:0;height:4px;
+      background:linear-gradient(90deg,var(--roxo),var(--verde-c),var(--ouro))"></div>
+    <div style="font-family:var(--F);font-size:10px;font-weight:800;letter-spacing:5px;
+      color:var(--ouro-c);text-transform:uppercase;margin-bottom:10px">
+      ✦ Agradecimentos Especiais
+    </div>
+    <h2 style="font-family:var(--F);font-size:clamp(22px,5vw,36px);font-weight:900;
+      color:white;text-transform:uppercase;letter-spacing:1px;margin:0 0 10px">
+      Nossos Parceiros
+    </h2>
+    <p style="font-family:var(--S);font-size:17px;font-style:italic;
+      color:rgba(255,255,255,.6);margin:0">
+      Obrigado a quem acredita e apoia o nosso trabalho.
+    </p>
+  </div>
+
+  <div style="max-width:780px;margin:0 auto;padding:48px 20px 64px">
+
+    <!-- PATROCINADORES PRINCIPAIS — Instituto Vida + CMD -->
+    <div style="font-family:var(--F);font-size:10px;font-weight:800;letter-spacing:4px;
+      color:var(--soft);text-transform:uppercase;text-align:center;margin-bottom:18px">
+      Patrocinadores Master
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:32px">
+
+      <a href="https://www.instagram.com/institutovidamarilia?igsh=OTN5eXJseHYwbW85"
+         target="_blank" style="text-decoration:none">
+        <div style="background:white;border-radius:16px;padding:28px 20px;
+          box-shadow:0 4px 24px rgba(0,0,0,.08);border:2px solid transparent;
+          display:flex;align-items:center;justify-content:center;min-height:220px;padding:20px;
+          transition:transform .2s,box-shadow .2s,border-color .2s;cursor:pointer"
+          onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 40px rgba(0,0,0,.15)';this.style.borderColor='#016644'"
+          onmouseout="this.style.transform='none';this.style.boxShadow='0 4px 24px rgba(0,0,0,.08)';this.style.borderColor='transparent'">
+          <img src="assets/img/img-08945ba02354.jpg" alt="Instituto Vida"
+               style="width:100%;height:180px;object-fit:contain" loading="lazy" decoding="async">
+        </div>
+      </a>
+
+      <a href="https://www.cmdmarilia.com.br" target="_blank" style="text-decoration:none">
+        <div style="background:white;border-radius:16px;padding:28px 20px;
+          box-shadow:0 4px 24px rgba(0,0,0,.08);border:2px solid transparent;
+          display:flex;align-items:center;justify-content:center;min-height:220px;padding:20px;
+          transition:transform .2s,box-shadow .2s,border-color .2s;cursor:pointer"
+          onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 40px rgba(0,0,0,.15)';this.style.borderColor='#E87722'"
+          onmouseout="this.style.transform='none';this.style.boxShadow='0 4px 24px rgba(0,0,0,.08)';this.style.borderColor='transparent'">
+          <img src="assets/img/img-e5bc3116de00.jpg" alt="CMD — Centro Médico Diagnóstico"
+               style="width:100%;height:180px;object-fit:contain" loading="lazy" decoding="async">
+        </div>
+      </a>
+    </div>
+
+    <!-- PARCEIROS — linha divisória -->
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px">
+      <div style="flex:1;height:1px;background:linear-gradient(90deg,transparent,#ddd)"></div>
+      <div style="font-family:var(--F);font-size:10px;font-weight:800;letter-spacing:4px;
+        color:var(--soft);text-transform:uppercase;white-space:nowrap">Parceiros</div>
+      <div style="flex:1;height:1px;background:linear-gradient(90deg,#ddd,transparent)"></div>
+    </div>
+
+    <!-- GRID 4 + 4 -->
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
+
+      <a href="https://www.instagram.com/paulorochafisio?igsh=MXBxOHNhcjl5a25zbg==" target="_blank" style="text-decoration:none">
+        <div style="background:white;border-radius:12px;padding:16px 12px;
+          box-shadow:0 2px 14px rgba(0,0,0,.06);border:2px solid transparent;
+          display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;
+          transition:transform .2s,box-shadow .2s,border-color .2s;cursor:pointer"
+          onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 8px 28px rgba(0,0,0,.12)';this.style.borderColor='var(--roxo-c)'"
+          onmouseout="this.style.transform='none';this.style.boxShadow='0 2px 14px rgba(0,0,0,.06)';this.style.borderColor='transparent'">
+          <img src="assets/img/img-474cfe49e106.jpg" alt="Dr. Paulo Rocha"
+               style="max-width:90%;max-height:90%;object-fit:contain" loading="lazy" decoding="async">
+        </div>
+      </a>
+
+      <a href="https://www.instagram.com/duducoffeebrasil/" target="_blank" style="text-decoration:none">
+        <div style="background:white;border-radius:12px;padding:16px 12px;
+          box-shadow:0 2px 14px rgba(0,0,0,.06);border:2px solid transparent;
+          display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;
+          transition:transform .2s,box-shadow .2s,border-color .2s;cursor:pointer"
+          onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 8px 28px rgba(0,0,0,.12)';this.style.borderColor='var(--roxo-c)'"
+          onmouseout="this.style.transform='none';this.style.boxShadow='0 2px 14px rgba(0,0,0,.06)';this.style.borderColor='transparent'">
+          <img src="assets/img/img-0773656a6c38.jpg" alt="DuduCoffee"
+               style="max-width:90%;max-height:90%;object-fit:contain" loading="lazy" decoding="async">
+        </div>
+      </a>
+
+      <a href="https://share.google/0GtCZ1pN2p7A3uf2h" target="_blank" style="text-decoration:none">
+        <div style="background:white;border-radius:12px;padding:16px 12px;
+          box-shadow:0 2px 14px rgba(0,0,0,.06);border:2px solid transparent;
+          display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;
+          transition:transform .2s,box-shadow .2s,border-color .2s;cursor:pointer"
+          onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 8px 28px rgba(0,0,0,.12)';this.style.borderColor='var(--roxo-c)'"
+          onmouseout="this.style.transform='none';this.style.boxShadow='0 2px 14px rgba(0,0,0,.06)';this.style.borderColor='transparent'">
+          <img src="assets/img/img-87381ac5d35f.jpg" alt="Marco Mariano Corretora de Seguros"
+               style="max-width:90%;max-height:90%;object-fit:contain" loading="lazy" decoding="async">
+        </div>
+      </a>
+
+      <a href="https://www.instagram.com/priscilanegrao.fisio/" target="_blank" style="text-decoration:none">
+        <div style="background:white;border-radius:12px;padding:16px 12px;
+          box-shadow:0 2px 14px rgba(0,0,0,.06);border:2px solid transparent;
+          display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;
+          transition:transform .2s,box-shadow .2s,border-color .2s;cursor:pointer"
+          onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 8px 28px rgba(0,0,0,.12)';this.style.borderColor='var(--roxo-c)'"
+          onmouseout="this.style.transform='none';this.style.boxShadow='0 2px 14px rgba(0,0,0,.06)';this.style.borderColor='transparent'">
+          <img src="assets/img/img-ba04c70c0d6e.jpg" alt="Casa Hera — Priscila Negrão"
+               style="max-width:90%;max-height:90%;object-fit:contain" loading="lazy" decoding="async">
+        </div>
+      </a>
+
+      <a href="https://www.instagram.com/papocomopapa/" target="_blank" style="text-decoration:none">
+        <div style="background:white;border-radius:12px;padding:16px 12px;
+          box-shadow:0 2px 14px rgba(0,0,0,.06);border:2px solid transparent;
+          display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;
+          transition:transform .2s,box-shadow .2s,border-color .2s;cursor:pointer"
+          onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 8px 28px rgba(0,0,0,.12)';this.style.borderColor='var(--roxo-c)'"
+          onmouseout="this.style.transform='none';this.style.boxShadow='0 2px 14px rgba(0,0,0,.06)';this.style.borderColor='transparent'">
+          <img src="assets/img/img-9710cdc3a5fa.jpg" alt="Papo com o Papa"
+               style="max-width:90%;max-height:90%;object-fit:contain" loading="lazy" decoding="async">
+        </div>
+      </a>
+
+      <a href="https://www.instagram.com/onlifeutimovel/" target="_blank" style="text-decoration:none">
+        <div style="background:white;border-radius:12px;padding:16px 12px;
+          box-shadow:0 2px 14px rgba(0,0,0,.06);border:2px solid transparent;
+          display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;
+          transition:transform .2s,box-shadow .2s,border-color .2s;cursor:pointer"
+          onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 8px 28px rgba(0,0,0,.12)';this.style.borderColor='var(--roxo-c)'"
+          onmouseout="this.style.transform='none';this.style.boxShadow='0 2px 14px rgba(0,0,0,.06)';this.style.borderColor='transparent'">
+          <img src="assets/img/img-bfceed1f98be.jpg" alt="On-life UTI Móvel 24h"
+               style="max-width:90%;max-height:90%;object-fit:contain" loading="lazy" decoding="async">
+        </div>
+      </a>
+
+      <a href="https://share.google/aBYmJvmTmsdoilSey" target="_blank" style="text-decoration:none">
+        <div style="background:white;border-radius:12px;padding:16px 12px;
+          box-shadow:0 2px 14px rgba(0,0,0,.06);border:2px solid transparent;
+          display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;
+          transition:transform .2s,box-shadow .2s,border-color .2s;cursor:pointer"
+          onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 8px 28px rgba(0,0,0,.12)';this.style.borderColor='var(--roxo-c)'"
+          onmouseout="this.style.transform='none';this.style.boxShadow='0 2px 14px rgba(0,0,0,.06)';this.style.borderColor='transparent'">
+          <img src="assets/img/img-779471d6c1d4.jpg" alt="Sapiens — Oftalmologia e Cirurgia Vascular"
+               style="max-width:90%;max-height:90%;object-fit:contain" loading="lazy" decoding="async">
+        </div>
+      </a>
+
+      <a href="https://www.instagram.com/yumikidsmarilia/" target="_blank" style="text-decoration:none">
+        <div style="background:white;border-radius:12px;padding:16px 12px;
+          box-shadow:0 2px 14px rgba(0,0,0,.06);border:2px solid transparent;
+          display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;
+          transition:transform .2s,box-shadow .2s,border-color .2s;cursor:pointer"
+          onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 8px 28px rgba(0,0,0,.12)';this.style.borderColor='var(--roxo-c)'"
+          onmouseout="this.style.transform='none';this.style.boxShadow='0 2px 14px rgba(0,0,0,.06)';this.style.borderColor='transparent'">
+          <img src="assets/img/img-635cb36aa34d.jpg" alt="Yumi Kids"
+               style="max-width:90%;max-height:90%;object-fit:contain" loading="lazy" decoding="async">
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+
+
+
+<!-- ═══════════ RODAPÉ ═══════════ -->
+<footer class="rodape">
+  <img src="assets/img/img-87ea6b9b50e3.png" alt="Espaço Saúde" loading="lazy" decoding="async">
+  <p>Revista Espaço Saúde · Estúdio Funcional</p>
+  <p>Edição 006 · Junho e Julho 2026 · Marília – SP</p>
+  <p>© 2026 · Todos os direitos reservados</p>
+</footer>
+
+<script>
+const sections = document.querySelectorAll('section[id]');
+const links = document.querySelectorAll('.nav-links a');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      links.forEach(l => l.classList.remove('active'));
+      const a = document.querySelector(`.nav-links a[data-goto="${e.target.id}"]`);
+      if (a) a.classList.add('active');
+    }
+  });
+}, {threshold:0.25});
+sections.forEach(s => obs.observe(s));
+</script>
+
+
+<script>
+(function(){
+  function go(id){
+    var el = document.getElementById(id);
+    if(el){ el.scrollIntoView({behavior:'smooth', block:'start'}); }
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('[data-goto]');
+    if(a){
+      e.preventDefault();
+      go(a.getAttribute('data-goto'));
+    }
+  }, false);
+})();
+</script>
+
+<div id="site-footer"></div>
+<script src="/assets/js/loader.js" defer></script>
+
+<script>
+(function(){
+  'use strict';
+
+  const PREFIX = 'espacoSaudeAutosave:v1:';
+  const EXCLUDED_TYPES = new Set(['password','file','submit','button','reset','image','hidden']);
+  const selector = 'input, textarea, select';
+  const pageKey = (location.origin || '') + location.pathname;
+  let saveTimer = null;
+
+  function controlKey(el, index){
+    return el.name || el.id || el.getAttribute('data-autosave-key') || ('campo_' + index);
+  }
+
+  function storageKey(scope){
+    const id = scope.id || scope.getAttribute('name') || scope.getAttribute('data-autosave-form') || Array.prototype.indexOf.call(document.forms, scope);
+    return PREFIX + pageKey + ':form:' + id;
+  }
+
+  function shouldUse(el){
+    if(!el || el.disabled) return false;
+    const type = (el.type || '').toLowerCase();
+    if(EXCLUDED_TYPES.has(type)) return false;
+    if(el.hasAttribute('data-no-autosave')) return false;
+    return true;
+  }
+
+  function getControls(scope){
+    return Array.from(scope.querySelectorAll(selector)).filter(shouldUse);
+  }
+
+  function readScope(scope){
+    const data = {};
+    getControls(scope).forEach((el, index) => {
+      const key = controlKey(el, index);
+      const type = (el.type || '').toLowerCase();
+      if(type === 'checkbox') data[key] = !!el.checked;
+      else if(type === 'radio') { if(el.checked) data[key] = el.value; }
+      else data[key] = el.value;
+    });
+    return data;
+  }
+
+  function writeScope(scope, data){
+    if(!data || typeof data !== 'object') return;
+    getControls(scope).forEach((el, index) => {
+      const key = controlKey(el, index);
+      if(!(key in data)) return;
+      const type = (el.type || '').toLowerCase();
+      if(type === 'checkbox') el.checked = !!data[key];
+      else if(type === 'radio') el.checked = (el.value === data[key]);
+      else el.value = data[key];
+      el.dispatchEvent(new Event('change', { bubbles:true }));
+    });
+  }
+
+  function saveScope(scope){
+    try { localStorage.setItem(storageKey(scope), JSON.stringify(readScope(scope))); } catch(e) {}
+  }
+
+  function restoreScope(scope){
+    try {
+      const raw = localStorage.getItem(storageKey(scope));
+      if(raw) writeScope(scope, JSON.parse(raw));
+    } catch(e) {}
+  }
+
+  function scheduleSave(scope){
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => saveScope(scope), 250);
+  }
+
+  function bindScope(scope){
+    if(!scope || scope.dataset.autosaveReady === '1') return;
+    scope.dataset.autosaveReady = '1';
+    restoreScope(scope);
+    scope.addEventListener('input', () => scheduleSave(scope), true);
+    scope.addEventListener('change', () => scheduleSave(scope), true);
+  }
+
+  function init(){
+    const forms = Array.from(document.querySelectorAll('form'));
+    if(forms.length){ forms.forEach(bindScope); }
+    else if(document.querySelector(selector)){ bindScope(document.body); }
+  }
+
+  window.clearAutoSavedForm = function(scope){
+    try { localStorage.removeItem(storageKey(scope || document.querySelector('form') || document.body)); } catch(e) {}
+  };
+
+  document.addEventListener('DOMContentLoaded', init);
+  window.addEventListener('pageshow', init);
+  window.addEventListener('beforeunload', () => {
+    Array.from(document.querySelectorAll('form')).forEach(saveScope);
+    if(!document.querySelector('form') && document.querySelector(selector)) saveScope(document.body);
+  });
+  new MutationObserver(init).observe(document.documentElement, { childList:true, subtree:true });
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Eventos — Estúdio Funcional Espaço Saúde</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter',system-ui,sans-serif;background:#FAFAFC;color:#090B26;}
+a{color:inherit;}
+.card-evento{background:white;border-radius:24px;border:1px solid #ede9fe;box-shadow:0 4px 16px rgba(139,43,226,0.07);padding:36px 28px;text-decoration:none;display:flex;flex-direction:column;align-items:flex-start;gap:16px;transition:transform 0.2s,box-shadow 0.2s;}
+.card-evento:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(139,43,226,0.18);}
+</style>
+<link href="/assets/css/menu.css" rel="stylesheet"/>
+<link href="/assets/css/footer.css" rel="stylesheet"/>
+<style>
+.card-banner{background:white;border-radius:24px;overflow:hidden;border:1px solid #ede9fe;box-shadow:0 6px 24px rgba(27,16,69,0.10);text-decoration:none;display:flex;flex-direction:column;transition:transform 0.2s,box-shadow 0.2s;}
+.card-banner:hover{transform:translateY(-5px);box-shadow:0 16px 44px rgba(27,16,69,0.22);}
+.card-banner-img{position:relative;height:340px;background-size:cover;background-position:center;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;}
+.card-banner-tag{position:absolute;top:16px;left:16px;color:white;font-size:11px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;padding:6px 14px;border-radius:999px;}
+.card-banner-text h2{color:white;font-size:28px;font-weight:900;letter-spacing:-0.5px;}
+.card-banner-text p{margin-top:8px;color:rgba(255,255,255,0.88);font-size:14px;line-height:1.65;}
+.card-banner-cta{padding:18px 24px;font-weight:900;font-size:15px;background:white;}
+.card-banner-img.contido{background-size:contain;background-color:#fff;}
+.card-banner-body{padding:20px 24px 4px;}
+.card-banner-body h2{font-size:24px;font-weight:900;letter-spacing:-0.5px;color:#090B26;}
+.card-banner-body p{margin-top:8px;font-size:14px;line-height:1.65;color:#5A5A72;}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+
+<section style="background:linear-gradient(135deg,#1B1045,#2D1B69);min-height:260px;display:flex;align-items:center;">
+<div style="max-width:1280px;margin:0 auto;padding:80px 32px;">
+<h1 style="font-size:clamp(28px,4vw,48px);font-weight:900;color:white;">Eventos Espaço Saúde</h1>
+<p style="margin-top:16px;max-width:640px;font-size:18px;color:rgba(255,255,255,0.8);line-height:1.7;">Rota 28, Caminhada e Área do Aluno — escolha para onde você quer ir.</p>
+</div>
+</section>
+
+<section style="padding:64px 32px;">
+<div style="max-width:1280px;margin:0 auto;">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;">
+
+<a class="card-banner" href="/rota-28/">
+<div class="card-banner-img contido" style="background-image:url('/assets/img/eventos/rota-28-logo.jpg');">
+<span class="card-banner-tag" style="background:#8B2BE2;">Programa</span>
+</div>
+<div class="card-banner-body">
+<h2>Rota 28</h2>
+<p>28 dias de transformação com acompanhamento completo. Conheça o programa e garanta sua vaga.</p>
+</div>
+<div class="card-banner-cta" style="color:#8B2BE2;">Acessar Rota 28 →</div>
+</a>
+
+<a class="card-banner" href="/caminhada/">
+<div class="card-banner-img" style="background-image:url('/assets/img/eventos/caminhada.jpg');">
+<span class="card-banner-tag" style="background:#16C76E;">Evento</span>
+</div>
+<div class="card-banner-body">
+<h2>Caminhada</h2>
+<p>A Caminhada Espaço Saúde reúne alunos e comunidade em um dia de movimento, saúde e energia.</p>
+</div>
+<div class="card-banner-cta" style="color:#16C76E;">Acessar Caminhada →</div>
+</a>
+
+<a class="card-banner" href="/rota-28/plataforma.html">
+<div class="card-banner-img contido" style="background-image:url('/assets/img/eventos/area-do-aluno.jpg');">
+<span class="card-banner-tag" style="background:#1B1045;">Exclusivo</span>
+</div>
+<div class="card-banner-body">
+<h2>Área do Aluno</h2>
+<p>Plataforma exclusiva para alunos do Rota 28 acompanharem treinos, conteúdos e sua evolução.</p>
+</div>
+<div class="card-banner-cta" style="color:#1B1045;">Entrar na plataforma →</div>
+</a>
+
+</div>
+</div>
+</section>
+
+<div id="site-footer"></div>
+<script src="/assets/js/loader.js" defer></script>
+</body>
+</html>

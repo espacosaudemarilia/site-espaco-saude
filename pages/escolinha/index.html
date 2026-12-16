@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Escolinha Espaço Saúde Esportes</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/assets/css/menu.css">
+  <link rel="stylesheet" href="/assets/css/footer.css">
+
+  <style>
+    :root{
+      --navy:#071A2C;
+      --dark:#0B2B19;
+      --green:#18C875;
+      --green2:#39EA85;
+      --orange:#F59E00;
+      --cream:#F4EFE7;
+      --text:#071A2C;
+      --muted:#52637A;
+      --white:#fff;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+
+    body{
+      font-family:'Inter',system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      color:var(--text);
+      background:#fff;
+      line-height:1.65;
+    }
+
+    a{text-decoration:none;color:inherit}
+
+    .container{
+      width:min(1120px, calc(100% - 40px));
+      margin:0 auto;
+    }
+
+    .hero{
+      background:
+        radial-gradient(circle at 5% 75%, rgba(24,200,117,.12) 0 12%, transparent 13%),
+        radial-gradient(circle at 93% 0%, rgba(245,158,0,.16) 0 13%, transparent 14%),
+        linear-gradient(110deg,#071A2C 0%,#0B2B19 55%,#0D3715 100%);
+      color:white;
+      text-align:center;
+      padding:54px 20px 0;
+      overflow:hidden;
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:9px;
+      background:rgba(245,158,0,.13);
+      border:1px solid rgba(245,158,0,.65);
+      color:var(--orange);
+      padding:8px 20px;
+      border-radius:999px;
+      font-size:14px;
+      font-weight:800;
+      margin-bottom:24px;
+    }
+
+    .hero h1{
+      font-size:clamp(42px,6vw,76px);
+      line-height:.98;
+      letter-spacing:-3px;
+      font-weight:900;
+      max-width:840px;
+      margin:0 auto 28px;
+    }
+
+    .orange{color:var(--orange)}
+    .green{color:var(--green)}
+
+    .hero p{
+      max-width:680px;
+      margin:0 auto;
+      font-size:22px;
+      color:rgba(255,255,255,.9);
+      line-height:1.55;
+    }
+
+    .actions{
+      display:flex;
+      justify-content:center;
+      gap:16px;
+      flex-wrap:wrap;
+      margin:38px 0 20px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:17px 34px;
+      border-radius:12px;
+      font-weight:900;
+      font-size:18px;
+      transition:.25s;
+    }
+
+    .btn-primary{
+      background:var(--green);
+      color:white;
+      box-shadow:0 18px 34px rgba(24,200,117,.25);
+    }
+
+    .btn-outline{
+      border:2px solid rgba(255,255,255,.28);
+      color:white;
+      background:rgba(255,255,255,.04);
+    }
+
+    .btn:hover{transform:translateY(-2px)}
+
+    .hero-note{
+      font-style:italic;
+      color:rgba(255,255,255,.6);
+      font-weight:600;
+      margin-bottom:84px!important;
+      font-size:16px!important;
+    }
+
+    .hero-photo{
+      width:min(1025px,100%);
+      margin:0 auto;
+      border-radius:0 0 18px 18px;
+      overflow:hidden;
+      position:relative;
+      background:#071A2C;
+    }
+
+    .hero-photo img{
+      width:100%;
+      display:block;
+    }
+
+    .caption{
+      text-align:center;
+      font-style:italic;
+      color:#64748B;
+      font-size:14px;
+      margin-top:10px;
+    }
+
+    .hero-photo .caption{
+      position:absolute;
+      left:0;
+      right:0;
+      bottom:10px;
+      color:white;
+      font-weight:800;
+      text-shadow:0 2px 8px rgba(0,0,0,.75);
+    }
+
+    section{padding:82px 0}
+
+    .split{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:80px;
+      align-items:center;
+    }
+
+    .eyebrow{
+      color:var(--green);
+      font-size:13px;
+      letter-spacing:5px;
+      text-transform:uppercase;
+      font-weight:900;
+      margin-bottom:10px;
+    }
+
+    h2{
+      font-size:clamp(34px,4vw,48px);
+      line-height:1.08;
+      letter-spacing:-1.5px;
+      font-weight:900;
+      margin-bottom:26px;
+    }
+
+    p{
+      font-size:17px;
+      color:#263A55;
+      margin-bottom:18px;
+    }
+
+    .checklist{
+      list-style:none;
+      margin:18px 0 26px;
+      color:#263A55;
+    }
+
+    .checklist li{
+      margin:2px 0;
+      font-size:16px;
+    }
+
+    .checklist li::before{
+      content:"✓";
+      color:var(--green);
+      font-weight:900;
+      margin-right:10px;
+    }
+
+    .photo-card img{
+      width:100%;
+      display:block;
+      border-radius:18px;
+      box-shadow:0 24px 50px rgba(7,26,44,.12);
+    }
+
+    .dark-section{
+      background:#0B3514;
+      color:white;
+      text-align:center;
+    }
+
+    .dark-section p{
+      color:rgba(255,255,255,.86);
+      max-width:720px;
+      margin-left:auto;
+      margin-right:auto;
+      font-size:18px;
+    }
+
+    .quotes{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:20px;
+      max-width:900px;
+      margin:42px auto 0;
+    }
+
+    .quote{
+      border:1px solid rgba(255,255,255,.16);
+      background:rgba(255,255,255,.08);
+      border-radius:16px;
+      padding:28px;
+      color:var(--green2);
+      font-size:19px;
+      font-weight:900;
+      font-style:italic;
+      line-height:1.25;
+    }
+
+    .gallery{
+      background:var(--cream);
+      padding:88px 0;
+    }
+
+    .gallery-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:28px;
+      max-width:1100px;
+      margin:0 auto;
+    }
+
+    .gallery img{
+      width:100%;
+      border-radius:18px;
+      display:block;
+      box-shadow:0 20px 45px rgba(7,26,44,.1);
+    }
+
+    .center-title{
+      text-align:center;
+      max-width:800px;
+      margin:0 auto 44px;
+    }
+
+    .benefits{
+      display:grid;
+      grid-template-columns:repeat(6,1fr);
+      gap:16px;
+      max-width:1120px;
+      margin:0 auto;
+    }
+
+    .benefit{
+      background:#E7FAED;
+      border:1px solid #A9F2BF;
+      border-radius:12px;
+      text-align:center;
+      padding:24px 12px;
+      font-weight:800;
+      color:#00572C;
+      min-height:98px;
+    }
+
+    .benefit .ico{
+      font-size:25px;
+      display:block;
+      margin-bottom:9px;
+    }
+
+    .history{
+      background:var(--cream);
+    }
+
+    .mission{
+      background:white;
+      border-left:4px solid var(--green);
+      border-radius:16px;
+      padding:24px;
+      box-shadow:0 18px 40px rgba(7,26,44,.08);
+      margin-top:28px;
+    }
+
+    .mission h3{
+      color:var(--green);
+      letter-spacing:3px;
+      text-transform:uppercase;
+      font-size:14px;
+      margin-bottom:8px;
+    }
+
+    .differentials{
+      background:#fff;
+    }
+
+    .diff-grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:20px;
+      max-width:1100px;
+      margin:0 auto;
+    }
+
+    .diff{
+      border:1px solid rgba(245,158,0,.42);
+      background:#FFF9E8;
+      border-radius:14px;
+      padding:22px;
+      display:flex;
+      gap:14px;
+      align-items:center;
+      color:#8A3B00;
+      font-weight:900;
+    }
+
+    .diff .ico{
+      width:40px;
+      height:40px;
+      border-radius:10px;
+      background:var(--orange);
+      color:white;
+      display:grid;
+      place-items:center;
+      font-size:20px;
+      flex:none;
+    }
+
+    .final-cta{
+      background:
+        radial-gradient(circle at 94% 4%, rgba(245,158,0,.14) 0 12%, transparent 13%),
+        linear-gradient(110deg,#071A2C,#0B3514);
+      color:white;
+      text-align:center;
+      padding:88px 20px;
+    }
+
+    .final-cta h2{
+      color:white;
+      margin-bottom:14px;
+    }
+
+    .final-cta p{
+      color:rgba(255,255,255,.88);
+      font-size:20px;
+      margin-bottom:32px;
+    }
+
+    .final-small{
+      color:rgba(255,255,255,.5);
+      font-style:italic;
+      font-weight:700;
+      margin-top:24px;
+    }
+
+    @media(max-width:980px){
+      .split{grid-template-columns:1fr;gap:38px}
+      .benefits{grid-template-columns:repeat(3,1fr)}
+      .diff-grid{grid-template-columns:repeat(2,1fr)}
+      .hero h1{letter-spacing:-1.5px}
+    }
+
+    @media(max-width:640px){
+      .hero{padding-top:42px}
+      .actions,.quotes,.gallery-grid{grid-template-columns:1fr;display:grid}
+      .benefits{grid-template-columns:repeat(2,1fr)}
+      .diff-grid{grid-template-columns:1fr}
+      .btn{width:100%;font-size:16px}
+      section{padding:62px 0}
+    }
+  </style>
+
+<style id="mobile-performance-optimizations">
+@media (max-width: 900px){
+  section:not(:first-of-type), .card, article{content-visibility:auto;contain-intrinsic-size:1px 800px;}
+  img{max-width:100%;height:auto;}
+}
+</style>
+</head>
+
+<body>
+<div id="site-header"></div>
+
+<main>
+
+  <section class="hero">
+    <div class="badge">⚽ Espaço Saúde Esportes · Marília/SP</div>
+
+    <h1>Futebol com <span class="orange">Propósito.</span><br>Inclusão que <span class="green">Transforma.</span></h1>
+
+    <p>A Escolinha de Futebol Espaço Saúde nasceu para desenvolver crianças através do esporte, promovendo saúde, disciplina, inclusão, autoestima e transformação humana dentro e fora de campo.</p>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="https://wa.me/5514998037293" target="_blank">☏ Quero Fazer Parte</a>
+      <a class="btn btn-outline" href="https://wa.me/5514998037293" target="_blank">☏ Agendar Aula Experimental</a>
+    </div>
+
+    <p class="hero-note">Mais do que futebol. Um projeto que acolhe, desenvolve e transforma vidas.</p>
+
+    <figure class="hero-photo">
+      <img src="assets/img/img-654e4b94869c.jpg" alt="Atletas da Escolinha Espaço Saúde durante o Hino Nacional" loading="lazy" decoding="async">
+      <figcaption class="caption">📸 Abertura do 1º Campeonato da Amizade Espaço Saúde 2026 — atletas durante execução do Hino Nacional</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <div class="container split">
+      <div>
+        <div class="eyebrow">Sobre o projeto</div>
+        <h2>Muito além de uma escolinha de futebol</h2>
+
+        <p>O Espaço Saúde Esportes nasceu da missão do Estúdio Funcional Espaço Saúde de cuidar de pessoas de forma completa, integrando saúde, movimento, qualidade de vida e desenvolvimento humano.</p>
+
+        <p>Idealizado por <strong>Fernanda Gimenes</strong>, o projeto utiliza o futebol como ferramenta de inclusão, desenvolvimento emocional, fortalecimento social e formação humana.</p>
+
+        <p>Aqui, acreditamos que o esporte:</p>
+
+        <ul class="checklist">
+          <li>desenvolve disciplina</li>
+          <li>fortalece a autoestima</li>
+          <li>cria amizades</li>
+          <li>estimula a confiança</li>
+          <li>ensina respeito</li>
+          <li>promove pertencimento</li>
+          <li>transforma histórias</li>
+        </ul>
+
+        <a class="btn btn-primary" href="https://wa.me/5514998037293" target="_blank">☏ Quero Fazer Parte</a>
+      </div>
+
+      <figure class="photo-card">
+        <img src="assets/img/img-b20c2dfbef7c.jpg" alt="Troféu do Campeonato da Amizade Espaço Saúde" loading="lazy" decoding="async">
+        <figcaption class="caption">🏆 Troféu do 1º Campeonato da Amizade Espaço Saúde — 2026</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="dark-section">
+    <div class="container">
+      <div class="eyebrow">Inclusão</div>
+      <h2>Um espaço onde toda criança <span class="green">pertence</span></h2>
+
+      <p>A Escolinha de Futebol Espaço Saúde atende crianças a partir dos <strong>5 anos</strong> em um ambiente acolhedor, seguro e humano. O projeto também abre portas para <strong class="green">crianças com espectro autista</strong>, crianças especiais e crianças que muitas vezes não teriam acesso ao esporte e ao convívio coletivo.</p>
+
+      <p>Nosso compromisso é respeitar o tempo, a individualidade e o potencial de cada aluno.</p>
+
+      <div class="quotes">
+        <div class="quote">"Inclusão não é adaptação.<br>É pertencimento."</div>
+        <div class="quote">"Cada criança importa além do desempenho."</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery">
+    <div class="container gallery-grid">
+      <figure>
+        <img src="assets/img/img-5f7a135c8d9f.jpg" alt="Atletas e comissão técnica reunidos" loading="lazy" decoding="async">
+        <figcaption class="caption">📸 Atletas e comissão técnica reunidos no encerramento do 1º Campeonato da Amizade</figcaption>
+      </figure>
+
+      <figure>
+        <img src="assets/img/img-168f2c15f3bd.jpg" alt="Vereador Helio Ajeka durante discurso" loading="lazy" decoding="async">
+        <figcaption class="caption">📸 Vereador <strong>Helio Ajeka</strong> durante discurso de encerramento ao lado da equipe Espaço Saúde Esportes</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="center-title">
+        <div class="eyebrow">Desenvolvimento integral</div>
+        <h2>O que desenvolvemos através do futebol</h2>
+        <p>Cada treino é pensado para contribuir não apenas com o desenvolvimento esportivo, mas principalmente com a <strong>formação humana</strong> da criança.</p>
+      </div>
+
+      <div class="benefits">
+        <div class="benefit"><span class="ico">⚽</span>Coordenação motora</div>
+        <div class="benefit"><span class="ico">🤝</span>Socialização</div>
+        <div class="benefit"><span class="ico">📋</span>Disciplina</div>
+        <div class="benefit"><span class="ico">💪</span>Autoestima</div>
+        <div class="benefit"><span class="ico">🌟</span>Autoconfiança</div>
+        <div class="benefit"><span class="ico">🧠</span>Inteligência emocional</div>
+        <div class="benefit"><span class="ico">🙏</span>Respeito coletivo</div>
+        <div class="benefit"><span class="ico">👥</span>Espírito de equipe</div>
+        <div class="benefit"><span class="ico">🎯</span>Concentração</div>
+        <div class="benefit"><span class="ico">✅</span>Responsabilidade</div>
+        <div class="benefit"><span class="ico">🏡</span>Convivência social</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="history">
+    <div class="container split">
+      <div>
+        <div class="eyebrow">Nossa história</div>
+        <h2>Uma trajetória construída com propósito</h2>
+
+        <p>Nossa história começou com o <strong>Torneio da Amizade – Futebol com Propósito</strong>, um evento criado para unir famílias e fortalecer os valores do esporte saudável.</p>
+
+        <p>Agora, o projeto alcança um novo momento com a realização do <strong class="green">primeiro campeonato oficial da escolinha</strong>, reunindo atletas, famílias e comunidade em uma celebração de crescimento, inclusão e desenvolvimento.</p>
+
+        <div class="mission">
+          <h3>Nossa missão</h3>
+          <p>Promover saúde, inclusão e transformação através do esporte, oferecendo às crianças oportunidades de desenvolvimento físico, emocional e social em um ambiente acolhedor, humano e inspirador.</p>
+        </div>
+      </div>
+
+      <figure class="photo-card">
+        <img src="assets/img/img-8fa90ecea0f2.jpg" alt="Comissão técnica e parceiros da Escolinha" loading="lazy" decoding="async">
+        <figcaption class="caption">📸 Comissão técnica ao lado do <strong>Vereador Helio Ajeka</strong> — parceiro institucional do projeto Espaço Saúde Esportes</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="differentials">
+    <div class="container">
+      <div class="center-title">
+        <div class="eyebrow" style="color:var(--orange)">Nossos diferenciais</div>
+        <h2>Por que escolher a Espaço Saúde Esportes?</h2>
+      </div>
+
+      <div class="diff-grid">
+        <div class="diff"><span class="ico">⌂</span>Ambiente acolhedor e humanizado</div>
+        <div class="diff"><span class="ico">✧</span>Desenvolvimento além do esporte</div>
+        <div class="diff"><span class="ico">♡</span>Inclusão verdadeira</div>
+        <div class="diff"><span class="ico">♙</span>Valorização individual de cada criança</div>
+        <div class="diff"><span class="ico">☷</span>Participação familiar</div>
+        <div class="diff"><span class="ico">◎</span>Metodologia com propósito</div>
+        <div class="diff"><span class="ico">♡</span>Formação humana e emocional</div>
+        <div class="diff"><span class="ico">✧</span>Equipe comprometida com transformação social</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <div class="container">
+      <div style="font-size:24px;margin-bottom:18px">⚽</div>
+      <h2>Faça parte desse movimento</h2>
+      <p>Aqui, o esporte é caminho. A inclusão é compromisso.<br> E o propósito sempre será maior que o resultado.</p>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="https://wa.me/5514998037293" target="_blank">☏ Agendar Aula Experimental</a>
+        <a class="btn btn-outline" href="https://instagram.com/espacosaudemarilia" target="_blank">◎ Instagram</a>
+      </div>
+
+      <div class="final-small">
+        Espaço Saúde Esportes — Futebol com Propósito.<br>
+        WhatsApp: 14 99803-7293 · Marília/SP
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div id="site-footer"></div>
+<script src="/assets/js/loader.js" defer></script>
+
+<script>
+(function(){
+  'use strict';
+
+  const PREFIX = 'espacoSaudeAutosave:v1:';
+  const EXCLUDED_TYPES = new Set(['password','file','submit','button','reset','image','hidden']);
+  const selector = 'input, textarea, select';
+  const pageKey = (location.origin || '') + location.pathname;
+  let saveTimer = null;
+
+  function controlKey(el, index){
+    return el.name || el.id || el.getAttribute('data-autosave-key') || ('campo_' + index);
+  }
+
+  function storageKey(scope){
+    const id = scope.id || scope.getAttribute('name') || scope.getAttribute('data-autosave-form') || Array.prototype.indexOf.call(document.forms, scope);
+    return PREFIX + pageKey + ':form:' + id;
+  }
+
+  function shouldUse(el){
+    if(!el || el.disabled) return false;
+    const type = (el.type || '').toLowerCase();
+    if(EXCLUDED_TYPES.has(type)) return false;
+    if(el.hasAttribute('data-no-autosave')) return false;
+    return true;
+  }
+
+  function getControls(scope){
+    return Array.from(scope.querySelectorAll(selector)).filter(shouldUse);
+  }
+
+  function readScope(scope){
+    const data = {};
+    getControls(scope).forEach((el, index) => {
+      const key = controlKey(el, index);
+      const type = (el.type || '').toLowerCase();
+      if(type === 'checkbox') data[key] = !!el.checked;
+      else if(type === 'radio') { if(el.checked) data[key] = el.value; }
+      else data[key] = el.value;
+    });
+    return data;
+  }
+
+  function writeScope(scope, data){
+    if(!data || typeof data !== 'object') return;
+    getControls(scope).forEach((el, index) => {
+      const key = controlKey(el, index);
+      if(!(key in data)) return;
+      const type = (el.type || '').toLowerCase();
+      if(type === 'checkbox') el.checked = !!data[key];
+      else if(type === 'radio') el.checked = (el.value === data[key]);
+      else el.value = data[key];
+      el.dispatchEvent(new Event('change', { bubbles:true }));
+    });
+  }
+
+  function saveScope(scope){
+    try { localStorage.setItem(storageKey(scope), JSON.stringify(readScope(scope))); } catch(e) {}
+  }
+
+  function restoreScope(scope){
+    try {
+      const raw = localStorage.getItem(storageKey(scope));
+      if(raw) writeScope(scope, JSON.parse(raw));
+    } catch(e) {}
+  }
+
+  function scheduleSave(scope){
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => saveScope(scope), 250);
+  }
+
+  function bindScope(scope){
+    if(!scope || scope.dataset.autosaveReady === '1') return;
+    scope.dataset.autosaveReady = '1';
+    restoreScope(scope);
+    scope.addEventListener('input', () => scheduleSave(scope), true);
+    scope.addEventListener('change', () => scheduleSave(scope), true);
+  }
+
+  function init(){
+    const forms = Array.from(document.querySelectorAll('form'));
+    if(forms.length){ forms.forEach(bindScope); }
+    else if(document.querySelector(selector)){ bindScope(document.body); }
+  }
+
+  window.clearAutoSavedForm = function(scope){
+    try { localStorage.removeItem(storageKey(scope || document.querySelector('form') || document.body)); } catch(e) {}
+  };
+
+  document.addEventListener('DOMContentLoaded', init);
+  window.addEventListener('pageshow', init);
+  window.addEventListener('beforeunload', () => {
+    Array.from(document.querySelectorAll('form')).forEach(saveScope);
+    if(!document.querySelector('form') && document.querySelector(selector)) saveScope(document.body);
+  });
+  new MutationObserver(init).observe(document.documentElement, { childList:true, subtree:true });
+})();
+</script>
+
+</body>
+</html>

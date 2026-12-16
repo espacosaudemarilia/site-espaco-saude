@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Estúdio Funcional Espaço Saúde — Portal</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter',system-ui,sans-serif;background:#FAFAFC;color:#090B26;}
+.page{display:none;}
+.page.active{display:block;}
+.nav-link{cursor:pointer;transition:color 0.2s;padding:12px;display:inline-block;border-bottom:2px solid transparent;}
+.nav-link:hover{color:#8B2BE2;}
+.fade-in{animation:fadeIn 0.4s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+.hero-bg{background-image:linear-gradient(to right,rgba(27,16,69,0.97) 30%,rgba(27,16,69,0.75) 60%,rgba(4,8,22,0.35) 100%),url('assets/img/img-435bec476b35.jpg');background-size:cover;background-position:center;}
+.institucional-bg{background-image:linear-gradient(rgba(27,16,69,0.88),rgba(27,16,69,0.80)),url('assets/img/img-04041b9c46a1.jpg');background-size:cover;background-position:center;}
+a{color:inherit;}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.5;transform:scale(1.3);}}
+@media(max-width:768px){
+  .desktop-only{display:none!important;}
+  nav{gap:8px!important;font-size:12px!important;}
+}
+</style>
+<link href="/assets/css/menu.css" rel="stylesheet"/><link href="/assets/css/footer.css" rel="stylesheet"/>
+<style id="mobile-performance-optimizations">
+@media (max-width: 900px){
+  section:not(:first-of-type), .card, article{content-visibility:auto;contain-intrinsic-size:1px 800px;}
+  img{max-width:100%;height:auto;}
+}
+</style>
+</head>
+<body><div id="site-header"></div>
+<section style="background:linear-gradient(135deg,#1B1045,#2D1B69);min-height:260px;display:flex;align-items:center;">
+<div style="max-width:1280px;margin:0 auto;padding:80px 32px;">
+<h1 style="font-size:clamp(28px,4vw,48px);font-weight:900;color:white;">Nossos Serviços</h1>
+<p style="margin-top:16px;max-width:640px;font-size:18px;color:rgba(255,255,255,0.8);line-height:1.7;">Conheça a estrutura completa do Espaço Saúde e encontre o serviço ideal para seus objetivos.</p>
+</div>
+</section>
+<section style="padding:64px 32px;">
+<div style="max-width:1280px;margin:0 auto;">
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:32px;justify-content:center;">
+<button onclick="abrirWhatsApp()" style="display:flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;padding:14px 28px;font-size:15px;font-weight:700;background:#16C76E;color:white;border:none;cursor:pointer;">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="width:20px;height:20px;" viewbox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg> Falar no WhatsApp
+        </button>
+<a href="https://www.instagram.com/espacosaudemarilia/" style="display:flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;padding:14px 28px;font-size:15px;font-weight:700;background:linear-gradient(135deg,#E84B8A,#8B2BE2);color:white;text-decoration:none;" target="_blank">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="width:20px;height:20px;" viewbox="0 0 24 24"><rect height="18" rx="5" width="18" x="3" y="3"></rect><circle cx="12" cy="12" r="4"></circle><path d="M17.5 6.5h.01"></path></svg> Seguir no Instagram
+        </a>
+</div>
+<div style="display:flex;flex-direction:column;gap:16px;">
+<div style="background:white;border-radius:16px;border:1px solid #f1f5f9;box-shadow:0 2px 8px rgba(0,0,0,0.06);overflow:hidden;">
+<button onclick="toggleAccordion('musculacao-circuitada')" style="width:100%;padding:24px;text-align:left;background:none;border:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;">
+<div style="display:flex;align-items:center;gap:16px;">
+<svg fill="none" stroke="#8B2BE2" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="width:32px;height:32px;" viewbox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
+<div>
+<h3 style="font-size:18px;font-weight:900;color:#1B1045;">Musculação Circuitada</h3>
+<p style="margin-top:4px;font-size:14px;color:#64748b;">Treinos em circuito que combinam força e resistência</p>
+</div>
+</div>
+<svg fill="none" id="arrow-musculacao-circuitada" stroke="currentColor" stroke-width="2" style="width:20px;height:20px;flex-shrink:0;color:#8B2BE2;transition:transform 0.3s;" viewbox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg>
+</button>
+<div id="acc-musculacao-circuitada" style="display:none;padding:0 24px 24px;">
+<div style="border-top:1px solid #f1f5f9;color:#475569;line-height:1.8;font-size:15px;">Musculação circuitada é um treino de força onde você trabalha diversos grupos musculares em sequência. É um protocolo exclusivo, desenvolvido aqui pelo Espaço Saúde, que entrega eficiência, intensidade e resultado real em menos tempo — perfeito se você tem rotina apertada e não quer abrir mão da qualidade.<br/><br/>Os benefícios vão muito além do espelho. Você ganha força funcional para a vida diária, acelera o metabolismo, melhora a postura e ainda trabalha o sistema cardiovascular. Tudo isso enquanto fortalece ossos, ligamentos e articulações — que é especialmente importante se você quer envelhecer com saúde e autonomia.<br/><br/>No Espaço Saúde, a musculação circuitada é montada de forma personalizada. A gente respeita seu nível, seus objetivos e suas limitações. Não é "um treino só" para todo mundo. É VOCÊ que importa.</div>
+<button onclick="abrirWhatsApp()" style="margin-top:20px;border-radius:999px;padding:12px 24px;font-weight:700;font-size:14px;background:#16C76E;color:white;border:none;cursor:pointer;display:flex;align-items:center;gap:8px;width:fit-content;"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="width:16px;height:16px;" viewbox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg> Quero saber mais</button>
+</div>
+</div>
+<div style="background:white;border-radius:16px;border:1px solid #f1f5f9;box-shadow:0 2px 8px rgba(0,0,0,0.06);overflow:hidden;">
+<button onclick="toggleAccordion('treino-funcional')" style="width:100%;padding:24px;text-align:left;background:none;border:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;">
+<div style="display:flex;align-items:center;gap:16px;">
+<svg fill="none" stroke="#8B2BE2" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="width:32px;height:32px;" viewbox="0 0 24 24"><path d="M6.5 6.5l11 11"></path><path d="M21 14l-7 7"></path><path d="M3 10l7-7"></path><path d="M18 11l-7 7"></path><path d="M13 6L6 13"></path></svg>
+<div>
+<h3 style="font-size:18px;font-weight:900;color:#1B1045;">Treino Funcional</h3>
+<p style="margin-top:4px;font-size:14px;color:#64748b;">Movimentos que melhoram a funcionalidade do corpo</p>
+</div>
+</div>
+<svg fill="none" id="arrow-treino-funcional" stroke="currentColor" stroke-width="2" style="width:20px;height:20px;flex-shrink:0;color:#8B2BE2;transition:transform 0.3s;" viewbox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg>
+</button>
+<div id="acc-treino-funcional" style="display:none;padding:0 24px 24px;">
+<div style="border-top:1px solid #f1f5f9;color:#475569;line-height:1.8;font-size:15px;">Treino funcional trabalha movimentos que você usa de verdade no dia a dia — agachar, pegar algo, se equilibrar, correr. A diferença é que aqui você faz isso de forma segura, progressiva e com propósito. Sem equipamentos caros ou movimento estranho que só serve pro espelho.<br/><br/>Os benefícios são imensos: você desenvolve força, coordenação, equilíbrio e estabilidade. Melhora a postura, previne lesões, aumenta a capacidade respiratória e ainda queima calorias como ninguém. Mas o melhor? Você fica realmente mais capaz. Mais forte. Mais seguro no seu próprio corpo.<br/><br/>Aqui no Espaço Saúde, o treino funcional é para todos: iniciantes, atletas, idosos, gestantes. A gente adapta cada movimento, respeitando onde você está agora e onde você quer chegar.</div>
+<button onclick="abrirWhatsApp()" style="margin-top:20px;border-radius:999px;padding:12px 24px;font-weight:700;font-size:14px;background:#16C76E;color:white;border:none;cursor:pointer;display:flex;align-items:center;gap:8px;width:fit-content;"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="width:16px;height:16px;" viewbox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg> Quero saber mais</button>
+</div>
+</div>
+<div style="background:white;border-radius:16px;border:1px solid #f1f5f9;box-shadow:0 2px 8px rgba(0,0,0,0.06);overflow:hidden;">
+<button onclick="toggleAccordion('personal-trainer')" style="width:100%;padding:24px;text-align:left;background:none;border:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;">
+<div style="display:flex;align-items:center;gap:16px;">
+<svg fill="none" stroke="#8B2BE2" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="width:32px;height:32px;" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+<div>
+<h3 style="font-size:18px;font-weight:900;color:#1B1045;">Personal Trainer</h3>
+<p style="margin-top:4px;font-size:14px;color:#64748b;">Acompanhamento personalizado e exclusivo</p>
+</div>
+</div>
+<svg fill="none" id="arrow-personal-trainer" stroke="currentColor" stroke-width="2" style="width:20px;height:20px;flex-shrink:0;color:#8B2BE2;transition:transform 0.3s;" viewbox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg>
+</button>
+<div id="acc-personal-trainer" style="display:none;padding:0 24px 24px;">
+<div style="border-top:1px solid #f1f5f9;color:#475569;line-height:1.8;font-size:15px;">Um personal trainer é aquele profissional que conhece você, sabe seus objetivos, suas limitações, seus medos. Ele monta um treino específico para VOCÊ — não um treino genérico que funciona para "todo mundo".<br/><br/>Com um personal, você treina com segurança (porque ele corrige sua técnica), treina com inteligência (porque ele monta um programa progressivo), e treina com motivação (porque ele está ali cobrando, incentivando, acreditando em você). Sem personal trainer, muita gente desiste. Com ele, você chega.<br/><br/>No Espaço Saúde, nossos personals não são "vendedores de aula". São profissionais comprometidos com sua transformação. Eles estudam, atualizam, conhecem seu corpo como ninguém e fazem questão de entregar resultado.</div>
+<button onclick="abrirWhatsApp()" style="margin-top:20px;border-radius:999px;padding:12px 24px;font-weight:700;font-size:14px;background:#16C76E;color:white;border:none;cursor:pointer;display:flex;align-items:center;gap:8px;width:fit-content;"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="width:16px;height:16px;" viewbox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg> Quero saber mais</button>
+</div>
+</div>
+<div style="background:white;border-radius:16px;border:1px solid #f1f5f9;box-shadow:0 2px 8px rgba(0,0,0,0.06);overflow:hidden;">
+<button onclick="toggleAccordion('pilates-em-grupo-e-individual-com-aparelhos')" style="width:100%;padding:24px;text-align:left;background:none;border:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;">
+<div style="display:flex;align-items:center;gap:16px;">
+<svg fill="none" stroke="#8B2BE2" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="width:32px;height:32px;" viewbox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
+<div>
+<h3 style="font-size:18px;font-weight:900;color:#1B1045;">Pilates em grupo e individual com aparelhos</h3>
+<p style="margin-top:4px;font-size:14px;color:#64748b;">Força, flexibilidade e equilíbrio com aparelhos</p>
+</div>
+</div>
+<svg fill="none" id="arrow-pilates-em-grupo-e-individual-com-aparelhos" stroke="currentColor" stroke-width="2" style="width:20px;height:20px;flex-shrink:0;color:#8B2BE2;transition:transform 0.3s;" viewbox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg>
+</button>
+<div id="acc-pilates-em-grupo-e-individual-com-aparelhos" style="display:none;padding:0 24px 24px;">
+<div style="border-top:1px solid #f1f5f9;color:#475569;line-height:1.8;font-size:15px;">Pilates é um método que trabalha força, flexibilidade, equilíbrio e controle corporal através de movimentos precisos e controlados. Com aparelhos, você tem mais recursos e progressão — desde iniciante até níveis avançados.<br/><br/>Os benefícios são profundos: você fortalece o core (aquele núcleo de estabilidade que sustenta todo o corpo), melhora a postura de forma significativa, aumenta a flexibilidade e mobilidade, e reduz dor nas costas. Além disso, o Pilates trabalha concentração e respiração — é meditação em movimento. Você sai fisicamente mais forte e mentalmente mais presente.<br/><br/>Pode ser em grupo (se você gosta de energia coletiva) ou individual (se prefere atenção personalizada). No Espaço Saúde, os dois modelos existem, e ambos entregam resultado real.</div>
+<button onclick="abrirWhatsApp()" style="margin-top:20px;border-radius:999px;padding:12px 24px;font-weight:700;font-size:14px;background:#16C76E;color:white;border:none;cursor:pointer;display:flex;align-items:center;gap:8px;width:fit-content;"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="width:16px;height:16px;" viewbox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg> Quero saber mais</button>
+</div>
+</div>
+<div style="background:white;border-radius:16px;border:1px solid #f1f5f9;box-shadow:0 2px 8px rgba(0,0,0,0.06);overflow:hidden;">
+<button onclick="toggleAccordion('massoterapia')" style="width:100%;padding:24px;text-align:left;background:none;border:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;">
+<div style="display:flex;align-items:center;gap:16px;">
+<svg fill="none" stroke="#8B2BE2" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="width:32px;height:32px;" viewbox="0 0 24 24"><path d="M6.5 6.5l11 11"></path><path d="M21 14l-7 7"></path><path d="M3 10l7-7"></path><path d="M18 11l-7 7"></path><path d="M13 6L6 13"></path></svg>
+<div>
+<h3 style="font-size:18px;font-weight:900;color:#1B1045;">Massoterapia</h3>
+<p style="margin-top:4px;font-size:14px;color:#64748b;">Técnicas de relaxamento e recuperação muscular</p>
+</div>
+</div>
+<svg fill="none" id="arrow-massoterapia" stroke="currentColor" stroke-width="2" style="width:20px;height:20px;flex-shrink:0;color:#8B2BE2;transition:transform 0.3s;" viewbox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg>
+</button>
+<div id="acc-massoterapia" style="display:none;padding:0 24px 24px;">
+<div style="border-top:1px solid #f1f5f9;color:#475569;line-height:1.8;font-size:15px;">Massoterapia é a arte e a ciência de trabalhar os tecidos moles do corpo — músculos, fáscias, tendões — através de pressão, movimento e manipulação. Uma massagem não é só "relax". É terapia.<br/><br/>Os benefícios são imensos: reduz dor muscular e tensão crônica, melhora a circulação sanguínea e linfática, acelera recuperação após treino intenso, reduz estresse e ansiedade, e deixa você simplesmente melhor. Muita gente descobre que aquela dor que carregava era só tensão acumulada — uma série de massagens resolve.<br/><br/>Se você treina pesado, tem dor crônica, ou quer simplesmente cuidar do corpo de forma completa, a massoterapia é essencial. No Espaço Saúde, nossos terapeutas conhecem o corpo como ninguém.</div>
+<button onclick="abrirWhatsApp()" style="margin-top:20px;border-radius:999px;padding:12px 24px;font-weight:700;font-size:14px;background:#16C76E;color:white;border:none;cursor:pointer;display:flex;align-items:center;gap:8px;width:fit-content;"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="width:16px;height:16px;" viewbox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg> Quero saber mais</button>
+</div>
+</div>
+<div style="background:white;border-radius:16px;border:1px solid #f1f5f9;box-shadow:0 2px 8px rgba(0,0,0,0.06);overflow:hidden;">
+<button onclick="toggleAccordion('naturopatia')" style="width:100%;padding:24px;text-align:left;background:none;border:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;">
+<div style="display:flex;align-items:center;gap:16px;">
+<svg fill="none" stroke="#8B2BE2" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="width:32px;height:32px;" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+<div>
+<h3 style="font-size:18px;font-weight:900;color:#1B1045;">Naturopatia</h3>
+<p style="margin-top:4px;font-size:14px;color:#64748b;">Saúde do corpo como um todo</p>
+</div>
+</div>
+<svg fill="none" id="arrow-naturopatia" stroke="currentColor" stroke-width="2" style="width:20px;height:20px;flex-shrink:0;color:#8B2BE2;transition:transform 0.3s;" viewbox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg>
+</button>
+<div id="acc-naturopatia" style="display:none;padding:0 24px 24px;">
+<div style="border-top:1px solid #f1f5f9;color:#475569;line-height:1.8;font-size:15px;">Naturopatia é uma prática que trabalha a saúde do corpo como um todo — nutrição, desintoxicação, equilíbrio energético, prevenção de doenças. O naturopata entende que o corpo tem capacidade de se curar quando você o alimenta e equilibra corretamente.<br/><br/>Os benefícios incluem mais energia no dia a dia, digestão melhorada, redução de inflamações, fortalecimento do sistema imunológico, e uma relação mais consciente com o que você coloca no corpo. Muita gente descobre que aquele cansaço constante, aquelas dores, aquele incômodo vago desaparecem quando você começa a cuidar do corpo de forma integrada.<br/><br/>No Espaço Saúde, a naturopatia é complementar — funciona junto com seu treino, sua alimentação, sua vida. É holístico de verdade.</div>
+<button onclick="abrirWhatsApp()" style="margin-top:20px;border-radius:999px;padding:12px 24px;font-weight:700;font-size:14px;background:#16C76E;color:white;border:none;cursor:pointer;display:flex;align-items:center;gap:8px;width:fit-content;"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="width:16px;height:16px;" viewbox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg> Quero saber mais</button>
+</div>
+</div>
+<div style="background:white;border-radius:16px;border:1px solid #f1f5f9;box-shadow:0 2px 8px rgba(0,0,0,0.06);overflow:hidden;">
+<button onclick="toggleAccordion('liberacao-miofascial')" style="width:100%;padding:24px;text-align:left;background:none;border:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;">
+<div style="display:flex;align-items:center;gap:16px;">
+<svg fill="none" stroke="#8B2BE2" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="width:32px;height:32px;" viewbox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
+<div>
+<h3 style="font-size:18px;font-weight:900;color:#1B1045;">Liberação Miofascial</h3>
+<p style="margin-top:4px;font-size:14px;color:#64748b;">Técnica para liberação de tensões musculares</p>
+</div>
+</div>
+<svg fill="none" id="arrow-liberacao-miofascial" stroke="currentColor" stroke-width="2" style="width:20px;height:20px;flex-shrink:0;color:#8B2BE2;transition:transform 0.3s;" viewbox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg>
+</button>
+<div id="acc-liberacao-miofascial" style="display:none;padding:0 24px 24px;">
+<div style="border-top:1px solid #f1f5f9;color:#475569;line-height:1.8;font-size:15px;">Liberação miofascial é uma técnica que trabalha a fáscia — aquele tecido que envolve todos os seus músculos. Quando a fáscia fica "grudada" e restrita, você sente dor, limitação de movimento e desconforto. A liberação miofascial desgruda isso.<br/><br/>Os benefícios são rápidos e reais: redução de dor muscular aguda, melhora significativa da mobilidade, recuperação mais rápida após treino intenso, e prevenção de lesões. Muita gente que usa rolo de espuma em casa descobre que com um profissional que sabe o que está fazendo, os resultados são 10x melhores.<br/><br/>Se você treina intenso, tem restrição de movimento ou dor crônica, a liberação miofascial é um game changer.</div>
+<button onclick="abrirWhatsApp()" style="margin-top:20px;border-radius:999px;padding:12px 24px;font-weight:700;font-size:14px;background:#16C76E;color:white;border:none;cursor:pointer;display:flex;align-items:center;gap:8px;width:fit-content;"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="width:16px;height:16px;" viewbox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg> Quero saber mais</button>
+</div>
+</div>
+<div style="background:white;border-radius:16px;border:1px solid #f1f5f9;box-shadow:0 2px 8px rgba(0,0,0,0.06);overflow:hidden;">
+<button onclick="toggleAccordion('acupuntura')" style="width:100%;padding:24px;text-align:left;background:none;border:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;">
+<div style="display:flex;align-items:center;gap:16px;">
+<svg fill="none" stroke="#8B2BE2" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="width:32px;height:32px;" viewbox="0 0 24 24"><path d="M6.5 6.5l11 11"></path><path d="M21 14l-7 7"></path><path d="M3 10l7-7"></path><path d="M18 11l-7 7"></path><path d="M13 6L6 13"></path></svg>
+<div>
+<h3 style="font-size:18px;font-weight:900;color:#1B1045;">Acupuntura</h3>
+<p style="margin-top:4px;font-size:14px;color:#64748b;">Técnica milenar para equilíbrio e bem-estar</p>
+</div>
+</div>
+<svg fill="none" id="arrow-acupuntura" stroke="currentColor" stroke-width="2" style="width:20px;height:20px;flex-shrink:0;color:#8B2BE2;transition:transform 0.3s;" viewbox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg>
+</button>
+<div id="acc-acupuntura" style="display:none;padding:0 24px 24px;">
+<div style="border-top:1px solid #f1f5f9;color:#475569;line-height:1.8;font-size:15px;">Acupuntura é uma técnica milenar que trabalha pontos específicos do corpo para restaurar o fluxo de energia e equilibrar o sistema. Não é "místico" — é neurociência: agulhas em pontos específicos estimulam terminações nervosas, liberando endorfinas e equilibrando o sistema nervoso.<br/><br/>Os benefícios vão desde alívio rápido de dor (dor nas costas, enxaqueca, articulações), até melhora do sono, redução de stress e ansiedade, e equilíbrio geral do organismo. Muita gente descobre acupuntura por dor e fica porque funciona — e porque é relaxante demais.<br/><br/>No Espaço Saúde, a acupuntura é uma ferramenta poderosa integrada ao seu cuidado integral. Se você quer sair da dor ou do stress sem remédio, ela funciona.</div>
+<button onclick="abrirWhatsApp()" style="margin-top:20px;border-radius:999px;padding:12px 24px;font-weight:700;font-size:14px;background:#16C76E;color:white;border:none;cursor:pointer;display:flex;align-items:center;gap:8px;width:fit-content;"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="width:16px;height:16px;" viewbox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg> Quero saber mais</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section style="background:linear-gradient(to right,#8B2BE2,#5A179E);padding:64px 32px;color:white;text-align:center;">
+<div style="max-width:800px;margin:0 auto;">
+<h2 style="font-size:clamp(24px,3vw,36px);font-weight:900;">Pronto para começar sua transformação?</h2>
+<p style="margin-top:16px;font-size:18px;color:rgba(255,255,255,0.8);">Entre em contato conosco e agende uma avaliação gratuita.</p>
+<button onclick="abrirWhatsApp()" style="margin-top:32px;border-radius:999px;padding:16px 40px;font-size:16px;font-weight:900;background:white;color:#8B2BE2;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="width:16px;height:16px;" viewbox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg> Fale no WhatsApp</button>
+</div>
+</section>
+<footer style="background:#070617;padding:40px 32px;color:white;">
+<div style="max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;">
+<div>
+<p style="font-size:20px;font-weight:900;">Estúdio Funcional Espaço Saúde</p>
+<p style="margin-top:8px;font-size:14px;color:rgba(255,255,255,0.6);">Rua Sete de Setembro, 796 — Marília/SP</p>
+<p style="margin-top:4px;font-size:14px;color:rgba(255,255,255,0.6);">14 99811-2025</p>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px;">
+<button onclick="abrirWhatsApp()" style="display:flex;align-items:center;justify-content:center;height:48px;width:48px;border-radius:50%;background:#16C76E;color:white;border:none;cursor:pointer;" title="WhatsApp"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="width:20px;height:20px;" viewbox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></button>
+<a href="https://www.instagram.com/espacosaudemarilia/" style="display:flex;align-items:center;justify-content:center;height:48px;width:48px;border-radius:50%;background:#E84B8A;color:white;text-decoration:none;" target="_blank" title="Instagram"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="width:20px;height:20px;" viewbox="0 0 24 24"><rect height="18" rx="5" width="18" x="3" y="3"></rect><circle cx="12" cy="12" r="4"></circle><path d="M17.5 6.5h.01"></path></svg></a>
+<a href="https://youtube.com/@espacosaudemarilia4133?si=LVwmpjufQ-9rm76E" style="display:flex;align-items:center;justify-content:center;height:48px;width:48px;border-radius:50%;background:#FF0000;color:white;text-decoration:none;padding:13px;" target="_blank" title="YouTube"><svg fill="currentColor" style="width:100%;height:100%;" viewbox="0 0 24 24"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.54 3.5 12 3.5 12 3.5s-7.54 0-9.38.55A3.02 3.02 0 0 0 .5 6.19C0 8.04 0 12 0 12s0 3.96.5 5.81a3.02 3.02 0 0 0 2.12 2.14C4.46 20.5 12 20.5 12 20.5s7.54 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14C24 15.96 24 12 24 12s0-3.96-.5-5.81zM9.75 15.52V8.48L15.84 12l-6.09 3.52z"></path></svg></a>
+</div>
+</div>
+</footer>
+
+<script>
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => {
+    p.classList.remove('active');
+  });
+  const page = document.getElementById('page-' + id);
+  if (page) {
+    page.classList.add('active');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+  // update nav
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.style.color = '';
+    link.style.borderBottomColor = 'transparent';
+  });
+  const activeNav = document.getElementById('nav-' + id);
+  if (activeNav) {
+    activeNav.style.color = '#8B2BE2';
+    activeNav.style.borderBottom = '2px solid #8B2BE2';
+  }
+}
+
+function abrirWhatsApp() {
+  const numero = '5514998112025';
+  const msg = encodeURIComponent('Olá! Gostaria de saber mais sobre o Espaço Saúde.');
+  window.open('https://wa.me/' + numero + '?text=' + msg, '_blank');
+}
+
+function toggleAccordion(id) {
+  const content = document.getElementById('acc-' + id);
+  const arrow = document.getElementById('arrow-' + id);
+  if (content.style.display === 'none' || !content.style.display) {
+    content.style.display = 'block';
+    arrow.style.transform = 'rotate(180deg)';
+  } else {
+    content.style.display = 'none';
+    arrow.style.transform = 'rotate(0deg)';
+  }
+}
+
+function toggleArtigo(id) {
+  const full = document.getElementById('full-' + id);
+  const preview = document.getElementById('preview-' + id);
+  const icon = document.getElementById('icon-' + id);
+  const btnText = document.getElementById('btntext-' + id);
+  if (!full) return;
+  const isOpen = full.style.display === 'block';
+  if (isOpen) {
+    full.style.display = 'none';
+    if (preview) preview.style.display = 'block';
+    if (icon) icon.style.transform = 'rotate(0deg)';
+    if (btnText) btnText.textContent = 'Ler artigo completo';
+  } else {
+    full.style.display = 'block';
+    if (preview) preview.style.display = 'none';
+    if (icon) icon.style.transform = 'rotate(180deg)';
+    if (btnText) btnText.textContent = 'Recolher';
+  }
+}
+
+// Init
+document.addEventListener('DOMContentLoaded', function() {
+  showPage('home');
+});
+
+</script>
+<div id="site-footer"></div><script src="/assets/js/loader.js" defer></script>
+<script>
+(function(){
+  'use strict';
+
+  const PREFIX = 'espacoSaudeAutosave:v1:';
+  const EXCLUDED_TYPES = new Set(['password','file','submit','button','reset','image','hidden']);
+  const selector = 'input, textarea, select';
+  const pageKey = (location.origin || '') + location.pathname;
+  let saveTimer = null;
+
+  function controlKey(el, index){
+    return el.name || el.id || el.getAttribute('data-autosave-key') || ('campo_' + index);
+  }
+
+  function storageKey(scope){
+    const id = scope.id || scope.getAttribute('name') || scope.getAttribute('data-autosave-form') || Array.prototype.indexOf.call(document.forms, scope);
+    return PREFIX + pageKey + ':form:' + id;
+  }
+
+  function shouldUse(el){
+    if(!el || el.disabled) return false;
+    const type = (el.type || '').toLowerCase();
+    if(EXCLUDED_TYPES.has(type)) return false;
+    if(el.hasAttribute('data-no-autosave')) return false;
+    return true;
+  }
+
+  function getControls(scope){
+    return Array.from(scope.querySelectorAll(selector)).filter(shouldUse);
+  }
+
+  function readScope(scope){
+    const data = {};
+    getControls(scope).forEach((el, index) => {
+      const key = controlKey(el, index);
+      const type = (el.type || '').toLowerCase();
+      if(type === 'checkbox') data[key] = !!el.checked;
+      else if(type === 'radio') { if(el.checked) data[key] = el.value; }
+      else data[key] = el.value;
+    });
+    return data;
+  }
+
+  function writeScope(scope, data){
+    if(!data || typeof data !== 'object') return;
+    getControls(scope).forEach((el, index) => {
+      const key = controlKey(el, index);
+      if(!(key in data)) return;
+      const type = (el.type || '').toLowerCase();
+      if(type === 'checkbox') el.checked = !!data[key];
+      else if(type === 'radio') el.checked = (el.value === data[key]);
+      else el.value = data[key];
+      el.dispatchEvent(new Event('change', { bubbles:true }));
+    });
+  }
+
+  function saveScope(scope){
+    try { localStorage.setItem(storageKey(scope), JSON.stringify(readScope(scope))); } catch(e) {}
+  }
+
+  function restoreScope(scope){
+    try {
+      const raw = localStorage.getItem(storageKey(scope));
+      if(raw) writeScope(scope, JSON.parse(raw));
+    } catch(e) {}
+  }
+
+  function scheduleSave(scope){
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => saveScope(scope), 250);
+  }
+
+  function bindScope(scope){
+    if(!scope || scope.dataset.autosaveReady === '1') return;
+    scope.dataset.autosaveReady = '1';
+    restoreScope(scope);
+    scope.addEventListener('input', () => scheduleSave(scope), true);
+    scope.addEventListener('change', () => scheduleSave(scope), true);
+  }
+
+  function init(){
+    const forms = Array.from(document.querySelectorAll('form'));
+    if(forms.length){ forms.forEach(bindScope); }
+    else if(document.querySelector(selector)){ bindScope(document.body); }
+  }
+
+  window.clearAutoSavedForm = function(scope){
+    try { localStorage.removeItem(storageKey(scope || document.querySelector('form') || document.body)); } catch(e) {}
+  };
+
+  document.addEventListener('DOMContentLoaded', init);
+  window.addEventListener('pageshow', init);
+  window.addEventListener('beforeunload', () => {
+    Array.from(document.querySelectorAll('form')).forEach(saveScope);
+    if(!document.querySelector('form') && document.querySelector(selector)) saveScope(document.body);
+  });
+  new MutationObserver(init).observe(document.documentElement, { childList:true, subtree:true });
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Administração - Espaço Saúde</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/menu.css"><link rel="stylesheet" href="/assets/css/footer.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Poppins,Arial,sans-serif;background:#EEF5FC;color:#0F2236}main{max-width:1180px;margin:0 auto;padding:50px 18px 80px}h1,h2,h3{font-family:Montserrat,Arial,sans-serif;font-weight:900}h1{font-size:clamp(30px,4vw,48px);margin-bottom:10px}.sub{color:#52637A;margin-bottom:26px}.card{background:#fff;border:1px solid #B3CCE4;border-radius:18px;box-shadow:0 18px 45px rgba(15,34,54,.08);padding:24px;margin-bottom:22px}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.tab{width:auto;background:#E8EEF5;color:#0F2236}.tab.active{background:#0F2236;color:#fff}.secao{display:none}.secao.active{display:block}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}label{display:block;font-family:Montserrat;font-weight:900;font-size:12px;text-transform:uppercase;color:#1A3A5C;margin:0 0 6px}input,select,textarea{width:100%;padding:12px 13px;border:2px solid #B3CCE4;border-radius:12px;background:#F7FAFD;margin-bottom:14px;font-family:Poppins;font-size:14px}button,.btn{border:none;border-radius:12px;padding:13px 16px;background:#0F2236;color:#fff;font-family:Montserrat;font-weight:900;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}.btn{background:#1A3A5C}.btn.gold{background:#B7941A}.btn.red{background:#B83232}.btn.light,button.light{background:#E8EEF5;color:#0F2236}.acoes{display:flex;gap:8px;flex-wrap:wrap}.msg{display:none;padding:11px 12px;border-radius:10px;font-weight:800;margin-bottom:14px}.ok{background:#E5FFF1;color:#1F7A4D;border:1px solid #6ECF98}.erro{background:#FFE5E5;color:#B83232;border:1px solid #E05C5C}table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}th,td{border-bottom:1px solid #D8E5F2;padding:12px;text-align:left;vertical-align:top}th{font-family:Montserrat;font-size:12px;text-transform:uppercase;color:#1A3A5C;background:#F7FAFD}.badge{display:inline-block;padding:5px 9px;border-radius:999px;background:#D6E8F8;color:#1A3A5C;font-family:Montserrat;font-size:11px;font-weight:900;margin:2px}.status-on{color:#1F7A4D;font-weight:900}.status-off{color:#B83232;font-weight:900}.bloqueio{display:none;max-width:620px;margin:80px auto}.nota{background:#FFF8E1;border:1px solid #E3C45B;color:#6F5600;border-radius:14px;padding:14px;line-height:1.6;margin-bottom:16px}@media(max-width:760px){.grid{grid-template-columns:1fr}table{display:block;overflow-x:auto}.card{padding:18px}}
+</style>
+
+<style id="mobile-performance-optimizations">
+@media (max-width: 900px){
+  section:not(:first-of-type), .card, article{content-visibility:auto;contain-intrinsic-size:1px 800px;}
+  img{max-width:100%;height:auto;}
+}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+<main id="app" style="display:none">
+<div class="top"><div><h1>Administração Geral</h1><p class="sub">Gerencie acessos, avaliações e páginas do ecossistema Espaço Saúde.</p></div><div class="acoes"><a class="btn light" href="/area-profissional/">Voltar</a><button class="light" onclick="sair()">Sair</button></div></div>
+<div class="tabs"><button class="tab active" onclick="abrirTab('usuarios',this)">Usuários</button><button class="tab" onclick="abrirTab('avaliacoes',this)">Avaliações</button><button class="tab" onclick="abrirTab('paginas',this)">Páginas do site</button><button class="tab" onclick="abrirTab('atalhos',this)">Atalhos</button></div>
+
+<section id="usuarios" class="secao active">
+<div class="card"><h2>Cadastro de logins</h2><p class="sub">Cadastre profissionais, administradores ou usuários com os dois acessos.</p><div class="msg ok" id="okUsuario">Usuário salvo.</div><div class="msg erro" id="erroUsuario">Preencha nome, usuário e senha.</div><input type="hidden" id="editId"><div class="grid"><div><label>Nome</label><input id="nome" placeholder="Nome completo"></div><div><label>WhatsApp</label><input id="whatsapp" inputmode="numeric" placeholder="(14) 99999-9999"></div><div><label>Usuário</label><input id="usuario" placeholder="usuario"></div><div><label>Senha</label><input id="senha" placeholder="senha visível ao administrador"></div><div><label>Perfil</label><select id="perfil"><option value="profissional">Profissional</option><option value="admin">Administrador</option><option value="ambos">Profissional e Administrador</option></select></div><div><label>Status</label><select id="ativo"><option value="true">Ativo</option><option value="false">Inativo</option></select></div></div><div class="acoes"><button onclick="salvarUsuario()">Salvar login</button><button class="light" onclick="limparForm()">Limpar</button></div></div>
+<div class="card"><h2>Logins cadastrados</h2><div id="listaUsuarios"></div></div>
+</section>
+
+<section id="avaliacoes" class="secao">
+<div class="card"><h2>Avaliações realizadas</h2><p class="sub">Administradores visualizam todas. Profissionais visualizam apenas avaliações cadastradas por eles quando os formulários estiverem integrados ao login.</p><div id="listaAvaliacoes"></div></div>
+</section>
+
+<section id="paginas" class="secao">
+<div class="card"><h2>Colocar páginas no ar ou fora do ar</h2><div class="nota"><strong>Importante:</strong> em site estático, tirar uma página do ar de verdade exige integração com Firebase/Hosting ou um script de bloqueio em cada página. Este painel já salva a configuração; a próxima etapa é conectar essa regra nas páginas.</div><div id="listaPaginas"></div></div>
+</section>
+
+<section id="atalhos" class="secao">
+<div class="card"><h2>Atalhos administrativos</h2><div class="grid"><div class="card"><h3>Admin Rota 28</h3><p class="sub">Acesse o painel administrativo do Rota 28.</p><a class="btn gold" href="/rota-28/admin.html">Abrir Admin Rota 28</a></div><div class="card"><h3>Área do Profissional</h3><p class="sub">Voltar para o painel principal.</p><a class="btn" href="/area-profissional/">Abrir Área Profissional</a></div></div></div>
+</section>
+</main>
+<div class="card bloqueio" id="bloqueio"><h2>Acesso negado</h2><p class="sub">Faça login como administrador para acessar esta página.</p><a class="btn" href="/area-profissional/">Ir para login</a></div>
+<div id="site-footer"></div><script src="/assets/js/loader.js" defer></script>
+<script>
+const STORAGE_USUARIOS='es_usuarios_profissionais', STORAGE_SESSAO='es_usuario_logado', STORAGE_PAGINAS='es_paginas_status', STORAGE_AVALIACOES='avaliacoes_ecossistema';
+function usuariosPadrao(){return [{id:'admin-master',nome:'Administrador Geral',whatsapp:'',usuario:'admin123',senha:'admin123',perfis:['admin','profissional'],ativo:true,criadoEm:new Date().toISOString()}];}
+function getUsuarios(){let lista=JSON.parse(localStorage.getItem(STORAGE_USUARIOS)||'[]');if(!lista.length)lista=usuariosPadrao();if(!lista.find(u=>u.usuario==='admin123'))lista.unshift(usuariosPadrao()[0]);localStorage.setItem(STORAGE_USUARIOS,JSON.stringify(lista));return lista;}
+function setUsuarios(lista){localStorage.setItem(STORAGE_USUARIOS,JSON.stringify(lista));}
+function sessao(){return JSON.parse(localStorage.getItem(STORAGE_SESSAO)||'null');}
+function atual(){const s=sessao();return s?getUsuarios().find(u=>u.id===s.id):null;}
+function isAdmin(){const u=atual();return u&&(u.perfis||[]).includes('admin');}
+function init(){if(!isAdmin()){document.getElementById('bloqueio').style.display='block';return;}document.getElementById('app').style.display='block';renderUsuarios();renderAvaliacoes();renderPaginas();}
+function sair(){localStorage.removeItem(STORAGE_SESSAO);location.href='/area-profissional/';}
+function abrirTab(id,btn){document.querySelectorAll('.secao').forEach(s=>s.classList.remove('active'));document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.getElementById(id).classList.add('active');btn.classList.add('active');}
+function perfisDoSelect(v){if(v==='ambos')return ['profissional','admin'];return [v];}
+function textoPerfil(perfis){perfis=perfis||[];if(perfis.includes('admin')&&perfis.includes('profissional'))return 'Profissional e Administrador';if(perfis.includes('admin'))return 'Administrador';return 'Profissional';}
+function salvarUsuario(){const nome=document.getElementById('nome').value.trim(), whatsapp=document.getElementById('whatsapp').value.trim(), usuario=document.getElementById('usuario').value.trim(), senha=document.getElementById('senha').value.trim(), editId=document.getElementById('editId').value;document.getElementById('okUsuario').style.display='none';document.getElementById('erroUsuario').style.display='none';if(!nome||!usuario||!senha){document.getElementById('erroUsuario').style.display='block';return;}let lista=getUsuarios();if(editId){const i=lista.findIndex(u=>u.id===editId);lista[i]={...lista[i],nome,whatsapp,usuario,senha,perfis:perfisDoSelect(document.getElementById('perfil').value),ativo:document.getElementById('ativo').value==='true',alteradoEm:new Date().toISOString()};}else{lista.push({id:'u-'+Date.now(),nome,whatsapp,usuario,senha,perfis:perfisDoSelect(document.getElementById('perfil').value),ativo:document.getElementById('ativo').value==='true',criadoEm:new Date().toISOString()});}setUsuarios(lista);limparForm();document.getElementById('okUsuario').style.display='block';renderUsuarios();}
+function editarUsuario(id){const u=getUsuarios().find(x=>x.id===id);document.getElementById('editId').value=u.id;document.getElementById('nome').value=u.nome;document.getElementById('whatsapp').value=u.whatsapp||'';document.getElementById('usuario').value=u.usuario;document.getElementById('senha').value=u.senha;document.getElementById('ativo').value=String(u.ativo!==false);document.getElementById('perfil').value=(u.perfis||[]).includes('admin')&&(u.perfis||[]).includes('profissional')?'ambos':((u.perfis||[]).includes('admin')?'admin':'profissional');window.scrollTo({top:0,behavior:'smooth'});}
+function removerUsuario(id){if(id==='admin-master'){alert('O administrador principal não pode ser removido.');return;}if(confirm('Deseja remover este login?')){setUsuarios(getUsuarios().filter(u=>u.id!==id));renderUsuarios();}}
+function limparForm(){['editId','nome','whatsapp','usuario','senha'].forEach(id=>document.getElementById(id).value='');document.getElementById('perfil').value='profissional';document.getElementById('ativo').value='true';}
+function renderUsuarios(){const lista=getUsuarios();let html='<table><thead><tr><th>Nome</th><th>WhatsApp</th><th>Usuário</th><th>Senha</th><th>Perfil</th><th>Status</th><th>Ações</th></tr></thead><tbody>';lista.forEach(u=>{html+=`<tr><td>${u.nome}</td><td>${u.whatsapp||'-'}</td><td>${u.usuario}</td><td><strong>${u.senha}</strong></td><td>${(u.perfis||[]).map(p=>`<span class="badge">${p}</span>`).join('')}</td><td>${u.ativo!==false?'<span class="status-on">Ativo</span>':'<span class="status-off">Inativo</span>'}</td><td><div class="acoes"><button class="light" onclick="editarUsuario('${u.id}')">Editar</button><button class="btn red" onclick="removerUsuario('${u.id}')">Excluir</button></div></td></tr>`});html+='</tbody></table>';document.getElementById('listaUsuarios').innerHTML=html;}
+function renderAvaliacoes(){const avals=JSON.parse(localStorage.getItem(STORAGE_AVALIACOES)||'[]');if(!avals.length){document.getElementById('listaAvaliacoes').innerHTML='<p class="sub">Nenhuma avaliação encontrada ainda. Na próxima etapa, os formulários de avaliação precisam salvar o profissional responsável junto com cada avaliação.</p>';return;}let html='<table><thead><tr><th>Data</th><th>Aluno</th><th>Tipo</th><th>Profissional</th><th>Ações</th></tr></thead><tbody>';avals.forEach(a=>{html+=`<tr><td>${a.data||'-'}</td><td>${a.aluno||a.nome||'-'}</td><td>${a.tipo||'-'}</td><td>${a.profissionalNome||a.profissionalUsuario||'-'}</td><td><button class="light" onclick='alert(${JSON.stringify(JSON.stringify(a))})'>Ver dados</button></td></tr>`});html+='</tbody></table>';document.getElementById('listaAvaliacoes').innerHTML=html;}
+function paginasPadrao(){return [{nome:'Caminhada',slug:'/caminhada/',ativa:true},{nome:'Rota 28',slug:'/rota-28/',ativa:true},{nome:'Avaliação Longev',slug:'/avaliacao-longev/',ativa:true},{nome:'Revistas',slug:'/revistas/',ativa:true},{nome:'Escolinha',slug:'/escolinha/',ativa:true},{nome:'Área do Aluno',slug:'/area-do-aluno/',ativa:true},{nome:'Área do Profissional',slug:'/area-profissional/',ativa:true}];}
+function getPaginas(){let p=JSON.parse(localStorage.getItem(STORAGE_PAGINAS)||'[]');if(!p.length){p=paginasPadrao();localStorage.setItem(STORAGE_PAGINAS,JSON.stringify(p));}return p;}
+function setPaginas(p){localStorage.setItem(STORAGE_PAGINAS,JSON.stringify(p));}
+function togglePagina(slug){const p=getPaginas();const i=p.findIndex(x=>x.slug===slug);p[i].ativa=!p[i].ativa;setPaginas(p);renderPaginas();}
+function renderPaginas(){let html='<table><thead><tr><th>Página</th><th>Slug</th><th>Status</th><th>Ação</th></tr></thead><tbody>';getPaginas().forEach(p=>{html+=`<tr><td>${p.nome}</td><td>${p.slug}</td><td>${p.ativa?'<span class="status-on">No ar</span>':'<span class="status-off">Fora do ar</span>'}</td><td><button class="${p.ativa?'btn red':'btn'}" onclick="togglePagina('${p.slug}')">${p.ativa?'Retirar do ar':'Colocar no ar'}</button></td></tr>`});html+='</tbody></table>';document.getElementById('listaPaginas').innerHTML=html;}
+init();
+</script>
+
+<script>
+(function(){
+  'use strict';
+
+  const PREFIX = 'espacoSaudeAutosave:v1:';
+  const EXCLUDED_TYPES = new Set(['password','file','submit','button','reset','image','hidden']);
+  const selector = 'input, textarea, select';
+  const pageKey = (location.origin || '') + location.pathname;
+  let saveTimer = null;
+
+  function controlKey(el, index){
+    return el.name || el.id || el.getAttribute('data-autosave-key') || ('campo_' + index);
+  }
+
+  function storageKey(scope){
+    const id = scope.id || scope.getAttribute('name') || scope.getAttribute('data-autosave-form') || Array.prototype.indexOf.call(document.forms, scope);
+    return PREFIX + pageKey + ':form:' + id;
+  }
+
+  function shouldUse(el){
+    if(!el || el.disabled) return false;
+    const type = (el.type || '').toLowerCase();
+    if(EXCLUDED_TYPES.has(type)) return false;
+    if(el.hasAttribute('data-no-autosave')) return false;
+    return true;
+  }
+
+  function getControls(scope){
+    return Array.from(scope.querySelectorAll(selector)).filter(shouldUse);
+  }
+
+  function readScope(scope){
+    const data = {};
+    getControls(scope).forEach((el, index) => {
+      const key = controlKey(el, index);
+      const type = (el.type || '').toLowerCase();
+      if(type === 'checkbox') data[key] = !!el.checked;
+      else if(type === 'radio') { if(el.checked) data[key] = el.value; }
+      else data[key] = el.value;
+    });
+    return data;
+  }
+
+  function writeScope(scope, data){
+    if(!data || typeof data !== 'object') return;
+    getControls(scope).forEach((el, index) => {
+      const key = controlKey(el, index);
+      if(!(key in data)) return;
+      const type = (el.type || '').toLowerCase();
+      if(type === 'checkbox') el.checked = !!data[key];
+      else if(type === 'radio') el.checked = (el.value === data[key]);
+      else el.value = data[key];
+      el.dispatchEvent(new Event('change', { bubbles:true }));
+    });
+  }
+
+  function saveScope(scope){
+    try { localStorage.setItem(storageKey(scope), JSON.stringify(readScope(scope))); } catch(e) {}
+  }
+
+  function restoreScope(scope){
+    try {
+      const raw = localStorage.getItem(storageKey(scope));
+      if(raw) writeScope(scope, JSON.parse(raw));
+    } catch(e) {}
+  }
+
+  function scheduleSave(scope){
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => saveScope(scope), 250);
+  }
+
+  function bindScope(scope){
+    if(!scope || scope.dataset.autosaveReady === '1') return;
+    scope.dataset.autosaveReady = '1';
+    restoreScope(scope);
+    scope.addEventListener('input', () => scheduleSave(scope), true);
+    scope.addEventListener('change', () => scheduleSave(scope), true);
+  }
+
+  function init(){
+    const forms = Array.from(document.querySelectorAll('form'));
+    if(forms.length){ forms.forEach(bindScope); }
+    else if(document.querySelector(selector)){ bindScope(document.body); }
+  }
+
+  window.clearAutoSavedForm = function(scope){
+    try { localStorage.removeItem(storageKey(scope || document.querySelector('form') || document.body)); } catch(e) {}
+  };
+
+  document.addEventListener('DOMContentLoaded', init);
+  window.addEventListener('pageshow', init);
+  window.addEventListener('beforeunload', () => {
+    Array.from(document.querySelectorAll('form')).forEach(saveScope);
+    if(!document.querySelector('form') && document.querySelector(selector)) saveScope(document.body);
+  });
+  new MutationObserver(init).observe(document.documentElement, { childList:true, subtree:true });
+})();
+</script>
+
+</body>
+</html>

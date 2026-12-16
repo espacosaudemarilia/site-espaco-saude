@@ -1,0 +1,74 @@
+.site-header{
+  background:#0F2236;
+  width:100%;
+  position:sticky;
+  top:0;
+  z-index:9999;
+  box-shadow:0 3px 12px rgba(0,0,0,.15);
+}
+
+.site-menu{
+  max-width:1400px;
+  margin:0 auto;
+  padding:16px 24px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:26px;
+  flex-wrap:wrap;
+}
+
+.site-menu a{
+  color:#ffffff;
+  text-decoration:none;
+  font-family:Montserrat,Arial,sans-serif;
+  font-size:14px;
+  font-weight:700;
+}
+
+.site-menu a:hover{
+  color:#3DA5FF;
+}
+
+/* Destaque do menu (LONGEV) */
+.site-menu a.menu-destaque{
+  background:#FFD400;
+  color:#000000;
+  padding:9px 18px;
+  border-radius:999px;
+  font-weight:800;
+  box-shadow:0 0 0 0 rgba(255,212,0,.6);
+  animation:pulsoRevista 2.2s ease-out infinite;
+  transition:background .2s, transform .2s;
+}
+
+.site-menu a.menu-destaque:hover{
+  background:#FFE55C;
+  color:#000000;
+  transform:translateY(-1px);
+}
+
+@keyframes pulsoRevista{
+  0%  { box-shadow:0 0 0 0 rgba(255,212,0,.6); }
+  70% { box-shadow:0 0 0 10px rgba(255,212,0,0); }
+  100%{ box-shadow:0 0 0 0 rgba(255,212,0,0); }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .site-menu a.menu-destaque{ animation:none; }
+}
+
+@media(max-width:768px){
+  .site-menu{
+    gap:14px;
+    padding:14px 12px;
+  }
+
+  .site-menu a{
+    font-size:12px;
+  }
+
+  .site-menu a.menu-destaque{
+    padding:7px 14px;
+  }
+}

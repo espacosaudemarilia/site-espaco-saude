@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Estúdio Funcional Espaço Saúde — Portal</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter',system-ui,sans-serif;background:#FAFAFC;color:#090B26;}
+.page{display:none;}
+.page.active{display:block;}
+.nav-link{cursor:pointer;transition:color 0.2s;padding:12px;display:inline-block;border-bottom:2px solid transparent;}
+.nav-link:hover{color:#8B2BE2;}
+.fade-in{animation:fadeIn 0.4s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+.hero-bg{background-image:linear-gradient(to right,rgba(27,16,69,0.97) 30%,rgba(27,16,69,0.75) 60%,rgba(4,8,22,0.35) 100%),url('assets/img/img-435bec476b35.jpg');background-size:cover;background-position:center;}
+.institucional-bg{background-image:linear-gradient(rgba(27,16,69,0.88),rgba(27,16,69,0.80)),url('assets/img/img-04041b9c46a1.jpg');background-size:cover;background-position:center;}
+a{color:inherit;}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.5;transform:scale(1.3);}}
+@media(max-width:768px){
+  .desktop-only{display:none!important;}
+  nav{gap:8px!important;font-size:12px!important;}
+}
+</style>
+<link rel="stylesheet" href="/assets/css/menu.css">
+<link rel="stylesheet" href="/assets/css/footer.css">
+
+<style id="mobile-performance-optimizations">
+@media (max-width: 900px){
+  section:not(:first-of-type), .card, article{content-visibility:auto;contain-intrinsic-size:1px 800px;}
+  img{max-width:100%;height:auto;}
+}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+
+<section style="background:linear-gradient(135deg,#1B1045,#2D1B69);min-height:260px;display:flex;align-items:center;">
+<div style="max-width:1280px;margin:0 auto;padding:80px 32px;">
+<h1 style="font-size:clamp(28px,4vw,48px);font-weight:900;color:white;">Artigos e Conteúdos</h1>
+<p style="margin-top:16px;max-width:640px;font-size:18px;color:rgba(255,255,255,0.8);line-height:1.7;">Conteúdos exclusivos das nossas revistas: depoimentos reais, artigos de especialistas e orientações sobre saúde, bem-estar e movimento.</p>
+<div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:10px;">
+<span style="background:rgba(255,255,255,0.12);color:rgba(255,255,255,0.8);font-size:12px;font-weight:600;padding:5px 14px;border-radius:999px;">Depoimentos</span><span style="background:rgba(255,255,255,0.12);color:rgba(255,255,255,0.8);font-size:12px;font-weight:600;padding:5px 14px;border-radius:999px;">Nutrição</span><span style="background:rgba(255,255,255,0.12);color:rgba(255,255,255,0.8);font-size:12px;font-weight:600;padding:5px 14px;border-radius:999px;">Fisioterapia</span><span style="background:rgba(255,255,255,0.12);color:rgba(255,255,255,0.8);font-size:12px;font-weight:600;padding:5px 14px;border-radius:999px;">Atividade Física</span><span style="background:rgba(255,255,255,0.12);color:rgba(255,255,255,0.8);font-size:12px;font-weight:600;padding:5px 14px;border-radius:999px;">Saúde da Mulher</span><span style="background:rgba(255,255,255,0.12);color:rgba(255,255,255,0.8);font-size:12px;font-weight:600;padding:5px 14px;border-radius:999px;">Envelhecimento</span>
+</div>
+</div>
+</section>
+<section style="padding:64px 32px;">
+<div style="max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:28px;">
+<div style="text-align:center;margin-bottom:8px;">
+<span style="display:inline-flex;align-items:center;gap:8px;background:#F5F3FF;color:#6D28D9;border:1px solid #EDE9FE;border-radius:999px;padding:8px 18px;font-size:12px;font-weight:900;letter-spacing:0.08em;text-transform:uppercase;">Artigos recentes</span>
+<h2 style="margin-top:16px;font-size:clamp(26px,4vw,42px);font-weight:900;color:#1B1045;line-height:1.12;">Destaques da Revista Espaço Saúde</h2>
+<p style="margin:12px auto 0;max-width:680px;color:#64748b;font-size:15px;line-height:1.7;">Confira os três conteúdos mais recentes, com o artigo do Mauro em destaque principal.</p>
+</div>
+<div style="display:grid;grid-template-columns:0.9fr 1.25fr 0.9fr;gap:22px;align-items:center;margin-bottom:16px;">
+<div onclick="document.getElementById('article-canetas').scrollIntoView({behavior:'smooth',block:'start'});" onmouseout="this.style.transform='';this.style.boxShadow='0 8px 28px rgba(0,0,0,0.08)'" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 16px 40px rgba(0,0,0,0.14)'" style="background:white;border:1px solid #f1f5f9;border-radius:24px;box-shadow:0 8px 28px rgba(0,0,0,0.08);overflow:hidden;cursor:pointer;transition:transform .2s,box-shadow .2s;">
+<div style="height:230px;overflow:hidden;background:#F5F3FF;"><img alt="Fernanda Gimenes" src="assets/img/img-78428b7b2dbe.jpg" style="width:100%;height:100%;object-fit:cover;object-position:center top;"/ loading="lazy" decoding="async"></div>
+<div style="padding:22px;">
+<span style="color:#6D28D9;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;">Fernanda Gimenes</span>
+<h3 style="margin-top:8px;font-size:20px;font-weight:900;color:#1B1045;line-height:1.18;">Canetas Emagrecedoras: o que ninguém conta sobre o músculo</h3>
+<p style="margin-top:10px;color:#64748b;font-size:13px;line-height:1.6;">Treinamento, longevidade e preservação de massa muscular.</p>
+</div>
+</div>
+<div onclick="document.getElementById('article-mauro').scrollIntoView({behavior:'smooth',block:'start'});" style="background:#1B1045;border:2px solid #6D28D9;border-radius:30px;box-shadow:0 22px 60px rgba(109,40,217,0.28);overflow:hidden;cursor:pointer;transform:scale(1.03);">
+<div style="height:360px;overflow:hidden;background:#0f172a;"><img alt="Mauro Guiselini" src="assets/img/img-1d948c5149d9.jpg" style="width:100%;height:100%;object-fit:cover;object-position:center top;"/ loading="lazy" decoding="async"></div>
+<div style="padding:28px;">
+<span style="display:inline-flex;background:#7C3AED;color:white;border-radius:999px;padding:6px 14px;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;">Principal destaque</span>
+<h3 style="margin-top:14px;font-size:clamp(24px,3vw,34px);font-weight:900;color:white;line-height:1.08;">Exercício e saúde cardiorrespiratória: o que você precisa saber</h3>
+<p style="margin-top:12px;color:rgba(255,255,255,.76);font-size:14px;line-height:1.65;">Mauro Guiselini · Saúde e Bem-Estar</p>
+</div>
+</div>
+<div onclick="document.getElementById('article-leticia').scrollIntoView({behavior:'smooth',block:'start'});" onmouseout="this.style.transform='';this.style.boxShadow='0 8px 28px rgba(0,0,0,0.08)'" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 16px 40px rgba(0,0,0,0.14)'" style="background:white;border:1px solid #f1f5f9;border-radius:24px;box-shadow:0 8px 28px rgba(0,0,0,0.08);overflow:hidden;cursor:pointer;transition:transform .2s,box-shadow .2s;">
+<div style="height:230px;background:#F5F3FF;overflow:hidden;">
+<img alt="Leticia Lorandi" src="assets/img/img-f77d46fef5f7.png" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;"/ loading="lazy" decoding="async">
+</div>
+<div style="padding:22px;">
+<span style="color:#6D28D9;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;">Leticia Lorandi</span>
+<h3 style="margin-top:8px;font-size:20px;font-weight:900;color:#1B1045;line-height:1.18;">Exercício e saúde cardiorrespiratória: o que você precisa saber</h3>
+<p style="margin-top:10px;color:#64748b;font-size:13px;line-height:1.6;">Fisioterapeuta traumato-ortopédico e desportivo · Instrutora de Pilates.</p>
+</div>
+</div>
+</div>
+<article id="article-mauro" style="background:white;border-radius:20px;border:1px solid #EDE9FE;box-shadow:0 4px 20px rgba(0,0,0,0.07);overflow:hidden;">
+<div style="background:linear-gradient(90deg,#1B1045,#6D28D9);padding:10px 28px;display:flex;align-items:center;gap:10px;">
+<svg fill="#FCD34D" style="width:18px;height:18px;flex-shrink:0;" viewbox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+<span style="color:white;font-size:12px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;">Artigo Recente</span>
+</div>
+<div style="background:#1B1045;padding:24px 28px;">
+<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+<span style="background:rgba(255,255,255,0.16);color:white;font-size:11px;font-weight:700;padding:5px 13px;border-radius:999px;letter-spacing:0.05em;text-transform:uppercase;">Saúde Cardiorrespiratória</span>
+<span style="color:rgba(255,255,255,0.72);font-size:12px;font-weight:600;">Por Prof. Dr. Mauro Guiselini</span>
+</div>
+<h2 style="margin-top:12px;font-size:clamp(22px,3vw,34px);font-weight:900;color:white;line-height:1.12;max-width:880px;">Exercício e saúde cardiorrespiratória: o que você precisa saber!</h2>
+<div style="margin-top:18px;display:flex;align-items:center;gap:12px;">
+<div style="width:46px;height:46px;border-radius:50%;overflow:hidden;background:rgba(255,255,255,0.12);box-shadow:0 6px 18px rgba(0,0,0,0.22);">
+<img alt="Mauro Guiselini" src="assets/img/img-1d948c5149d9.jpg" style="width:100%;height:100%;object-fit:cover;object-position:center top;" loading="lazy" decoding="async">
+</div>
+<div>
+<p style="font-size:14px;font-weight:800;color:white;margin:0;">Prof. Dr. Mauro Guiselini</p>
+<p style="font-size:12px;color:rgba(255,255,255,0.68);margin-top:2px;">Saúde e Bem-Estar</p>
+</div>
+</div>
+</div>
+<div style="padding:24px 28px 0;">
+<div id="preview-mauro">
+<p style="color:#64748b;font-size:15px;line-height:1.75;max-width:880px;">O coração é uma máquina fantástica que trabalha sem parar. Para se manter saudável, precisa ser estimulado por meio do movimento, fortalecendo o músculo cardíaco e melhorando a capacidade do corpo de captar, transportar e utilizar oxigênio durante o esforço físico.</p>
+</div>
+</div>
+<div id="full-mauro" style="display:none;padding:0 28px 28px;">
+<div style="max-width:920px;margin:0 auto;color:#334155;font-size:16px;line-height:1.85;">
+<div style="display:grid;grid-template-columns:minmax(180px,240px) 1fr;gap:28px;align-items:start;margin:8px 0 30px;">
+<div style="border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,0.16);background:#f8fafc;">
+<img alt="Prof. Dr. Mauro Guiselini" src="assets/img/img-1d948c5149d9.jpg" style="width:100%;display:block;object-fit:cover;object-position:center top;" loading="lazy" decoding="async">
+</div>
+<div>
+<h3 style="font-size:22px;font-weight:900;color:#1B1045;margin:0 0 10px;">Sobre o coração</h3>
+<p>O coração, o nosso amigo do peito, é uma máquina fantástica que trabalha sem parar, desde o nascimento até não se sabe quando. Nenhum engenheiro conseguiu construir uma engenhoca que trabalhe continuamente, sem descanso, com um mínimo de combustível.</p>
+<p style="margin-top:14px;">Porém, para ser saudável, ele precisa ser estimulado. Diferente de outras máquinas que se desgastam com o trabalho, o coração precisa ser solicitado para que o músculo cardíaco seja fortalecido e consiga bombear sangue para todo o corpo, suprindo as necessidades dos diferentes órgãos e sistemas.</p>
+</div>
+</div>
+<p>Em repouso, ele pulsa cerca de <strong>60 a 80 batidas por minuto</strong>. Esse número é conhecido como frequência cardíaca em repouso (F.C.Rp), um indicador de padrão geral. Ainda assim, é importante lembrar que a frequência cardíaca varia bastante e depende de diferentes fatores do organismo.</p>
+<figure style="margin:28px 0;border-radius:20px;overflow:hidden;box-shadow:0 12px 34px rgba(15,23,42,0.14);background:#f8fafc;">
+<img alt="O coração é uma bomba maravilhosa" src="assets/img/img-462a65122805.jpg" style="width:100%;display:block;" loading="lazy" decoding="async">
+</figure>
+<div style="margin:28px 0;padding:22px 24px;border:1px solid #DDD6FE;border-left:5px solid #6D28D9;border-radius:18px;background:#FAF5FF;">
+<h3 style="font-size:20px;font-weight:900;color:#1B1045;margin-bottom:10px;">Curiosidade pedagógica</h3>
+<p>Imagine o coração de um adulto saudável, em repouso, com frequência cardíaca média de aproximadamente <strong>70 bpm</strong> e volume sistólico de cerca de <strong>70 mL por batida</strong>. Multiplicando 70 mL × 70 bpm, chegamos a aproximadamente <strong>5,0 L/min</strong>, valor médio encontrado nas referências.</p>
+<p style="margin-top:12px;">Durante exercício intenso, o débito cardíaco pode aumentar de <strong>5 a 7 vezes</strong>, chegando a <strong>20–35 L/min</strong> em atletas bem treinados. Isso mostra o quanto o sistema cardiovascular é adaptável.</p>
+</div>
+<h3 style="font-size:24px;font-weight:900;color:#1B1045;margin:30px 0 12px;">O que é saúde cardiorrespiratória?</h3>
+<figure style="margin:20px 0 26px;border-radius:20px;overflow:hidden;box-shadow:0 12px 34px rgba(15,23,42,0.14);background:#f8fafc;">
+<img alt="Saúde cardiorrespiratória" src="assets/img/img-5fdd667a54ba.jpg" style="width:100%;display:block;" loading="lazy" decoding="async">
+</figure>
+<p>A saúde cardiorrespiratória é definida pela eficiência com que os sistemas cardiovascular — coração e vasos — e respiratório — pulmões — conseguem:</p>
+<ul style="margin:14px 0 24px 22px;line-height:1.9;">
+<li>captar oxigênio do ar;</li>
+<li>transferi-lo para o sangue;</li>
+<li>transportá-lo até os músculos;</li>
+<li>utilizá-lo para produzir energia durante o esforço físico.</li>
+</ul>
+<h3 style="font-size:24px;font-weight:900;color:#1B1045;margin:30px 0 12px;">Por que treinar a resistência aeróbica e anaeróbica?</h3>
+<p>A saúde cardiorrespiratória é tão importante que a American Heart Association recomenda que ela seja tratada como um “sinal vital” clínico, pois está fortemente associada ao risco de doenças cardiovasculares e à mortalidade geral.</p>
+<p style="margin-top:14px;">Isso significa que, no treinamento, é importante incluir diferentes modalidades de exercícios e métodos que contribuam para o desenvolvimento das capacidades biomotoras de endurance aeróbia e anaeróbia, respeitando intensidade e volume adequados.</p>
+<div style="margin:26px 0;padding:22px 24px;border-radius:18px;background:#F8FAFC;border:1px solid #E2E8F0;">
+<h4 style="font-size:18px;font-weight:900;color:#1B1045;margin-bottom:10px;">Pessoas com baixa aptidão cardiorrespiratória têm maior risco de:</h4>
+<ul style="margin-left:22px;line-height:1.9;">
+<li>doenças cardíacas;</li>
+<li>AVC;</li>
+<li>hipertensão;</li>
+<li>diabetes;</li>
+<li>morte por todas as causas.</li>
+</ul>
+</div>
+<h3 style="font-size:24px;font-weight:900;color:#1B1045;margin:30px 0 14px;">Benefícios do treinamento para a saúde cardiorrespiratória</h3>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:18px;">
+<div style="padding:18px;border-radius:18px;background:#FFFFFF;border:1px solid #EDE9FE;box-shadow:0 4px 14px rgba(0,0,0,0.04);"><strong style="color:#6D28D9;">1) Redução do risco cardiovascular</strong><p style="margin-top:8px;">A atividade física regular diminui o risco de doenças como infarto e AVC.</p></div>
+<div style="padding:18px;border-radius:18px;background:#FFFFFF;border:1px solid #EDE9FE;box-shadow:0 4px 14px rgba(0,0,0,0.04);"><strong style="color:#6D28D9;">2) Melhora do VO₂ máx</strong><p style="margin-top:8px;">O exercício aumenta a eficiência do coração e dos pulmões, elevando a aptidão cardiorrespiratória.</p></div>
+<div style="padding:18px;border-radius:18px;background:#FFFFFF;border:1px solid #EDE9FE;box-shadow:0 4px 14px rgba(0,0,0,0.04);"><strong style="color:#6D28D9;">3) Controle metabólico</strong><p style="margin-top:8px;">Ajuda no controle da pressão arterial, colesterol, glicemia e fatores de risco cardíaco.</p></div>
+<div style="padding:18px;border-radius:18px;background:#FFFFFF;border:1px solid #EDE9FE;box-shadow:0 4px 14px rgba(0,0,0,0.04);"><strong style="color:#6D28D9;">4) Controle de peso</strong><p style="margin-top:8px;">Contribui para o emagrecimento quando combinado com alimentação e treinamento resistido.</p></div>
+<div style="padding:18px;border-radius:18px;background:#FFFFFF;border:1px solid #EDE9FE;box-shadow:0 4px 14px rgba(0,0,0,0.04);"><strong style="color:#6D28D9;">5) Saúde mental</strong><p style="margin-top:8px;">Reduz estresse, ansiedade e depressão, fatores que também influenciam o risco cardiovascular.</p></div>
+<div style="padding:18px;border-radius:18px;background:#FFFFFF;border:1px solid #EDE9FE;box-shadow:0 4px 14px rgba(0,0,0,0.04);"><strong style="color:#6D28D9;">6) Mais longevidade</strong><p style="margin-top:8px;">Pessoas fisicamente ativas tendem a viver mais e apresentar menor mortalidade por doenças cardíacas.</p></div>
+</div>
+<div style="margin-top:28px;padding:22px 24px;border-radius:18px;background:#1B1045;color:white;">
+<h3 style="font-size:20px;font-weight:900;margin-bottom:8px;">Atenção!</h3>
+<p style="color:rgba(255,255,255,0.84);">Assista ao vídeo do Prof. Dr. Mauro Guiselini sobre a escolha dos exercícios para a saúde cardiorrespiratória.</p>
+</div>
+</div>
+</div>
+<div style="padding:0 28px 28px;text-align:center;">
+<button onclick="toggleArtigo('mauro')" onmouseout="this.style.transform='';this.style.boxShadow='0 6px 18px rgba(109,40,217,0.24)'" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 10px 26px rgba(109,40,217,0.35)'" style="margin-top:22px;background:#6D28D9;color:white;border:none;border-radius:999px;padding:13px 24px;font-size:14px;font-weight:900;cursor:pointer;box-shadow:0 6px 18px rgba(109,40,217,0.24);transition:transform .2s,box-shadow .2s;display:inline-flex;align-items:center;gap:8px;">
+<span id="btntext-mauro">Ler artigo completo</span>
+<svg id="icon-mauro" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;transition:transform .2s;" viewbox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg>
+</button>
+</div>
+</article>
+<article id="article-leticia" style="background:white;border-radius:20px;border:1px solid #EDE9FE;box-shadow:0 4px 20px rgba(0,0,0,0.07);overflow:hidden;">
+<div style="background:linear-gradient(90deg,#1B1045,#6D28D9);padding:10px 28px;display:flex;align-items:center;gap:10px;">
+<svg fill="#FCD34D" style="width:18px;height:18px;flex-shrink:0;" viewbox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+<span style="color:white;font-size:12px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;">Artigo Recente</span>
+</div>
+<div style="background:#6D28D9;padding:20px 28px;">
+<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+<span style="background:rgba(255,255,255,0.2);color:white;font-size:11px;font-weight:700;padding:4px 12px;border-radius:999px;letter-spacing:0.05em;text-transform:uppercase;">Pilates &amp; Dor Lombar</span>
+<span style="color:rgba(255,255,255,0.7);font-size:12px;font-weight:600;">Por Leticia Lorandi</span>
+</div>
+<h2 style="margin-top:10px;font-size:clamp(16px,2vw,20px);font-weight:900;color:white;line-height:1.3;">Dor Lombar Crônica: como o Pilates ajuda na recuperação</h2>
+<div style="margin-top:12px;display:flex;align-items:center;gap:10px;">
+<div style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;">
+<svg fill="none" stroke="white" stroke-width="2" style="width:18px;height:18px;" viewbox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+</div>
+<div>
+<p style="font-size:13px;font-weight:700;color:white;">Leticia Lorandi</p>
+<p style="font-size:11px;color:rgba(255,255,255,0.7);margin-top:1px;">Fisioterapeuta traumato-ortopédica e desportiva · Instrutora de Pilates</p>
+</div>
+</div>
+</div>
+<div>
+<div style="padding:24px 28px 0;">
+<div id="preview-leticia">
+<p style="color:#64748b;font-size:14px;line-height:1.7;">Introdução A dor lombar crônica (DLC), definida como dor lombar com duração superior a 12 semanas, representa um importante problema de saúde pública. Apesar de sua alta prevalência, a maioria dos casos é classificada co...</p>
+</div>
+</div>
+<div id="full-leticia" style="display:none;padding:0 28px 28px;">
+<!-- Leticia Lorandi - foto/autoria + introdução -->
+<div style="display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:start;margin-bottom:28px;">
+<div style="border-radius:16px;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,0.18);">
+<img alt="Leticia Lorandi" src="assets/img/img-f77d46fef5f7.png" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;" loading="lazy" decoding="async">
+</img></div>
+<div>
+<h4 style="font-size:16px;font-weight:900;color:#1B1045;margin-bottom:12px;">Introdução</h4>
+<p style="color:#475569;line-height:1.85;font-size:15px;">A dor lombar crônica (DLC), definida como dor lombar com duração superior a 12 semanas, representa um importante problema de saúde pública. Apesar de sua alta prevalência, a maioria dos casos é classificada como <strong style="color:#1B1045;">dor lombar inespecífica</strong>, sem uma causa estrutural claramente identificável.</p>
+<p style="margin-top:14px;color:#475569;line-height:1.85;font-size:15px;">Estudos demonstram alta prevalência de alterações como protrusões discais, degeneração e hérnias em indivíduos assintomáticos. Dessa forma, exames de imagem apresentam baixa capacidade de explicar a intensidade, duração ou prognóstico da dor lombar crônica. A interpretação estrutural excessiva pode contribuir para medo, evitação do movimento e maior incapacidade funcional.</p>
+</div>
+</div>
+<h4 style="font-size:16px;font-weight:900;color:#1B1045;">Modelo Biopsicossocial</h4>
+<p style="margin-top:10px;color:#475569;line-height:1.85;font-size:15px;">A dor lombar crônica deve ser compreendida como resultado da interação entre:</p>
+<div style="margin-top:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;">
+<div style="background:#F8F7FF;border-radius:12px;padding:16px;">
+<p style="font-size:13px;font-weight:700;color:#6D28D9;margin-bottom:6px;">Fatores Biológicos</p>
+<p style="font-size:13px;color:#475569;line-height:1.6;">Sensibilização do sistema nervoso e descondicionamento físico</p>
+</div>
+<div style="background:#F8F7FF;border-radius:12px;padding:16px;">
+<p style="font-size:13px;font-weight:700;color:#6D28D9;margin-bottom:6px;">Fatores Psicológicos</p>
+<p style="font-size:13px;color:#475569;line-height:1.6;">Cinesiofobia (medo do movimento), catastrofização e crenças negativas</p>
+</div>
+<div style="background:#F8F7FF;border-radius:12px;padding:16px;">
+<p style="font-size:13px;font-weight:700;color:#6D28D9;margin-bottom:6px;">Fatores Sociais</p>
+<p style="font-size:13px;color:#475569;line-height:1.6;">Estresse, contexto ocupacional e experiências prévias</p>
+</div>
+</div>
+<p style="margin-top:12px;color:#475569;line-height:1.85;font-size:15px;">Esse modelo orienta intervenções mais eficazes e centradas no paciente.</p>
+<h4 style="margin-top:24px;font-size:16px;font-weight:900;color:#1B1045;">Educação em Dor</h4>
+<p style="margin-top:10px;color:#475569;line-height:1.85;font-size:15px;">A educação em dor reduz crenças disfuncionais, melhora a compreensão do paciente sobre sua condição e favorece o engajamento no tratamento ativo.</p>
+<h4 style="margin-top:24px;font-size:16px;font-weight:900;color:#1B1045;">Exercício Terapêutico</h4>
+<p style="margin-top:10px;color:#475569;line-height:1.85;font-size:15px;">O exercício é uma das intervenções com <strong style="color:#1B1045;">maior nível de evidência para dor lombar crônica</strong>. Não há superioridade de um método específico, desde que o exercício seja progressivo, individualizado e funcional. No método Pilates, por exemplo, existem exercícios que trabalham o corpo de forma global, sempre respeitando a individualidade e perfil de cada paciente.</p>
+<div style="margin-top:14px;background:#EDE9FE;border-radius:12px;padding:16px 20px;">
+<ul style="list-style:none;padding:0;display:flex;flex-direction:column;gap:8px;">
+<li style="display:flex;align-items:flex-start;gap:10px;font-size:14px;color:#1B1045;"><svg fill="none" stroke="#6D28D9" stroke-width="2.5" style="width:16px;height:16px;flex-shrink:0;margin-top:2px;" viewbox="0 0 24 24"><path d="M20 6L9 17l-5-5"></path></svg>O movimento é seguro — não existe exercício proibido para a lombar (existem adaptações em determinados casos)</li>
+<li style="display:flex;align-items:flex-start;gap:10px;font-size:14px;color:#1B1045;"><svg fill="none" stroke="#6D28D9" stroke-width="2.5" style="width:16px;height:16px;flex-shrink:0;margin-top:2px;" viewbox="0 0 24 24"><path d="M20 6L9 17l-5-5"></path></svg>Dor leve ou desconforto durante o exercício é diferente de lesão</li>
+<li style="display:flex;align-items:flex-start;gap:10px;font-size:14px;color:#1B1045;"><svg fill="none" stroke="#6D28D9" stroke-width="2.5" style="width:16px;height:16px;flex-shrink:0;margin-top:2px;" viewbox="0 0 24 24"><path d="M20 6L9 17l-5-5"></path></svg>Progressão é mais importante que perfeição</li>
+</ul>
+</div>
+<h4 style="margin-top:28px;font-size:16px;font-weight:900;color:#1B1045;">Exemplo de exercícios</h4>
+<!-- Exercício 1: Flexão do Tronco Sentado com foto -->
+<div style="margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;">
+<div style="border:1px solid #EDE9FE;border-radius:14px;overflow:hidden;">
+<img alt="Flexão do Tronco Sentado" src="assets/img/img-ad2c81921181.jpg" style="width:100%;display:block;" loading="lazy" decoding="async">
+</img></div>
+<div style="padding:4px 0;">
+<p style="font-size:15px;font-weight:900;color:#6D28D9;">Flexão do Tronco Sentado</p>
+<p style="margin-top:10px;font-size:13px;color:#475569;line-height:1.7;"><strong style="color:#1B1045;">Objetivo:</strong> Exposição à flexão da coluna, redução do medo de flexionar o tronco</p>
+<p style="margin-top:8px;font-size:13px;color:#475569;line-height:1.7;"><strong style="color:#1B1045;">Execução:</strong> Sentado, o paciente flexiona o tronco à frente de forma lenta e controlada, respeitando conforto.</p>
+<p style="margin-top:8px;font-size:13px;color:#6D28D9;line-height:1.7;font-style:italic;"><strong>Por que ajuda:</strong> Flexão não é perigosa. Esse exercício ajuda a dessensibilizar o sistema nervoso e melhorar mobilidade funcional.</p>
+</div>
+</div>
+<!-- Exercício 2: Gato-Vaca com foto -->
+<div style="margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;">
+<div style="border:1px solid #EDE9FE;border-radius:14px;overflow:hidden;">
+<img alt="Gato–Vaca" src="assets/img/img-f13657a53ee8.jpg" style="width:100%;display:block;" loading="lazy" decoding="async">
+</img></div>
+<div style="padding:4px 0;">
+<p style="font-size:15px;font-weight:900;color:#6D28D9;">Gato–Vaca</p>
+<p style="margin-top:10px;font-size:13px;color:#475569;line-height:1.7;"><strong style="color:#1B1045;">Objetivo:</strong> Mobilidade ativa da coluna, modulação da dor</p>
+<p style="margin-top:8px;font-size:13px;color:#475569;line-height:1.7;"><strong style="color:#1B1045;">Execução:</strong> Em quatro apoios, alternar flexão e extensão da coluna com respiração fluida.</p>
+<p style="margin-top:8px;font-size:13px;color:#6D28D9;line-height:1.7;font-style:italic;"><strong>Por que ajuda:</strong> Promove movimento global da coluna e reduz rigidez percebida, além de ter efeito calmante no sistema nervoso.</p>
+</div>
+</div>
+<p style="margin-top:20px;color:#475569;line-height:1.85;font-size:15px;">São exemplos de exercícios que ajudam seu corpo a voltar a confiar no movimento. <strong style="color:#1B1045;">Não é sobre alinhar a coluna, mas sobre deixá-la mais forte, móvel e confiante.</strong></p>
+<h4 style="margin-top:28px;font-size:16px;font-weight:900;color:#1B1045;">O Pilates como Estratégia de Exposição Gradual ao Movimento</h4>
+<p style="margin-top:10px;color:#475569;line-height:1.85;font-size:15px;">Muitas pessoas com dor lombar desenvolvem <strong style="color:#6D28D9;">cinesiofobia</strong> — o medo de se movimentar por achar que o movimento pode piorar a dor. O Pilates ajuda a quebrar esse ciclo ao mostrar, na prática, que o movimento pode ser seguro, controlado e benéfico.</p>
+<p style="margin-top:12px;color:#475569;line-height:1.85;font-size:15px;">O Pilates pode ser utilizado como uma estratégia eficaz de exposição gradual ao movimento. Por meio de exercícios controlados, progressivos e individualizados, o paciente é encorajado a se movimentar de forma segura, reduzindo crenças disfuncionais associadas à fragilidade da coluna.</p>
+<blockquote style="margin-top:24px;background:#F5F3FF;border-left:4px solid #6D28D9;border-radius:0 12px 12px 0;padding:20px 24px;">
+<p style="color:#1B1045;font-size:15px;font-weight:700;font-style:italic;line-height:1.7;">"Não é sobre alinhar a coluna. É sobre deixá-la mais forte, móvel e confiante."</p>
+<p style="margin-top:8px;color:#6D28D9;font-size:13px;font-weight:600;">Fisioterapeuta traumato-ortopédica e desportiva · Instrutora de Pilates</p>
+</blockquote>
+</div>
+<div style="padding:12px 28px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+<button id="btn-leticia" onclick="toggleArtigo('leticia')" style="display:inline-flex;align-items:center;gap:8px;background:#F5F3FF;color:#6D28D9;border:2px solid #6D28D9;border-radius:10px;padding:10px 20px;font-size:13px;font-weight:700;cursor:pointer;">
+<svg fill="none" id="icon-leticia" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;flex-shrink:0;transition:transform 0.3s;" viewbox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg>
+<span id="btntext-leticia">Ler artigo completo</span>
+</button>
+<button onclick="abrirWhatsApp()" style="display:inline-flex;align-items:center;gap:6px;background:none;color:#64748b;border:none;font-size:13px;font-weight:600;cursor:pointer;padding:10px 4px;">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="width:16px;height:16px;" viewbox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg> Marcar consulta
+          </button>
+</div>
+</div>
+</article>
+<article id="article-canetas" style="background:white;border-radius:20px;border:1px solid #f1f5f9;box-shadow:0 4px 20px rgba(0,0,0,0.07);overflow:hidden;">
+<div style="background:#1B1045;padding:20px 28px;">
+<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+<span style="background:rgba(255,255,255,0.2);color:white;font-size:11px;font-weight:700;padding:4px 12px;border-radius:999px;letter-spacing:0.05em;text-transform:uppercase;">Treinamento &amp; Longevidade</span>
+<span style="color:rgba(255,255,255,0.7);font-size:12px;font-weight:600;">Artigo Exclusivo</span>
+</div>
+<h2 style="margin-top:10px;font-size:clamp(16px,2vw,20px);font-weight:900;color:white;line-height:1.3;">Canetas Emagrecedoras: o que ninguém conta sobre o músculo</h2>
+<div style="margin-top:12px;display:flex;align-items:center;gap:10px;">
+<div style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;">
+<svg fill="none" stroke="white" stroke-width="2" style="width:18px;height:18px;" viewbox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+</div>
+<div>
+<p style="font-size:13px;font-weight:700;color:white;">Fernanda Gimenes</p>
+<p style="font-size:11px;color:rgba(255,255,255,0.7);margin-top:1px;">Profissional de Ed. Física · CREF 073186 G/SP</p>
+</div>
+</div>
+</div>
+<div>
+<div style="padding:24px 28px 0;">
+<div id="preview-canetas">
+<p style="color:#64748b;font-size:14px;line-height:1.7;">Pesquisas recentes mostram que o que sai na balança pode não ser só gordura. Este artigo traz um olhar técnico e honesto sobre as chamadas "canetas emagrecedoras" e o que elas podem fazer — ou não — pelo seu corpo. 01 · ...</p>
+</div>
+</div>
+<div id="full-canetas" style="display:none;padding:0 28px 28px;"><div style="display:grid;grid-template-columns:180px 1fr;gap:22px;align-items:center;margin:22px 0 24px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:16px;padding:18px;"><div style="width:180px;height:180px;border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,0.14);"><img alt="Fernanda Gimenes" src="assets/img/img-78428b7b2dbe.jpg" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;"/ loading="lazy" decoding="async"></div><div><h3 style="font-size:20px;font-weight:900;color:#1B1045;margin:0 0 6px;">Fernanda Gimenes</h3><p style="color:#64748b;font-size:14px;line-height:1.7;margin:0;">Profissional de Educação Física · CREF 073186 G/SP</p></div></div>
+<p style="color:#475569;line-height:1.85;font-size:15px;">Pesquisas recentes mostram que o que sai na balança pode não ser só gordura. Este artigo traz um olhar técnico e honesto sobre as chamadas "canetas emagrecedoras" e o que elas podem fazer — ou não — pelo seu corpo.</p>
+<h4 style="margin-top:24px;font-size:16px;font-weight:900;color:#1B1045;">01 · O que são essas canetas e para que foram criadas?</h4>
+<p style="margin-top:10px;color:#475569;line-height:1.85;font-size:15px;">Esses medicamentos foram desenvolvidos inicialmente para o tratamento do diabetes tipo 2 e da obesidade. Eles atuam imitando um hormônio produzido pelo intestino — o GLP-1 —, aumentando a saciedade e reduzindo o apetite. Os estudos mostram resultados importantes na perda de peso e melhora metabólica. Em pessoas com indicação médica, os benefícios podem incluir melhora do controle glicêmico, da pressão arterial e redução do risco cardiovascular.</p>
+<div style="margin-top:14px;background:#F8F7FF;border-radius:12px;padding:16px 20px;">
+<p style="font-size:13px;font-weight:700;color:#1B1045;margin-bottom:8px;">O que a ciência confirma:</p>
+<ul style="padding-left:18px;color:#475569;line-height:2;font-size:14px;">
+<li>Redução significativa do peso corporal</li>
+<li>Melhora do controle do açúcar no sangue</li>
+<li>Benefícios cardiovasculares em pacientes específicos</li>
+<li>Redução de fatores ligados à obesidade</li>
+</ul>
+</div>
+<h4 style="margin-top:24px;font-size:16px;font-weight:900;color:#1B1045;">02 · O que a balança não mostra: a perda de músculo</h4>
+<p style="margin-top:10px;color:#475569;line-height:1.85;font-size:15px;">Quando alguém perde peso rapidamente, nem tudo o que sai na balança é gordura. Parte dessa perda pode ser <strong style="color:#1B1045;">massa muscular</strong> — principalmente quando não existe treino de força associado. Pesquisas recentes apontam que uma parcela relevante do peso perdido durante o uso dessas medicações pode vir da massa magra, dependendo do estilo de vida da pessoa, especialmente da prática de exercícios resistidos e da ingestão adequada de proteínas.</p>
+<p style="margin-top:12px;color:#475569;line-height:1.85;font-size:15px;">Na prática, isso significa que emagrecer sem preservar músculo pode reduzir força, disposição e funcionalidade do corpo ao longo do tempo.</p>
+<h4 style="margin-top:24px;font-size:16px;font-weight:900;color:#1B1045;">03 · Depois dos 50 anos, o cuidado precisa ser ainda maior</h4>
+<p style="margin-top:10px;color:#475569;line-height:1.85;font-size:15px;">Com o envelhecimento, o corpo naturalmente perde massa muscular — processo chamado de <strong style="color:#1B1045;">sarcopenia</strong> — diretamente ligado à redução da força, da mobilidade e da independência funcional. A Sociedade Brasileira de Geriatria e Gerontologia alerta que o emagrecimento rápido em idosos exige atenção especial, principalmente quando ocorre sem treino de força e sem acompanhamento adequado. A combinação entre redução do apetite, perda acelerada de peso e baixa ingestão proteica pode acelerar a perda muscular e aumentar o risco de fragilidade física.</p>
+<h4 style="margin-top:24px;font-size:16px;font-weight:900;color:#1B1045;">04 · O uso estético e o alerta da ciência</h4>
+<p style="margin-top:10px;color:#475569;line-height:1.85;font-size:15px;">Pesquisadores da Universidade de São Paulo, em parceria com universidades internacionais, publicaram em 2025 um estudo na revista <em>Obesity</em> analisando o crescimento do uso dessas medicações por pessoas sem diabetes e sem obesidade, motivadas principalmente por padrões estéticos e influência das redes sociais. Os pesquisadores alertam que ainda faltam estudos robustos sobre os efeitos de longo prazo em pessoas sem indicação clínica.</p>
+<h4 style="margin-top:24px;font-size:16px;font-weight:900;color:#1B1045;">05 · Por que o treino de força muda tudo isso</h4>
+<p style="margin-top:10px;color:#475569;line-height:1.85;font-size:15px;">O treino de força é um dos principais estímulos para que o corpo preserve músculo durante o emagrecimento. Quando o músculo é usado regularmente, o organismo entende que aquela estrutura é necessária. Sem esse estímulo, a tendência é perder massa muscular junto com o peso. Além da estética, o músculo está ligado ao metabolismo, equilíbrio, postura, proteção das articulações, autonomia funcional e qualidade de vida no envelhecimento.</p>
+<h4 style="margin-top:24px;font-size:16px;font-weight:900;color:#1B1045;">06 · O que defendemos no Estúdio Espaço Saúde</h4>
+<p style="margin-top:10px;color:#475569;line-height:1.85;font-size:15px;">Aqui no estúdio, nosso olhar vai além da balança. O foco é desenvolver capacidades fundamentais para a vida: força, equilíbrio, mobilidade, coordenação e resistência. São elas que ajudam uma pessoa a viver com autonomia hoje e no futuro. O treino de força é uma ferramenta essencial nesse processo — especialmente em qualquer estratégia de emagrecimento.</p>
+<blockquote style="margin-top:16px;background:#F0F0FA;border-left:4px solid #1B1045;border-radius:0 12px 12px 0;padding:20px 24px;">
+<p style="color:#1B1045;font-size:16px;font-weight:700;font-style:italic;line-height:1.7;">"Subir escadas com segurança, carregar compras, brincar com os filhos ou netos, viajar com independência. Tudo isso depende da preservação muscular."</p>
+<p style="margin-top:8px;color:#64748b;font-size:13px;font-weight:600;">— Fernanda Gimenes</p>
+</blockquote>
+<div style="margin-top:24px;background:#FAFAFA;border:1px solid #e2e8f0;border-radius:12px;padding:16px 20px;">
+<p style="font-size:12px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px;">Referências científicas</p>
+<ul style="list-style:none;padding:0;display:flex;flex-direction:column;gap:6px;">
+<li style="font-size:12px;color:#94a3b8;line-height:1.5;">USP · Estudo sobre uso off-label de agonistas GLP-1. <em>Obesity</em>, 2025.</li>
+<li style="font-size:12px;color:#94a3b8;line-height:1.5;">SBGG · Canetas emagrecedoras podem acelerar declínio funcional em pessoas idosas. 2026.</li>
+<li style="font-size:12px;color:#94a3b8;line-height:1.5;">SBGG · Recomendações para diagnóstico e tratamento da sarcopenia no Brasil.</li>
+</ul>
+</div>
+<p style="margin-top:16px;background:#FFF8DC;border-radius:10px;padding:12px 16px;font-size:12px;color:#92400E;line-height:1.6;"><strong>Aviso importante:</strong> Este conteúdo possui caráter exclusivamente educativo e informativo, baseado em literatura científica publicada. Não representa indicação nem contraindicação de medicamentos e não substitui avaliação, diagnóstico ou acompanhamento médico.</p>
+</div>
+<div style="padding:12px 28px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+<button id="btn-canetas" onclick="toggleArtigo('canetas')" style="display:inline-flex;align-items:center;gap:8px;background:#F0F0FA;color:#1B1045;border:2px solid #1B1045;border-radius:10px;padding:10px 20px;font-size:13px;font-weight:700;cursor:pointer;">
+<svg fill="none" id="icon-canetas" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;flex-shrink:0;transition:transform 0.3s;" viewbox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg>
+<span id="btntext-canetas">Ler artigo completo</span>
+</button>
+<button onclick="abrirWhatsApp()" style="display:inline-flex;align-items:center;gap:6px;background:none;color:#64748b;border:none;font-size:13px;font-weight:600;cursor:pointer;padding:10px 4px;">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="width:16px;height:16px;" viewbox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg> Marcar consulta
+          </button>
+</div>
+</div>
+</article>
+<article id="article-ariane" style="background:white;border-radius:20px;border:1px solid #f1f5f9;box-shadow:0 4px 20px rgba(0,0,0,0.07);overflow:hidden;">
+<div style="background:#7C3AED;padding:20px 28px;">
+<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+<span style="background:rgba(255,255,255,0.2);color:white;font-size:11px;font-weight:700;padding:4px 12px;border-radius:999px;letter-spacing:0.05em;text-transform:uppercase;">Depoimento</span>
+<span style="color:rgba(255,255,255,0.7);font-size:12px;font-weight:600;">5ª Edição</span>
+</div>
+<h2 style="margin-top:10px;font-size:clamp(16px,2vw,20px);font-weight:900;color:white;line-height:1.3;">Ariane Bueno: 13 kg perdidos e uma vida transformada</h2>
+<div style="margin-top:12px;display:flex;align-items:center;gap:10px;">
+<div style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;">
+<svg fill="none" stroke="white" stroke-width="2" style="width:18px;height:18px;" viewbox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+</div>
+<div>
+<p style="font-size:13px;font-weight:700;color:white;">Ariane Bueno</p>
+<p style="font-size:11px;color:rgba(255,255,255,0.7);margin-top:1px;">Aluna do Espaço Saúde</p>
+</div>
+</div>
+</div>
+<div>
+<div style="padding:24px 28px 0;">
+<div id="preview-ariane">
+<p style="color:#64748b;font-size:14px;line-height:1.7;">Meu nome é Ariane, tenho 28 anos , e conheci o Espaço Saúde por meio da indicação de uma conhecida, a Cristiane. Na época, eu estava enfrentando fortes dores na região lombar , que já impactavam não apenas minha saúde fí...</p>
+</div>
+</div>
+<div id="full-ariane" style="display:none;padding:0 28px 28px;">
+<p style="color:#475569;line-height:1.85;font-size:15px;"><strong style="color:#1B1045;">Meu nome é Ariane, tenho 28 anos</strong>, e conheci o Espaço Saúde por meio da indicação de uma conhecida, a Cristiane. Na época, eu estava <strong style="color:#7C3AED;">enfrentando fortes dores na região lombar</strong>, que já impactavam não apenas minha saúde física, mas também minha vida pessoal e profissional. Eu já não tinha mais disposição para sair ou aproveitar momentos simples do dia a dia.</p>
+<p style="margin-top:16px;color:#475569;line-height:1.85;font-size:15px;">Foi então que a Cristiane compartilhou comigo sua própria experiência. Ela também havia passado por uma situação semelhante e encontrou, no acompanhamento do Espaço Saúde, uma verdadeira transformação. Confesso que <strong style="color:#1B1045;">eu já estava sem muitas esperanças, mas estava disposta a tentar tudo o que pudesse me ajudar a melhorar.</strong></p>
+<p style="margin-top:16px;color:#475569;line-height:1.85;font-size:15px;">Eu já havia passado por um ortopedista, que restringiu bastante minhas atividades físicas, recomendando apenas caminhadas em terreno plano ou natação, devido ao diagnóstico de desgaste discal na região lombar (L4 e L5). Ainda assim, <strong style="color:#1B1045;">decidi não parar e continuar buscando alternativas.</strong></p>
+<p style="margin-top:16px;color:#475569;line-height:1.85;font-size:15px;">Em um sábado, entrei em contato com a Fernanda, responsável pelo Espaço Saúde, que me atendeu com muita atenção e prontidão. Fui <strong style="color:#1B1045;">atendida pela fisioterapeuta Marcela</strong>, uma profissional incrível, extremamente sensível, acolhedora e empática com a minha dor.</p>
+<p style="margin-top:16px;color:#475569;line-height:1.85;font-size:15px;"><strong style="color:#1B1045;">Em menos de um mês de acompanhamento, minhas dores praticamente desapareceram</strong>, sem a necessidade de qualquer medicação. Após cerca de dois meses de treinos consistentes com o Lucas, comecei a descobrir o prazer em treinar. Deixou de ser uma obrigação e passou a ser algo que eu realmente gostava.</p>
+<p style="margin-top:16px;color:#475569;line-height:1.85;font-size:15px;"><strong style="color:#1B1045;">Em oito meses, consegui superar minhas expectativas e eliminar 13 quilos.</strong> Hoje, consigo realizar treinos mais intensos, comecei a correr — algo que antes parecia impossível.</p>
+<p style="margin-top:16px;color:#1B1045;line-height:1.85;font-size:15px;font-weight:700;">Sou profundamente grata a todos os profissionais que fizeram parte dessa jornada. Eles foram essenciais para essa transformação que mudou a minha vida.</p>
+</div>
+<div style="padding:12px 28px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+<button id="btn-ariane" onclick="toggleArtigo('ariane')" style="display:inline-flex;align-items:center;gap:8px;background:#F5F3FF;color:#7C3AED;border:2px solid #7C3AED;border-radius:10px;padding:10px 20px;font-size:13px;font-weight:700;cursor:pointer;">
+<svg fill="none" id="icon-ariane" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;flex-shrink:0;transition:transform 0.3s;" viewbox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg>
+<span id="btntext-ariane">Ler artigo completo</span>
+</button>
+<button onclick="abrirWhatsApp()" style="display:inline-flex;align-items:center;gap:6px;background:none;color:#64748b;border:none;font-size:13px;font-weight:600;cursor:pointer;padding:10px 4px;">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="width:16px;height:16px;" viewbox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg> Marcar consulta
+          </button>
+</div>
+</div>
+</article>
+<article id="article-avaliacao" style="background:white;border-radius:20px;border:1px solid #f1f5f9;box-shadow:0 4px 20px rgba(0,0,0,0.07);overflow:hidden;">
+<div style="background:#1B1045;padding:20px 28px;">
+<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+<span style="background:rgba(255,255,255,0.2);color:white;font-size:11px;font-weight:700;padding:4px 12px;border-radius:999px;letter-spacing:0.05em;text-transform:uppercase;">Artigo Espaço Saúde</span>
+<span style="color:rgba(255,255,255,0.7);font-size:12px;font-weight:600;">5ª Edição</span>
+</div>
+<h2 style="margin-top:10px;font-size:clamp(16px,2vw,20px);font-weight:900;color:white;line-height:1.3;">Avaliação Multifuncional: o ponto de partida para um treino seguro e eficaz</h2>
+<div style="margin-top:12px;display:flex;align-items:center;gap:10px;">
+<div style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;">
+<svg fill="none" stroke="white" stroke-width="2" style="width:18px;height:18px;" viewbox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+</div>
+<div>
+<p style="font-size:13px;font-weight:700;color:white;">Fernanda Gimenes</p>
+<p style="font-size:11px;color:rgba(255,255,255,0.7);margin-top:1px;">Profissional de Ed. Física e Gestora — CREF 073186 G/SP</p>
+</div>
+</div>
+</div>
+<div>
+<div style="padding:24px 28px 0;">
+<div id="preview-avaliacao">
+<p style="color:#64748b;font-size:14px;line-height:1.7;">Vivemos um tempo em que a informação circula com rapidez, especialmente nas redes sociais, onde vídeos curtos promovem rotinas de treino como soluções universais. É comum observar pessoas tentando reproduzir exercícios c...</p>
+</div>
+</div>
+<div id="full-avaliacao" style="display:none;padding:0 28px 28px;">
+<p style="color:#475569;line-height:1.85;font-size:15px;">Vivemos um tempo em que a informação circula com rapidez, especialmente nas redes sociais, onde vídeos curtos promovem rotinas de treino como soluções universais. É comum observar pessoas tentando reproduzir exercícios complexos, sem qualquer orientação técnica, sem compreender sua real finalidade ou se aquele movimento, naquele momento, é apropriado para seu corpo.</p>
+<p style="margin-top:16px;color:#475569;line-height:1.85;font-size:15px;">Contudo, saúde e desempenho de verdade não se constroem com fórmulas prontas, mas sim com processos personalizados, pautados na escuta, na análise e no conhecimento profundo do indivíduo. É justamente por isso que <strong style="color:#1B1045;">a avaliação multifuncional representa o primeiro e mais importante passo</strong> antes de qualquer prescrição de atividade física no Espaço Saúde.</p>
+<h4 style="margin-top:20px;font-size:16px;font-weight:900;color:#1B1045;">A importância de avaliar antes de iniciar</h4>
+<p style="margin-top:10px;color:#475569;line-height:1.85;font-size:15px;">Cada pessoa carrega uma trajetória corporal única. Posturas, hábitos, limitações, dores silenciosas ou compensações inconscientes moldam a forma como nos movimentamos no dia a dia. A avaliação multifuncional realizada por nossa equipe envolve uma série de testes específicos que permitem investigar com profundidade:</p>
+<ul style="margin-top:12px;padding-left:20px;color:#475569;line-height:2;font-size:15px;">
+<li>Alterações nos padrões de movimento</li>
+<li>Encurtamentos musculares</li>
+<li>Redução de mobilidade articular</li>
+<li>Déficits de estabilidade e controle motor</li>
+<li>Disfunções funcionais que precisam de correção</li>
+</ul>
+<p style="margin-top:16px;color:#475569;line-height:1.85;font-size:15px;">Com base nesses dados, é possível elaborar um programa de treinamento adequado, respeitando a individualidade biológica e promovendo a evolução segura e progressiva.</p>
+<h4 style="margin-top:20px;font-size:16px;font-weight:900;color:#1B1045;">Muito além dos números da balança</h4>
+<p style="margin-top:10px;color:#475569;line-height:1.85;font-size:15px;">No meu entendimento profissional, esse processo avaliativo tem ainda mais relevância, em um primeiro momento, do que exames como a bioimpedância. Antes de conhecer porcentagens corporais, é essencial compreender como o corpo se comporta em movimento. A partir dessa compreensão, qualquer prescrição — por mais simples que pareça — ganha real propósito e segurança.</p>
+<h4 style="margin-top:20px;font-size:16px;font-weight:900;color:#1B1045;">Exercício físico exige critério</h4>
+<p style="margin-top:10px;color:#475569;line-height:1.85;font-size:15px;">Nem todo exercício é apropriado para todas as pessoas. Um movimento eficaz para um pode representar risco para outro, dependendo da postura, da amplitude, do histórico de lesões ou da condição física atual. Por isso, copiar treinos vistos na internet, sem preparo ou supervisão, pode causar sobrecargas, acentuar desequilíbrios e, muitas vezes, resultar em lesões que poderiam ser evitadas.</p>
+<p style="margin-top:16px;color:#1B1045;font-size:15px;font-weight:700;font-style:italic;">No Espaço Saúde, acreditamos que o verdadeiro treino começa com autoconhecimento. Nosso compromisso é promover saúde integral por meio do movimento consciente, respeitando os limites de cada corpo e valorizando sua capacidade de evoluir com inteligência.</p>
+</div>
+<div style="padding:12px 28px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+<button id="btn-avaliacao" onclick="toggleArtigo('avaliacao')" style="display:inline-flex;align-items:center;gap:8px;background:#F0F0FA;color:#1B1045;border:2px solid #1B1045;border-radius:10px;padding:10px 20px;font-size:13px;font-weight:700;cursor:pointer;">
+<svg fill="none" id="icon-avaliacao" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;flex-shrink:0;transition:transform 0.3s;" viewbox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg>
+<span id="btntext-avaliacao">Ler artigo completo</span>
+</button>
+<button onclick="abrirWhatsApp()" style="display:inline-flex;align-items:center;gap:6px;background:none;color:#64748b;border:none;font-size:13px;font-weight:600;cursor:pointer;padding:10px 4px;">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="width:16px;height:16px;" viewbox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg> Marcar consulta
+          </button>
+</div>
+</div>
+</article>
+<article id="article-quiropraxia" style="background:white;border-radius:20px;border:1px solid #f1f5f9;box-shadow:0 4px 20px rgba(0,0,0,0.07);overflow:hidden;">
+<div style="background:#0F5132;padding:20px 28px;">
+<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+<span style="background:rgba(255,255,255,0.2);color:white;font-size:11px;font-weight:700;padding:4px 12px;border-radius:999px;letter-spacing:0.05em;text-transform:uppercase;">Conexão Especialista</span>
+<span style="color:rgba(255,255,255,0.7);font-size:12px;font-weight:600;">5ª Edição</span>
+</div>
+<h2 style="margin-top:10px;font-size:clamp(16px,2vw,20px);font-weight:900;color:white;line-height:1.3;">Por que integrar Quiropraxia com Pilates, Musculação e Treino Funcional?</h2>
+<div style="margin-top:12px;display:flex;align-items:center;gap:10px;">
+<div style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;">
+<svg fill="none" stroke="white" stroke-width="2" style="width:18px;height:18px;" viewbox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+</div>
+<div>
+<p style="font-size:13px;font-weight:700;color:white;">Évora Souza</p>
+<p style="font-size:11px;color:rgba(255,255,255,0.7);margin-top:1px;">Quiropraxista</p>
+</div>
+</div>
+</div>
+<div>
+<div style="padding:24px 28px 0;">
+<div id="preview-quiropraxia">
+<p style="color:#64748b;font-size:14px;line-height:1.7;">A Quiropraxia ajuda a integrar a coluna, melhorar a mobilidade das articulações e reduzir tensões no sistema nervoso. Isso faz com que o corpo se movimente melhor — o que é essencial em práticas como o Pilates, a Muscula...</p>
+</div>
+</div>
+<div id="full-quiropraxia" style="display:none;padding:0 28px 28px;">
+<p style="color:#475569;line-height:1.85;font-size:15px;">A Quiropraxia ajuda a integrar a coluna, melhorar a mobilidade das articulações e reduzir tensões no sistema nervoso. Isso faz com que o corpo se movimente melhor — o que é essencial em práticas como o Pilates, a Musculação e o Funcional.</p>
+<p style="margin-top:16px;color:#475569;line-height:1.85;font-size:15px;">Um estudo publicado no <em>Journal of Neurophysiology</em> (2016) mostrou que, após um ajuste quiroprático, os músculos estabilizadores da coluna (como o transverso do abdômen) ficaram mais ativos e eficientes. Isso significa mais estabilidade e controle durante os exercícios.</p>
+<p style="margin-top:16px;color:#475569;line-height:1.85;font-size:15px;">Outro estudo, publicado na <em>BMC Musculoskeletal Disorders</em> (2021), reforça que a Quiropraxia ajuda a reduzir dores musculoesqueléticas, o que permite treinar com mais segurança e menos desconforto.</p>
+<p style="margin-top:16px;color:#475569;line-height:1.85;font-size:15px;">Quando a coluna está bem ajustada e o sistema nervoso funcionando sem interferências, o corpo responde melhor: melhora o equilíbrio, o controle motor e até a força.</p>
+<p style="margin-top:20px;background:#F0FDF4;border-left:4px solid #0F5132;border-radius:0 12px 12px 0;padding:16px 20px;color:#0F5132;font-size:15px;font-weight:700;font-style:italic;">Por isso, combinar Quiropraxia com exercícios como Pilates, Musculação ou Funcional não é só cuidar da dor — é melhorar o desempenho e prevenir lesões com base na ciência.</p>
+</div>
+<div style="padding:12px 28px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+<button id="btn-quiropraxia" onclick="toggleArtigo('quiropraxia')" style="display:inline-flex;align-items:center;gap:8px;background:#F0FDF4;color:#0F5132;border:2px solid #0F5132;border-radius:10px;padding:10px 20px;font-size:13px;font-weight:700;cursor:pointer;">
+<svg fill="none" id="icon-quiropraxia" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;flex-shrink:0;transition:transform 0.3s;" viewbox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg>
+<span id="btntext-quiropraxia">Ler artigo completo</span>
+</button>
+<button onclick="abrirWhatsApp()" style="display:inline-flex;align-items:center;gap:6px;background:none;color:#64748b;border:none;font-size:13px;font-weight:600;cursor:pointer;padding:10px 4px;">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="width:16px;height:16px;" viewbox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg> Marcar consulta
+          </button>
+</div>
+</div>
+</article>
+<article id="article-colesterol" style="background:white;border-radius:20px;border:1px solid #f1f5f9;box-shadow:0 4px 20px rgba(0,0,0,0.07);overflow:hidden;">
+<div style="background:#7F1D1D;padding:20px 28px;">
+<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+<span style="background:rgba(255,255,255,0.2);color:white;font-size:11px;font-weight:700;padding:4px 12px;border-radius:999px;letter-spacing:0.05em;text-transform:uppercase;">Conexão Especialista</span>
+<span style="color:rgba(255,255,255,0.7);font-size:12px;font-weight:600;">5ª Edição</span>
+</div>
+<h2 style="margin-top:10px;font-size:clamp(16px,2vw,20px);font-weight:900;color:white;line-height:1.3;">Colesterol alto: uma ameaça silenciosa à saúde do coração e das artérias</h2>
+<div style="margin-top:12px;display:flex;align-items:center;gap:10px;">
+<div style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;">
+<svg fill="none" stroke="white" stroke-width="2" style="width:18px;height:18px;" viewbox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+</div>
+<div>
+<p style="font-size:13px;font-weight:700;color:white;">Dr. Marcelo José de Almeida</p>
+<p style="font-size:11px;color:rgba(255,255,255,0.7);margin-top:1px;">Cirurgião Vascular</p>
+</div>
+</div>
+</div>
+<div>
+<div style="padding:24px 28px 0;">
+<div id="preview-colesterol">
+<p style="color:#64748b;font-size:14px;line-height:1.7;">Mais de 40% dos brasileiros têm colesterol alto sem saber. O colesterol alto é uma das principais ameaças à saúde vascular. Mesmo sem causar sintomas, ele pode provocar danos graves e irreversíveis ao sistema circulatóri...</p>
+</div>
+</div>
+<div id="full-colesterol" style="display:none;padding:0 28px 28px;">
+<p style="color:#475569;line-height:1.85;font-size:15px;">Mais de 40% dos brasileiros têm colesterol alto sem saber. O colesterol alto é uma das principais ameaças à saúde vascular. Mesmo sem causar sintomas, ele pode provocar danos graves e irreversíveis ao sistema circulatório, levando a infartos, derrames e outras complicações. A Pesquisa Nacional de Saúde (IBGE 2020) mostra que um em cada cinco brasileiros nunca realizou um exame para detectar o problema.</p>
+<p style="margin-top:16px;color:#475569;line-height:1.85;font-size:15px;">O impacto é preocupante: <strong style="color:#7F1D1D;">o colesterol alto está relacionado a mais de 300 mil infartos e cerca de 100 mil AVCs isquêmicos por ano</strong>, segundo o DATASUS e a OMS.</p>
+<h4 style="margin-top:20px;font-size:16px;font-weight:900;color:#1B1045;">Como o LDL danifica as artérias</h4>
+<p style="margin-top:10px;color:#475569;line-height:1.85;font-size:15px;">O colesterol alto, especialmente o tipo LDL, se acumula nas paredes das artérias, formando placas de gordura. Com o tempo, essas placas estreitam e endurecem as artérias — processo chamado aterosclerose —, que dificulta o fluxo de sangue e pode causar infarto ou AVC. O LDL elevado também aumenta a inflamação nas artérias, principalmente quando há hipertensão.</p>
+<h4 style="margin-top:20px;font-size:16px;font-weight:900;color:#1B1045;">Riscos, sintomas e grupos de atenção</h4>
+<p style="margin-top:10px;color:#475569;line-height:1.85;font-size:15px;">O colesterol alto raramente apresenta sinais clínicos, sendo conhecido como o <em>"assassino silencioso"</em>. A única forma de identificar o risco é por meio de exames de sangue regulares. Grupos de atenção incluem pessoas com histórico familiar, diabéticos, hipertensos, fumantes, idosos, homens acima de 45 anos e mulheres após a menopausa.</p>
+<h4 style="margin-top:20px;font-size:16px;font-weight:900;color:#1B1045;">Diagnóstico, prevenção e recuperação</h4>
+<p style="margin-top:10px;color:#475569;line-height:1.85;font-size:15px;">O controle começa pelo perfil lipídico. A prevenção passa por mudanças no estilo de vida: refeições ricas em fibras, frutas, vegetais e grãos integrais, pelo menos 150 minutos de atividade física por semana, abandono do tabagismo e cuidados com o sono. Uma alimentação do tipo Mediterrânea, combinada a exercícios diários e prazerosos, oferece grande benefício à saúde vascular.</p>
+<p style="margin-top:16px;background:#FFF1F1;border-left:4px solid #7F1D1D;border-radius:0 12px 12px 0;padding:16px 20px;color:#7F1D1D;font-size:15px;font-weight:700;font-style:italic;">"Escolher uma atividade física que você goste ajuda a manter a qualidade de vida e o prazer em viver." — Dr. Marcelo José de Almeida</p>
+</div>
+<div style="padding:12px 28px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+<button id="btn-colesterol" onclick="toggleArtigo('colesterol')" style="display:inline-flex;align-items:center;gap:8px;background:#FFF1F1;color:#7F1D1D;border:2px solid #7F1D1D;border-radius:10px;padding:10px 20px;font-size:13px;font-weight:700;cursor:pointer;">
+<svg fill="none" id="icon-colesterol" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;flex-shrink:0;transition:transform 0.3s;" viewbox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg>
+<span id="btntext-colesterol">Ler artigo completo</span>
+</button>
+<button onclick="abrirWhatsApp()" style="display:inline-flex;align-items:center;gap:6px;background:none;color:#64748b;border:none;font-size:13px;font-weight:600;cursor:pointer;padding:10px 4px;">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="width:16px;height:16px;" viewbox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg> Marcar consulta
+          </button>
+</div>
+</div>
+</article>
+<article id="article-sarcopenia" style="background:white;border-radius:20px;border:1px solid #f1f5f9;box-shadow:0 4px 20px rgba(0,0,0,0.07);overflow:hidden;">
+<div style="background:#92400E;padding:20px 28px;">
+<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+<span style="background:rgba(255,255,255,0.2);color:white;font-size:11px;font-weight:700;padding:4px 12px;border-radius:999px;letter-spacing:0.05em;text-transform:uppercase;">Conexão Especialista</span>
+<span style="color:rgba(255,255,255,0.7);font-size:12px;font-weight:600;">5ª Edição</span>
+</div>
+<h2 style="margin-top:10px;font-size:clamp(16px,2vw,20px);font-weight:900;color:white;line-height:1.3;">Sarcopenia: Uma Condição Silenciosa</h2>
+<div style="margin-top:12px;display:flex;align-items:center;gap:10px;">
+<div style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;">
+<svg fill="none" stroke="white" stroke-width="2" style="width:18px;height:18px;" viewbox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+</div>
+<div>
+<p style="font-size:13px;font-weight:700;color:white;">Dra. Dinah Belém</p>
+<p style="font-size:11px;color:rgba(255,255,255,0.7);margin-top:1px;">Geriatra UFMS · Mestre em Saúde e Envelhecimento</p>
+</div>
+</div>
+</div>
+<div>
+<div style="padding:24px 28px 0;">
+<div id="preview-sarcopenia">
+<p style="color:#64748b;font-size:14px;line-height:1.7;">O processo de envelhecimento é marcado por mudanças na estrutura do nosso corpo. A perda de massa muscular já foi vista como algo natural e esperado para a pessoa idosa. Na ausência de doenças, a força muscular atinge se...</p>
+</div>
+</div>
+<div id="full-sarcopenia" style="display:none;padding:0 28px 28px;">
+<p style="color:#475569;line-height:1.85;font-size:15px;">O processo de envelhecimento é marcado por mudanças na estrutura do nosso corpo. A perda de massa muscular já foi vista como algo natural e esperado para a pessoa idosa. Na ausência de doenças, a força muscular atinge seu vigor máximo entre os 25 e 30 anos e, a partir dessa idade, entra em declínio. Adultos jovens possuem cerca de <strong style="color:#92400E;">50% de peso corporal total constituído por massa muscular magra</strong>; essa porcentagem diminui para 25% na população com 75 anos.</p>
+<p style="margin-top:16px;color:#475569;line-height:1.85;font-size:15px;">Em 1989, o pesquisador Irwin Rosenberg utilizou o termo <strong style="color:#1B1045;">sarcopenia</strong> pela primeira vez para descrever a perda de massa muscular relacionada ao envelhecimento. No ano de 2016, a sarcopenia passou a ser reconhecida como uma doença muscular.</p>
+<h4 style="margin-top:20px;font-size:16px;font-weight:900;color:#1B1045;">Consequências e impactos</h4>
+<p style="margin-top:10px;color:#475569;line-height:1.85;font-size:15px;">A sarcopenia ocasiona prejuízo da autonomia e independência, provocando além da diminuição da força muscular em braços e pernas: diminuição das respostas aos movimentos, lentificação na movimentação, maior tempo e esforço para a locomoção, perda do equilíbrio e quedas frequentes. No Brasil, o estudo SABE encontrou prevalência de 15,4% em idosos do município de São Paulo.</p>
+<h4 style="margin-top:20px;font-size:16px;font-weight:900;color:#1B1045;">Um alerta para jovens também</h4>
+<p style="margin-top:10px;color:#475569;line-height:1.85;font-size:15px;">Hoje, novos hábitos da população contribuem para o aparecimento de sarcopenia em pessoas jovens. A supervalorização do corpo magro tem feito com que pessoas busquem dietas restritivas associadas a medicamentos para perda de peso. Quando esses hábitos são incorporados sem o estímulo à atividade física, a perda de massa magra se torna preocupante.</p>
+<p style="margin-top:16px;background:#FFFBEB;border-left:4px solid #92400E;border-radius:0 12px 12px 0;padding:16px 20px;color:#92400E;font-size:15px;font-weight:700;">Investir no músculo é garantir um envelhecimento com qualidade de vida e independência. A prática de atividade física de força muscular e resistência, junto com dieta balanceada e controle de doenças crônicas, auxiliam a prevenir e tratar a sarcopenia.</p>
+</div>
+<div style="padding:12px 28px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+<button id="btn-sarcopenia" onclick="toggleArtigo('sarcopenia')" style="display:inline-flex;align-items:center;gap:8px;background:#FFFBEB;color:#92400E;border:2px solid #92400E;border-radius:10px;padding:10px 20px;font-size:13px;font-weight:700;cursor:pointer;">
+<svg fill="none" id="icon-sarcopenia" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;flex-shrink:0;transition:transform 0.3s;" viewbox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg>
+<span id="btntext-sarcopenia">Ler artigo completo</span>
+</button>
+<button onclick="abrirWhatsApp()" style="display:inline-flex;align-items:center;gap:6px;background:none;color:#64748b;border:none;font-size:13px;font-weight:600;cursor:pointer;padding:10px 4px;">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="width:16px;height:16px;" viewbox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg> Marcar consulta
+          </button>
+</div>
+</div>
+</article>
+<article id="article-lipedema" style="background:white;border-radius:20px;border:1px solid #f1f5f9;box-shadow:0 4px 20px rgba(0,0,0,0.07);overflow:hidden;">
+<div style="background:#6B21A8;padding:20px 28px;">
+<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+<span style="background:rgba(255,255,255,0.2);color:white;font-size:11px;font-weight:700;padding:4px 12px;border-radius:999px;letter-spacing:0.05em;text-transform:uppercase;">Conexão Especialista</span>
+<span style="color:rgba(255,255,255,0.7);font-size:12px;font-weight:600;">5ª Edição</span>
+</div>
+<h2 style="margin-top:10px;font-size:clamp(16px,2vw,20px);font-weight:900;color:white;line-height:1.3;">Lipedema: Quando a Dor e o Inchaço Vão Além da Estética</h2>
+<div style="margin-top:12px;display:flex;align-items:center;gap:10px;">
+<div style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;">
+<svg fill="none" stroke="white" stroke-width="2" style="width:18px;height:18px;" viewbox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+</div>
+<div>
+<p style="font-size:13px;font-weight:700;color:white;">Mariana Querino</p>
+<p style="font-size:11px;color:rgba(255,255,255,0.7);margin-top:1px;">Estética · Depilação · Design de Sobrancelhas · Massagem</p>
+</div>
+</div>
+</div>
+<div>
+<div style="padding:24px 28px 0;">
+<div id="preview-lipedema">
+<p style="color:#64748b;font-size:14px;line-height:1.7;">Muitas pessoas convivem com um inchaço persistente nas pernas, dor ao toque, acúmulo de gordura desproporcional e sensações de desconforto que não melhoram com dietas ou exercícios convencionais. Em muitos desses casos, ...</p>
+</div>
+</div>
+<div id="full-lipedema" style="display:none;padding:0 28px 28px;">
+<p style="color:#475569;line-height:1.85;font-size:15px;">Muitas pessoas convivem com um inchaço persistente nas pernas, dor ao toque, acúmulo de gordura desproporcional e sensações de desconforto que não melhoram com dietas ou exercícios convencionais. Em muitos desses casos, a explicação pode estar em uma condição ainda pouco reconhecida: <strong style="color:#6B21A8;">o lipedema</strong>.</p>
+<h4 style="margin-top:20px;font-size:16px;font-weight:900;color:#1B1045;">O que é o Lipedema?</h4>
+<p style="margin-top:10px;color:#475569;line-height:1.85;font-size:15px;">O lipedema é uma condição crônica e progressiva, caracterizada por uma inflamação de baixo grau do tecido gorduroso e do sistema linfático, especialmente nos membros inferiores. Essa inflamação leva ao acúmulo anormal de gordura, provocando dor, inchaço e, em estágios mais avançados, prejuízos significativos à mobilidade e à autoestima. <strong style="color:#1B1045;">O lipedema não está associado a obesidade.</strong></p>
+<h4 style="margin-top:20px;font-size:16px;font-weight:900;color:#1B1045;">Causas e fatores</h4>
+<p style="margin-top:10px;color:#475569;line-height:1.85;font-size:15px;">A origem é multifatorial: dor crônica, genética, epigenética e o uso prolongado de determinados medicamentos como anticoncepcionais e corticoides também pode favorecer o surgimento ou agravamento. Intolerâncias alimentares não diagnosticadas são comuns e podem atuar como gatilhos — manter um diário alimentar e observar como o corpo reage em até 72h é uma ferramenta essencial de autoconhecimento.</p>
+<h4 style="margin-top:20px;font-size:16px;font-weight:900;color:#1B1045;">Como controlar a inflamação</h4>
+<p style="margin-top:10px;color:#475569;line-height:1.85;font-size:15px;">O tratamento exige abordagem multidisciplinar: alimentação saudável com orientação profissional, hidratação adequada, atividade física regular acompanhada por profissional com conhecimento em lipedema, hidroginástica, drenagem linfática, uso de meias de compressão com orientação médica e equilíbrio hormonal.</p>
+<p style="margin-top:16px;background:#FAF5FF;border-left:4px solid #6B21A8;border-radius:0 12px 12px 0;padding:16px 20px;color:#6B21A8;font-size:15px;font-weight:700;">O objetivo é garantir alívio dos sintomas, controle da progressão da doença e, acima de tudo, uma vida com mais bem-estar e autoestima.</p>
+</div>
+<div style="padding:12px 28px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+<button id="btn-lipedema" onclick="toggleArtigo('lipedema')" style="display:inline-flex;align-items:center;gap:8px;background:#FAF5FF;color:#6B21A8;border:2px solid #6B21A8;border-radius:10px;padding:10px 20px;font-size:13px;font-weight:700;cursor:pointer;">
+<svg fill="none" id="icon-lipedema" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;flex-shrink:0;transition:transform 0.3s;" viewbox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg>
+<span id="btntext-lipedema">Ler artigo completo</span>
+</button>
+<button onclick="abrirWhatsApp()" style="display:inline-flex;align-items:center;gap:6px;background:none;color:#64748b;border:none;font-size:13px;font-weight:600;cursor:pointer;padding:10px 4px;">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="width:16px;height:16px;" viewbox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg> Marcar consulta
+          </button>
+</div>
+</div>
+</article>
+<article id="article-vestibular" style="background:white;border-radius:20px;border:1px solid #f1f5f9;box-shadow:0 4px 20px rgba(0,0,0,0.07);overflow:hidden;">
+<div style="background:#0C4A6E;padding:20px 28px;">
+<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+<span style="background:rgba(255,255,255,0.2);color:white;font-size:11px;font-weight:700;padding:4px 12px;border-radius:999px;letter-spacing:0.05em;text-transform:uppercase;">Convidado Especial</span>
+<span style="color:rgba(255,255,255,0.7);font-size:12px;font-weight:600;">5ª Edição</span>
+</div>
+<h2 style="margin-top:10px;font-size:clamp(16px,2vw,20px);font-weight:900;color:white;line-height:1.3;">Treinamento Funcional: Essencial para manter os ganhos da Fisioterapia Vestibular</h2>
+<div style="margin-top:12px;display:flex;align-items:center;gap:10px;">
+<div style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;">
+<svg fill="none" stroke="white" stroke-width="2" style="width:18px;height:18px;" viewbox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+</div>
+<div>
+<p style="font-size:13px;font-weight:700;color:white;">Prof. Dr. Paulo Rocha</p>
+<p style="font-size:11px;color:rgba(255,255,255,0.7);margin-top:1px;">CREFITO 46.901-F</p>
+</div>
+</div>
+</div>
+<div>
+<div style="padding:24px 28px 0;">
+<div id="preview-vestibular">
+<p style="color:#64748b;font-size:14px;line-height:1.7;">As disfunções vestibulares englobam um conjunto de condições que afetam o sistema vestibular — estrutura responsável pelo equilíbrio e pela orientação espacial do corpo. Quando há uma lesão ou alteração nesse sistema, o ...</p>
+</div>
+</div>
+<div id="full-vestibular" style="display:none;padding:0 28px 28px;">
+<p style="color:#475569;line-height:1.85;font-size:15px;">As disfunções vestibulares englobam um conjunto de condições que afetam o sistema vestibular — estrutura responsável pelo equilíbrio e pela orientação espacial do corpo. Quando há uma lesão ou alteração nesse sistema, o cérebro recebe informações conflitantes sobre a posição e o movimento corporal, resultando em sintomas como tontura, vertigem e desequilíbrio.</p>
+<h4 style="margin-top:20px;font-size:16px;font-weight:900;color:#1B1045;">Como a tontura afeta a vida do paciente?</h4>
+<p style="margin-top:10px;color:#475569;line-height:1.85;font-size:15px;">Pessoas com tontura crônica e instabilidade podem restringir suas atividades, evitar sair de casa por medo de quedas, reduzir sua participação social e apresentar sintomas de ansiedade e depressão. Além disso, o risco de quedas aumenta consideravelmente, especialmente em idosos.</p>
+<h4 style="margin-top:20px;font-size:16px;font-weight:900;color:#1B1045;">A Fisioterapia como pilar do tratamento</h4>
+<p style="margin-top:10px;color:#475569;line-height:1.85;font-size:15px;">A Fisioterapia Vestibular tem um papel central no tratamento dessas condições. Por meio de uma avaliação criteriosa e individualizada, o fisioterapeuta define o melhor protocolo terapêutico para promover a compensação central — um processo neuroplástico pelo qual o sistema nervoso central aprende a reorganizar suas conexões para minimizar os sintomas.</p>
+<h4 style="margin-top:20px;font-size:16px;font-weight:900;color:#1B1045;">Treinamento funcional: para manter os resultados</h4>
+<p style="margin-top:10px;color:#475569;line-height:1.85;font-size:15px;">O treinamento funcional surge como um grande aliado. Essa modalidade foca em movimentos que simulam as atividades diárias, fortalecendo cadeias musculares, melhorando a propriocepção e otimizando o uso de estratégias de substituição. Manter-se ativo com exercícios funcionais ajuda a consolidar essas estratégias e preservar a autonomia.</p>
+<p style="margin-top:16px;background:#F0F9FF;border-left:4px solid #0C4A6E;border-radius:0 12px 12px 0;padding:16px 20px;color:#0C4A6E;font-size:15px;font-weight:700;">Médicos, fisioterapeutas, fonoaudiólogos, nutricionistas, psicólogos e educadores físicos, atuando em conjunto, potencializam os resultados e ampliam a reintegração do paciente à sua rotina, com mais segurança e qualidade de vida.</p>
+</div>
+<div style="padding:12px 28px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+<button id="btn-vestibular" onclick="toggleArtigo('vestibular')" style="display:inline-flex;align-items:center;gap:8px;background:#F0F9FF;color:#0C4A6E;border:2px solid #0C4A6E;border-radius:10px;padding:10px 20px;font-size:13px;font-weight:700;cursor:pointer;">
+<svg fill="none" id="icon-vestibular" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;flex-shrink:0;transition:transform 0.3s;" viewbox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg>
+<span id="btntext-vestibular">Ler artigo completo</span>
+</button>
+<button onclick="abrirWhatsApp()" style="display:inline-flex;align-items:center;gap:6px;background:none;color:#64748b;border:none;font-size:13px;font-weight:600;cursor:pointer;padding:10px 4px;">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="width:16px;height:16px;" viewbox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg> Marcar consulta
+          </button>
+</div>
+</div>
+</article>
+<article id="article-fisiopelvica" style="background:white;border-radius:20px;border:1px solid #f1f5f9;box-shadow:0 4px 20px rgba(0,0,0,0.07);overflow:hidden;">
+<div style="background:#9D174D;padding:20px 28px;">
+<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+<span style="background:rgba(255,255,255,0.2);color:white;font-size:11px;font-weight:700;padding:4px 12px;border-radius:999px;letter-spacing:0.05em;text-transform:uppercase;">Conexão Especialista</span>
+<span style="color:rgba(255,255,255,0.7);font-size:12px;font-weight:600;">3ª Edição</span>
+</div>
+<h2 style="margin-top:10px;font-size:clamp(16px,2vw,20px);font-weight:900;color:white;line-height:1.3;">Fisioterapia Pélvica: Cuidado, Autonomia e Qualidade de Vida para a Saúde da Mulher</h2>
+<div style="margin-top:12px;display:flex;align-items:center;gap:10px;">
+<div style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;">
+<svg fill="none" stroke="white" stroke-width="2" style="width:18px;height:18px;" viewbox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+</div>
+<div>
+<p style="font-size:13px;font-weight:700;color:white;">Dra. Priscila M. B. Negrão</p>
+<p style="font-size:11px;color:rgba(255,255,255,0.7);margin-top:1px;">Fisioterapeuta Pélvica · CREFITO-3 188324-F</p>
+</div>
+</div>
+</div>
+<div>
+<div style="padding:24px 28px 0;">
+<div id="preview-fisiopelvica">
+<p style="color:#64748b;font-size:14px;line-height:1.7;">A Fisioterapia Pélvica é uma especialidade essencial para o cuidado integral da mulher, atuando na prevenção, no tratamento e na reabilitação das disfunções do assoalho pélvico. Muitas mulheres convivem por anos com sint...</p>
+</div>
+</div>
+<div id="full-fisiopelvica" style="display:none;padding:0 28px 28px;">
+<p style="color:#475569;line-height:1.85;font-size:15px;">A Fisioterapia Pélvica é uma especialidade essencial para o cuidado integral da mulher, atuando na prevenção, no tratamento e na reabilitação das disfunções do assoalho pélvico. Muitas mulheres convivem por anos com sintomas como perda de urina, dor durante a relação sexual, sensação de peso vaginal, constipação intestinal ou dores pélvicas, acreditando que esses desconfortos são "normais" ou inevitáveis. <strong style="color:#9D174D;">Essas condições podem e devem ser tratadas.</strong></p>
+<h4 style="margin-top:20px;font-size:16px;font-weight:900;color:#1B1045;">Principais indicações</h4>
+<ul style="margin-top:10px;padding-left:20px;color:#475569;line-height:2;font-size:15px;">
+<li>Incontinência urinária e fecal</li>
+<li>Dor pélvica crônica</li>
+<li>Disfunções sexuais</li>
+<li>Preparação para o parto</li>
+<li>Recuperação no pós-parto</li>
+<li>Prolapsos de órgãos pélvicos</li>
+<li>Reeducação postural e respiratória</li>
+</ul>
+<h4 style="margin-top:20px;font-size:16px;font-weight:900;color:#1B1045;">Benefícios além do alívio dos sintomas</h4>
+<p style="margin-top:10px;color:#475569;line-height:1.85;font-size:15px;">Os benefícios vão muito além do alívio dos sintomas. A mulher passa a conhecer melhor o próprio corpo, desenvolve maior consciência corporal, fortalece sua musculatura e resgata a confiança em si mesma. Isso impacta diretamente na autoestima, no bem-estar emocional e na qualidade de vida. A Fisioterapia Pélvica é indicada para mulheres de todas as idades: adolescentes, adultas, gestantes, puérperas e mulheres no climatério ou na menopausa.</p>
+<p style="margin-top:16px;background:#FFF1F8;border-left:4px solid #9D174D;border-radius:0 12px 12px 0;padding:16px 20px;color:#9D174D;font-size:15px;font-weight:700;">Cuidar da saúde pélvica é um ato de amor-próprio. É permitir-se viver com mais conforto, liberdade e segurança em todas as fases da vida.</p>
+</div>
+<div style="padding:12px 28px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+<button id="btn-fisiopelvica" onclick="toggleArtigo('fisiopelvica')" style="display:inline-flex;align-items:center;gap:8px;background:#FFF1F8;color:#9D174D;border:2px solid #9D174D;border-radius:10px;padding:10px 20px;font-size:13px;font-weight:700;cursor:pointer;">
+<svg fill="none" id="icon-fisiopelvica" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;flex-shrink:0;transition:transform 0.3s;" viewbox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg>
+<span id="btntext-fisiopelvica">Ler artigo completo</span>
+</button>
+<button onclick="abrirWhatsApp()" style="display:inline-flex;align-items:center;gap:6px;background:none;color:#64748b;border:none;font-size:13px;font-weight:600;cursor:pointer;padding:10px 4px;">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="width:16px;height:16px;" viewbox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg> Marcar consulta
+          </button>
+</div>
+</div>
+</article>
+<article id="article-envelhecimento" style="background:white;border-radius:20px;border:1px solid #f1f5f9;box-shadow:0 4px 20px rgba(0,0,0,0.07);overflow:hidden;">
+<div style="background:#1E40AF;padding:20px 28px;">
+<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+<span style="background:rgba(255,255,255,0.2);color:white;font-size:11px;font-weight:700;padding:4px 12px;border-radius:999px;letter-spacing:0.05em;text-transform:uppercase;">Artigo</span>
+<span style="color:rgba(255,255,255,0.7);font-size:12px;font-weight:600;">3ª Edição</span>
+</div>
+<h2 style="margin-top:10px;font-size:clamp(16px,2vw,20px);font-weight:900;color:white;line-height:1.3;">Atividade Física, Saúde e Envelhecimento Humano</h2>
+<div style="margin-top:12px;display:flex;align-items:center;gap:10px;">
+<div style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;">
+<svg fill="none" stroke="white" stroke-width="2" style="width:18px;height:18px;" viewbox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+</div>
+<div>
+<p style="font-size:13px;font-weight:700;color:white;">Daniela Caires</p>
+<p style="font-size:11px;color:rgba(255,255,255,0.7);margin-top:1px;">Personal Trainer · CREF 138095-G/SP</p>
+</div>
+</div>
+</div>
+<div>
+<div style="padding:24px 28px 0;">
+<div id="preview-envelhecimento">
+<p style="color:#64748b;font-size:14px;line-height:1.7;">O processo de envelhecimento é natural e acontece com todos nós. No entanto, o nosso estilo de vida influencia diretamente a forma como envelhecemos. A atividade física é um dos pilares mais importantes para garantir saú...</p>
+</div>
+</div>
+<div id="full-envelhecimento" style="display:none;padding:0 28px 28px;">
+<p style="color:#475569;line-height:1.85;font-size:15px;">O processo de envelhecimento é natural e acontece com todos nós. No entanto, o nosso estilo de vida influencia diretamente a forma como envelhecemos. A atividade física é um dos pilares mais importantes para garantir saúde, autonomia e qualidade de vida nessa fase.</p>
+<h4 style="margin-top:20px;font-size:16px;font-weight:900;color:#1B1045;">Por que a atividade física é tão importante no envelhecimento?</h4>
+<p style="margin-top:10px;color:#475569;line-height:1.85;font-size:15px;">A prática regular de atividade física ajuda a manter a força muscular e a mobilidade, prevenindo a sarcopenia — perda de massa e força muscular. Além disso, exercícios aeróbicos auxiliam no controle da pressão arterial e do colesterol, reduzindo o risco de doenças cardiovasculares. Treinos de força e atividades com impacto leve aumentam a densidade óssea, ajudando na prevenção da osteoporose. A atividade física também favorece a memória e o raciocínio, reduz o risco de declínio cognitivo e melhora o humor e a qualidade do sono.</p>
+<h4 style="margin-top:20px;font-size:16px;font-weight:900;color:#1B1045;">Quais atividades são mais indicadas?</h4>
+<p style="margin-top:10px;color:#475569;line-height:1.7;font-size:15px;">O ideal é combinar três tipos de exercícios:</p>
+<ul style="margin-top:10px;padding-left:20px;color:#475569;line-height:2;font-size:15px;">
+<li><strong style="color:#1B1045;">Exercícios aeróbicos:</strong> Caminhada, natação, dança e bicicleta.</li>
+<li><strong style="color:#1B1045;">Fortalecimento muscular:</strong> Musculação, exercícios com elásticos ou com o peso do próprio corpo.</li>
+<li><strong style="color:#1B1045;">Alongamento e equilíbrio:</strong> Pilates, yoga e tai chi chuan.</li>
+</ul>
+<p style="margin-top:16px;background:#EFF6FF;border-left:4px solid #1E40AF;border-radius:0 12px 12px 0;padding:16px 20px;color:#1E40AF;font-size:15px;font-weight:700;font-style:italic;">"Envelhecer bem não é apenas viver mais, é viver com qualidade."</p>
+</div>
+<div style="padding:12px 28px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+<button id="btn-envelhecimento" onclick="toggleArtigo('envelhecimento')" style="display:inline-flex;align-items:center;gap:8px;background:#EFF6FF;color:#1E40AF;border:2px solid #1E40AF;border-radius:10px;padding:10px 20px;font-size:13px;font-weight:700;cursor:pointer;">
+<svg fill="none" id="icon-envelhecimento" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;flex-shrink:0;transition:transform 0.3s;" viewbox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg>
+<span id="btntext-envelhecimento">Ler artigo completo</span>
+</button>
+<button onclick="abrirWhatsApp()" style="display:inline-flex;align-items:center;gap:6px;background:none;color:#64748b;border:none;font-size:13px;font-weight:600;cursor:pointer;padding:10px 4px;">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="width:16px;height:16px;" viewbox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg> Marcar consulta
+          </button>
+</div>
+</div>
+</article>
+<article id="article-nutricao" style="background:white;border-radius:20px;border:1px solid #f1f5f9;box-shadow:0 4px 20px rgba(0,0,0,0.07);overflow:hidden;">
+<div style="background:#065F46;padding:20px 28px;">
+<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+<span style="background:rgba(255,255,255,0.2);color:white;font-size:11px;font-weight:700;padding:4px 12px;border-radius:999px;letter-spacing:0.05em;text-transform:uppercase;">Nutrição para a Vida</span>
+<span style="color:rgba(255,255,255,0.7);font-size:12px;font-weight:600;">4ª Edição</span>
+</div>
+<h2 style="margin-top:10px;font-size:clamp(16px,2vw,20px);font-weight:900;color:white;line-height:1.3;">COMER com consciência, leveza e presença nas Festas de Fim de Ano</h2>
+<div style="margin-top:12px;display:flex;align-items:center;gap:10px;">
+<div style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;">
+<svg fill="none" stroke="white" stroke-width="2" style="width:18px;height:18px;" viewbox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+</div>
+<div>
+<p style="font-size:13px;font-weight:700;color:white;">Érica Debiazi</p>
+<p style="font-size:11px;color:rgba(255,255,255,0.7);margin-top:1px;">Nutricionista Comportamental</p>
+</div>
+</div>
+</div>
+<div>
+<div style="padding:24px 28px 0;">
+<div id="preview-nutricao">
+<p style="color:#64748b;font-size:14px;line-height:1.7;">A maioria das pessoas passa o ano inteiro controlando o que comer e fiscalizando o próprio peso — e quando começa o mês de dezembro, sente um medo enorme de "sair da rotina que tanto controlou". Esse sentimento é muito c...</p>
+</div>
+</div>
+<div id="full-nutricao" style="display:none;padding:0 28px 28px;">
+<p style="color:#475569;line-height:1.85;font-size:15px;">A maioria das pessoas passa o ano inteiro controlando o que comer e fiscalizando o próprio peso — e quando começa o mês de dezembro, sente um medo enorme de "sair da rotina que tanto controlou". Esse sentimento é muito comum, afinal este período é marcado por muitas confraternizações e comidas típicas que trazem lembranças boas.</p>
+<p style="margin-top:16px;color:#1B1045;font-size:16px;font-weight:700;">Então, por que estragar esse momento especial pensando em dieta?</p>
+<p style="margin-top:10px;color:#475569;line-height:1.85;font-size:15px;">Fim de ano é tempo de encontros, risadas, abraços e, claro, muita comida boa. Antes de tudo, lembre: uma refeição ou um evento não define seus resultados, nem o seu valor. O que faz diferença é o que você faz na maior parte do tempo. Nos dias que antecedem as festas, mantenha uma alimentação equilibrada — não precisa restringir, nem "guardar calorias" para o jantar.</p>
+<h4 style="margin-top:20px;font-size:16px;font-weight:900;color:#1B1045;">Pratique o comer consciente</h4>
+<ul style="margin-top:10px;padding-left:20px;color:#475569;line-height:2;font-size:15px;">
+<li>Observe as opções e sirva-se do que realmente gosta.</li>
+<li>Coma devagar, saboreando cada garfada.</li>
+<li>Entre um prato e outro, aproveite as conversas e as risadas.</li>
+<li>Ao desejar repetir, pergunte a si mesmo se está no modo automático.</li>
+</ul>
+<p style="margin-top:16px;color:#475569;line-height:1.85;font-size:15px;">Quando estamos presentes, o corpo consegue sinalizar naturalmente quando é hora de parar de comer — sem precisar de controle rígido ou arrependimento depois. Comer de forma equilibrada não é sobre dizer "não posso", mas sim sobre escolher com consciência e presença.</p>
+<p style="margin-top:16px;background:#ECFDF5;border-left:4px solid #065F46;border-radius:0 12px 12px 0;padding:16px 20px;color:#065F46;font-size:15px;font-weight:700;font-style:italic;">Que neste fim de ano você celebre cada sabor, cada momento e cada conquista — com leveza, prazer e gratidão.</p>
+</div>
+<div style="padding:12px 28px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+<button id="btn-nutricao" onclick="toggleArtigo('nutricao')" style="display:inline-flex;align-items:center;gap:8px;background:#ECFDF5;color:#065F46;border:2px solid #065F46;border-radius:10px;padding:10px 20px;font-size:13px;font-weight:700;cursor:pointer;">
+<svg fill="none" id="icon-nutricao" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;flex-shrink:0;transition:transform 0.3s;" viewbox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg>
+<span id="btntext-nutricao">Ler artigo completo</span>
+</button>
+<button onclick="abrirWhatsApp()" style="display:inline-flex;align-items:center;gap:6px;background:none;color:#64748b;border:none;font-size:13px;font-weight:600;cursor:pointer;padding:10px 4px;">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="width:16px;height:16px;" viewbox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg> Marcar consulta
+          </button>
+</div>
+</div>
+</article>
+<article id="article-gestacao" style="background:white;border-radius:20px;border:1px solid #f1f5f9;box-shadow:0 4px 20px rgba(0,0,0,0.07);overflow:hidden;">
+<div style="background:#7E22CE;padding:20px 28px;">
+<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+<span style="background:rgba(255,255,255,0.2);color:white;font-size:11px;font-weight:700;padding:4px 12px;border-radius:999px;letter-spacing:0.05em;text-transform:uppercase;">Nutrição na Gestação</span>
+<span style="color:rgba(255,255,255,0.7);font-size:12px;font-weight:600;">3ª Edição</span>
+</div>
+<h2 style="margin-top:10px;font-size:clamp(16px,2vw,20px);font-weight:900;color:white;line-height:1.3;">Nutrição na Gestação e Amamentação: nutrir dois não é comer por dois</h2>
+<div style="margin-top:12px;display:flex;align-items:center;gap:10px;">
+<div style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;">
+<svg fill="none" stroke="white" stroke-width="2" style="width:18px;height:18px;" viewbox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+</div>
+<div>
+<p style="font-size:13px;font-weight:700;color:white;">Érica Debiazi</p>
+<p style="font-size:11px;color:rgba(255,255,255,0.7);margin-top:1px;">Nutricionista Comportamental</p>
+</div>
+</div>
+</div>
+<div>
+<div style="padding:24px 28px 0;">
+<div id="preview-gestacao">
+<p style="color:#64748b;font-size:14px;line-height:1.7;">Falar de alimentação na gestação e na amamentação é falar de cuidado, de construção de saúde e, principalmente, de vínculo. O corpo feminino é extraordinário: gera, nutre e sustenta a vida. Alimentação na gestação Durant...</p>
+</div>
+</div>
+<div id="full-gestacao" style="display:none;padding:0 28px 28px;">
+<p style="color:#475569;line-height:1.85;font-size:15px;">Falar de alimentação na gestação e na amamentação é falar de cuidado, de construção de saúde e, principalmente, de vínculo. O corpo feminino é extraordinário: gera, nutre e sustenta a vida.</p>
+<h4 style="margin-top:20px;font-size:16px;font-weight:900;color:#1B1045;">Alimentação na gestação</h4>
+<p style="margin-top:10px;color:#475569;line-height:1.85;font-size:15px;">Durante a gestação, ocorrem muitas alterações hormonais que influenciam o apetite. No 1º trimestre, enjoos e náuseas podem reduzir a fome. No 2º e 3º trimestres, o corpo demanda mais nutrientes e calorias. Mas isso não significa comer por dois. Significa:</p>
+<ul style="margin-top:10px;padding-left:20px;color:#475569;line-height:2;font-size:15px;">
+<li>Melhorar a qualidade e a variedade dos alimentos consumidos</li>
+<li>Organizar o número de refeições ao longo do dia</li>
+<li>Colocar mais atenção aos sinais de fome e saciedade</li>
+<li>Evitar restrições desnecessárias e manejar as náuseas com equilíbrio</li>
+</ul>
+<p style="margin-top:16px;color:#475569;line-height:1.85;font-size:15px;">Gestação não é momento para dietas restritivas, mas também não é período de "liberação total". É tempo de consciência e cuidado.</p>
+<h4 style="margin-top:20px;font-size:16px;font-weight:900;color:#1B1045;">Introdução alimentar</h4>
+<p style="margin-top:10px;color:#475569;line-height:1.85;font-size:15px;">Segundo a Sociedade Brasileira de Pediatria, aos 6 meses é possível iniciar a introdução alimentar. Inicie com frutas em pedaços grandes para o bebê explorar. Evite sal, temperos, açúcar e ofereça água filtrada. Tenha um ambiente tranquilo, calmo e sem pressa. O leite materno oferece anticorpos, protege contra infecções e fortalece o vínculo entre mãe e filho.</p>
+<p style="margin-top:16px;background:#F5F3FF;border-left:4px solid #7E22CE;border-radius:0 12px 12px 0;padding:16px 20px;color:#7E22CE;font-size:15px;font-weight:700;">Promover saúde materno-infantil é investir no futuro. E tudo começa com algo simples e poderoso: comida de verdade, acolhimento e respeito ao corpo feminino.</p>
+</div>
+<div style="padding:12px 28px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+<button id="btn-gestacao" onclick="toggleArtigo('gestacao')" style="display:inline-flex;align-items:center;gap:8px;background:#F5F3FF;color:#7E22CE;border:2px solid #7E22CE;border-radius:10px;padding:10px 20px;font-size:13px;font-weight:700;cursor:pointer;">
+<svg fill="none" id="icon-gestacao" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;flex-shrink:0;transition:transform 0.3s;" viewbox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg>
+<span id="btntext-gestacao">Ler artigo completo</span>
+</button>
+<button onclick="abrirWhatsApp()" style="display:inline-flex;align-items:center;gap:6px;background:none;color:#64748b;border:none;font-size:13px;font-weight:600;cursor:pointer;padding:10px 4px;">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="width:16px;height:16px;" viewbox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg> Marcar consulta
+          </button>
+</div>
+</div>
+</article>
+<article id="article-mamaeativa" style="background:white;border-radius:20px;border:1px solid #f1f5f9;box-shadow:0 4px 20px rgba(0,0,0,0.07);overflow:hidden;">
+<div style="background:#B45309;padding:20px 28px;">
+<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+<span style="background:rgba(255,255,255,0.2);color:white;font-size:11px;font-weight:700;padding:4px 12px;border-radius:999px;letter-spacing:0.05em;text-transform:uppercase;">Guia Espaço Saúde</span>
+<span style="color:rgba(255,255,255,0.7);font-size:12px;font-weight:600;">3ª Edição</span>
+</div>
+<h2 style="margin-top:10px;font-size:clamp(16px,2vw,20px);font-weight:900;color:white;line-height:1.3;">Guia da Mamãe Ativa: A Ciência do Exercício na Gestação e Pós-Parto</h2>
+<div style="margin-top:12px;display:flex;align-items:center;gap:10px;">
+<div style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;">
+<svg fill="none" stroke="white" stroke-width="2" style="width:18px;height:18px;" viewbox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+</div>
+<div>
+<p style="font-size:13px;font-weight:700;color:white;">Fernanda Gimenes</p>
+<p style="font-size:11px;color:rgba(255,255,255,0.7);margin-top:1px;">Personal Trainer · CREF 073186 G/SP</p>
+</div>
+</div>
+</div>
+<div>
+<div style="padding:24px 28px 0;">
+<div id="preview-mamaeativa">
+<p style="color:#64748b;font-size:14px;line-height:1.7;">A gravidez é uma jornada de transformações incríveis, e o movimento inteligente é seu maior aliado. Longe do antigo mito do "repouso absoluto", a ciência moderna comprova: manter-se ativa durante a gestação não só é segu...</p>
+</div>
+</div>
+<div id="full-mamaeativa" style="display:none;padding:0 28px 28px;">
+<p style="color:#475569;line-height:1.85;font-size:15px;">A gravidez é uma jornada de transformações incríveis, e o movimento inteligente é seu maior aliado. Longe do antigo mito do "repouso absoluto", a ciência moderna comprova: <strong style="color:#B45309;">manter-se ativa durante a gestação não só é seguro, como essencial para a sua saúde e a do seu bebê.</strong></p>
+<h4 style="margin-top:20px;font-size:16px;font-weight:900;color:#1B1045;">Benefícios comprovados pelo Colégio Americano de Obstetras</h4>
+<ul style="margin-top:10px;padding-left:20px;color:#475569;line-height:2;font-size:15px;">
+<li><strong style="color:#1B1045;">Menor risco de complicações:</strong> Reduz diabetes gestacional, pré-eclâmpsia e ganho de peso excessivo</li>
+<li><strong style="color:#1B1045;">Parto mais tranquilo:</strong> Aumenta a probabilidade de parto vaginal e diminui a necessidade de cesáreas</li>
+<li><strong style="color:#1B1045;">Recuperação acelerada:</strong> Mulheres ativas têm tempo de recuperação pós-parto mais curto</li>
+<li><strong style="color:#1B1045;">Saúde mental em dia:</strong> O exercício é aliado na prevenção da depressão pós-parto</li>
+</ul>
+<h4 style="margin-top:20px;font-size:16px;font-weight:900;color:#1B1045;">Circuito de treino para gestantes</h4>
+<p style="margin-top:10px;color:#475569;line-height:1.85;font-size:15px;"><strong>Aquecimento (5 min):</strong> Caminhada leve · Círculos com os braços · Báscula pélvica (Gato-Camelo)</p>
+<p style="margin-top:10px;color:#475569;line-height:1.85;font-size:15px;"><strong>Circuito de força (2-3 séries, 10-15 rep):</strong> Agachamento na cadeira · Remada com elástico · Elevação pélvica (Ponte) · Perdigueiro (Bird-Dog)</p>
+<p style="margin-top:10px;color:#475569;line-height:1.85;font-size:15px;"><strong>Volta à calma (5 min):</strong> Alongamento Sereia · Respiração Diafragmática</p>
+<p style="margin-top:16px;background:#FFFBEB;border-left:4px solid #B45309;border-radius:0 12px 12px 0;padding:16px 20px;color:#B45309;font-size:15px;font-weight:700;">Dica de Ouro: Hidrate-se antes, durante e depois do treino. Use roupas leves e evite ambientes muito quentes. O seu bem-estar vem sempre em primeiro lugar!</p>
+</div>
+<div style="padding:12px 28px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+<button id="btn-mamaeativa" onclick="toggleArtigo('mamaeativa')" style="display:inline-flex;align-items:center;gap:8px;background:#FFFBEB;color:#B45309;border:2px solid #B45309;border-radius:10px;padding:10px 20px;font-size:13px;font-weight:700;cursor:pointer;">
+<svg fill="none" id="icon-mamaeativa" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;flex-shrink:0;transition:transform 0.3s;" viewbox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg>
+<span id="btntext-mamaeativa">Ler artigo completo</span>
+</button>
+<button onclick="abrirWhatsApp()" style="display:inline-flex;align-items:center;gap:6px;background:none;color:#64748b;border:none;font-size:13px;font-weight:600;cursor:pointer;padding:10px 4px;">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="width:16px;height:16px;" viewbox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg> Marcar consulta
+          </button>
+</div>
+</div>
+</article>
+<article id="article-canetas" style="background:white;border-radius:20px;border:1px solid #f1f5f9;box-shadow:0 4px 20px rgba(0,0,0,0.07);overflow:hidden;">
+<div style="background:#1B1045;padding:20px 28px;">
+<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+<span style="background:rgba(255,255,255,0.2);color:white;font-size:11px;font-weight:700;padding:4px 12px;border-radius:999px;letter-spacing:0.05em;text-transform:uppercase;">Treinamento &amp; Longevidade</span>
+<span style="color:rgba(255,255,255,0.7);font-size:12px;font-weight:600;">Artigo Exclusivo</span>
+</div>
+<h2 style="margin-top:10px;font-size:clamp(16px,2vw,20px);font-weight:900;color:white;line-height:1.3;">Canetas Emagrecedoras: o que ninguém conta sobre o músculo</h2>
+<div style="margin-top:12px;display:flex;align-items:center;gap:10px;">
+<div style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;">
+<svg fill="none" stroke="white" stroke-width="2" style="width:18px;height:18px;" viewbox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+</div>
+<div>
+<p style="font-size:13px;font-weight:700;color:white;">Fernanda Gimenes</p>
+<p style="font-size:11px;color:rgba(255,255,255,0.7);margin-top:1px;">Profissional de Ed. Física · CREF 073186 G/SP</p>
+</div>
+</div>
+</div>
+<div>
+<div style="padding:24px 28px 0;">
+<div id="preview-canetas">
+<p style="color:#64748b;font-size:14px;line-height:1.7;">Pesquisas recentes mostram que o que sai na balança pode não ser só gordura. Este artigo traz um olhar técnico e honesto sobre as chamadas "canetas emagrecedoras" e o que elas podem fazer — ou não — pelo seu corpo. 01 · ...</p>
+</div>
+</div>
+<div id="full-canetas" style="display:none;padding:0 28px 28px;">
+<p style="color:#475569;line-height:1.85;font-size:15px;">Pesquisas recentes mostram que o que sai na balança pode não ser só gordura. Este artigo traz um olhar técnico e honesto sobre as chamadas "canetas emagrecedoras" e o que elas podem fazer — ou não — pelo seu corpo.</p>
+<h4 style="margin-top:24px;font-size:16px;font-weight:900;color:#1B1045;">01 · O que são essas canetas e para que foram criadas?</h4>
+<p style="margin-top:10px;color:#475569;line-height:1.85;font-size:15px;">Esses medicamentos foram desenvolvidos inicialmente para o tratamento do diabetes tipo 2 e da obesidade. Eles atuam imitando um hormônio produzido pelo intestino — o GLP-1 —, aumentando a saciedade e reduzindo o apetite. Os estudos mostram resultados importantes na perda de peso e melhora metabólica. Em pessoas com indicação médica, os benefícios podem incluir melhora do controle glicêmico, da pressão arterial e redução do risco cardiovascular.</p>
+<div style="margin-top:14px;background:#F8F7FF;border-radius:12px;padding:16px 20px;">
+<p style="font-size:13px;font-weight:700;color:#1B1045;margin-bottom:8px;">O que a ciência confirma:</p>
+<ul style="padding-left:18px;color:#475569;line-height:2;font-size:14px;">
+<li>Redução significativa do peso corporal</li>
+<li>Melhora do controle do açúcar no sangue</li>
+<li>Benefícios cardiovasculares em pacientes específicos</li>
+<li>Redução de fatores ligados à obesidade</li>
+</ul>
+</div>
+<h4 style="margin-top:24px;font-size:16px;font-weight:900;color:#1B1045;">02 · O que a balança não mostra: a perda de músculo</h4>
+<p style="margin-top:10px;color:#475569;line-height:1.85;font-size:15px;">Quando alguém perde peso rapidamente, nem tudo o que sai na balança é gordura. Parte dessa perda pode ser <strong style="color:#1B1045;">massa muscular</strong> — principalmente quando não existe treino de força associado. Pesquisas recentes apontam que uma parcela relevante do peso perdido durante o uso dessas medicações pode vir da massa magra, dependendo do estilo de vida da pessoa, especialmente da prática de exercícios resistidos e da ingestão adequada de proteínas.</p>
+<p style="margin-top:12px;color:#475569;line-height:1.85;font-size:15px;">Na prática, isso significa que emagrecer sem preservar músculo pode reduzir força, disposição e funcionalidade do corpo ao longo do tempo.</p>
+<h4 style="margin-top:24px;font-size:16px;font-weight:900;color:#1B1045;">03 · Depois dos 50 anos, o cuidado precisa ser ainda maior</h4>
+<p style="margin-top:10px;color:#475569;line-height:1.85;font-size:15px;">Com o envelhecimento, o corpo naturalmente perde massa muscular — processo chamado de <strong style="color:#1B1045;">sarcopenia</strong> — diretamente ligado à redução da força, da mobilidade e da independência funcional. A Sociedade Brasileira de Geriatria e Gerontologia alerta que o emagrecimento rápido em idosos exige atenção especial, principalmente quando ocorre sem treino de força e sem acompanhamento adequado. A combinação entre redução do apetite, perda acelerada de peso e baixa ingestão proteica pode acelerar a perda muscular e aumentar o risco de fragilidade física.</p>
+<h4 style="margin-top:24px;font-size:16px;font-weight:900;color:#1B1045;">04 · O uso estético e o alerta da ciência</h4>
+<p style="margin-top:10px;color:#475569;line-height:1.85;font-size:15px;">Pesquisadores da Universidade de São Paulo, em parceria com universidades internacionais, publicaram em 2025 um estudo na revista <em>Obesity</em> analisando o crescimento do uso dessas medicações por pessoas sem diabetes e sem obesidade, motivadas principalmente por padrões estéticos e influência das redes sociais. Os pesquisadores alertam que ainda faltam estudos robustos sobre os efeitos de longo prazo em pessoas sem indicação clínica.</p>
+<h4 style="margin-top:24px;font-size:16px;font-weight:900;color:#1B1045;">05 · Por que o treino de força muda tudo isso</h4>
+<p style="margin-top:10px;color:#475569;line-height:1.85;font-size:15px;">O treino de força é um dos principais estímulos para que o corpo preserve músculo durante o emagrecimento. Quando o músculo é usado regularmente, o organismo entende que aquela estrutura é necessária. Sem esse estímulo, a tendência é perder massa muscular junto com o peso. Além da estética, o músculo está ligado ao metabolismo, equilíbrio, postura, proteção das articulações, autonomia funcional e qualidade de vida no envelhecimento.</p>
+<h4 style="margin-top:24px;font-size:16px;font-weight:900;color:#1B1045;">06 · O que defendemos no Estúdio Espaço Saúde</h4>
+<p style="margin-top:10px;color:#475569;line-height:1.85;font-size:15px;">Aqui no estúdio, nosso olhar vai além da balança. O foco é desenvolver capacidades fundamentais para a vida: força, equilíbrio, mobilidade, coordenação e resistência. São elas que ajudam uma pessoa a viver com autonomia hoje e no futuro. O treino de força é uma ferramenta essencial nesse processo — especialmente em qualquer estratégia de emagrecimento.</p>
+<blockquote style="margin-top:16px;background:#F0F0FA;border-left:4px solid #1B1045;border-radius:0 12px 12px 0;padding:20px 24px;">
+<p style="color:#1B1045;font-size:16px;font-weight:700;font-style:italic;line-height:1.7;">"Subir escadas com segurança, carregar compras, brincar com os filhos ou netos, viajar com independência. Tudo isso depende da preservação muscular."</p>
+<p style="margin-top:8px;color:#64748b;font-size:13px;font-weight:600;">— Fernanda Gimenes</p>
+</blockquote>
+<div style="margin-top:24px;background:#FAFAFA;border:1px solid #e2e8f0;border-radius:12px;padding:16px 20px;">
+<p style="font-size:12px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px;">Referências científicas</p>
+<ul style="list-style:none;padding:0;display:flex;flex-direction:column;gap:6px;">
+<li style="font-size:12px;color:#94a3b8;line-height:1.5;">USP · Estudo sobre uso off-label de agonistas GLP-1. <em>Obesity</em>, 2025.</li>
+<li style="font-size:12px;color:#94a3b8;line-height:1.5;">SBGG · Canetas emagrecedoras podem acelerar declínio funcional em pessoas idosas. 2026.</li>
+<li style="font-size:12px;color:#94a3b8;line-height:1.5;">SBGG · Recomendações para diagnóstico e tratamento da sarcopenia no Brasil.</li>
+</ul>
+</div>
+<p style="margin-top:16px;background:#FFF8DC;border-radius:10px;padding:12px 16px;font-size:12px;color:#92400E;line-height:1.6;"><strong>Aviso importante:</strong> Este conteúdo possui caráter exclusivamente educativo e informativo, baseado em literatura científica publicada. Não representa indicação nem contraindicação de medicamentos e não substitui avaliação, diagnóstico ou acompanhamento médico.</p>
+</div>
+<div style="padding:12px 28px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+<button id="btn-canetas" onclick="toggleArtigo('canetas')" style="display:inline-flex;align-items:center;gap:8px;background:#F0F0FA;color:#1B1045;border:2px solid #1B1045;border-radius:10px;padding:10px 20px;font-size:13px;font-weight:700;cursor:pointer;">
+<svg fill="none" id="icon-canetas" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;flex-shrink:0;transition:transform 0.3s;" viewbox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg>
+<span id="btntext-canetas">Ler artigo completo</span>
+</button>
+<button onclick="abrirWhatsApp()" style="display:inline-flex;align-items:center;gap:6px;background:none;color:#64748b;border:none;font-size:13px;font-weight:600;cursor:pointer;padding:10px 4px;">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="width:16px;height:16px;" viewbox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg> Marcar consulta
+          </button>
+</div>
+</div>
+</article>
+</div>
+</section>
+  {FOOTER}
+
+</main>
+<script>
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => {
+    p.classList.remove('active');
+  });
+  const page = document.getElementById('page-' + id);
+  if (page) {
+    page.classList.add('active');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+  // update nav
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.style.color = '';
+    link.style.borderBottomColor = 'transparent';
+  });
+  const activeNav = document.getElementById('nav-' + id);
+  if (activeNav) {
+    activeNav.style.color = '#8B2BE2';
+    activeNav.style.borderBottom = '2px solid #8B2BE2';
+  }
+}
+
+function abrirWhatsApp() {
+  const numero = '5514998112025';
+  const msg = encodeURIComponent('Olá! Gostaria de saber mais sobre o Espaço Saúde.');
+  window.open('https://wa.me/' + numero + '?text=' + msg, '_blank');
+}
+
+function toggleAccordion(id) {
+  const content = document.getElementById('acc-' + id);
+  const arrow = document.getElementById('arrow-' + id);
+  if (content.style.display === 'none' || !content.style.display) {
+    content.style.display = 'block';
+    arrow.style.transform = 'rotate(180deg)';
+  } else {
+    content.style.display = 'none';
+    arrow.style.transform = 'rotate(0deg)';
+  }
+}
+
+function toggleArtigo(id) {
+  const full = document.getElementById('full-' + id);
+  const preview = document.getElementById('preview-' + id);
+  const icon = document.getElementById('icon-' + id);
+  const btnText = document.getElementById('btntext-' + id);
+  if (!full) return;
+  const isOpen = full.style.display === 'block';
+  if (isOpen) {
+    full.style.display = 'none';
+    if (preview) preview.style.display = 'block';
+    if (icon) icon.style.transform = 'rotate(0deg)';
+    if (btnText) btnText.textContent = 'Ler artigo completo';
+  } else {
+    full.style.display = 'block';
+    if (preview) preview.style.display = 'none';
+    if (icon) icon.style.transform = 'rotate(180deg)';
+    if (btnText) btnText.textContent = 'Recolher';
+  }
+}
+
+// Init
+document.addEventListener('DOMContentLoaded', function() {
+  showPage('home');
+});
+
+</script>
+<div id="site-footer"></div>
+<script src="/assets/js/loader.js" defer></script>
+
+<script>
+(function(){
+  'use strict';
+
+  const PREFIX = 'espacoSaudeAutosave:v1:';
+  const EXCLUDED_TYPES = new Set(['password','file','submit','button','reset','image','hidden']);
+  const selector = 'input, textarea, select';
+  const pageKey = (location.origin || '') + location.pathname;
+  let saveTimer = null;
+
+  function controlKey(el, index){
+    return el.name || el.id || el.getAttribute('data-autosave-key') || ('campo_' + index);
+  }
+
+  function storageKey(scope){
+    const id = scope.id || scope.getAttribute('name') || scope.getAttribute('data-autosave-form') || Array.prototype.indexOf.call(document.forms, scope);
+    return PREFIX + pageKey + ':form:' + id;
+  }
+
+  function shouldUse(el){
+    if(!el || el.disabled) return false;
+    const type = (el.type || '').toLowerCase();
+    if(EXCLUDED_TYPES.has(type)) return false;
+    if(el.hasAttribute('data-no-autosave')) return false;
+    return true;
+  }
+
+  function getControls(scope){
+    return Array.from(scope.querySelectorAll(selector)).filter(shouldUse);
+  }
+
+  function readScope(scope){
+    const data = {};
+    getControls(scope).forEach((el, index) => {
+      const key = controlKey(el, index);
+      const type = (el.type || '').toLowerCase();
+      if(type === 'checkbox') data[key] = !!el.checked;
+      else if(type === 'radio') { if(el.checked) data[key] = el.value; }
+      else data[key] = el.value;
+    });
+    return data;
+  }
+
+  function writeScope(scope, data){
+    if(!data || typeof data !== 'object') return;
+    getControls(scope).forEach((el, index) => {
+      const key = controlKey(el, index);
+      if(!(key in data)) return;
+      const type = (el.type || '').toLowerCase();
+      if(type === 'checkbox') el.checked = !!data[key];
+      else if(type === 'radio') el.checked = (el.value === data[key]);
+      else el.value = data[key];
+      el.dispatchEvent(new Event('change', { bubbles:true }));
+    });
+  }
+
+  function saveScope(scope){
+    try { localStorage.setItem(storageKey(scope), JSON.stringify(readScope(scope))); } catch(e) {}
+  }
+
+  function restoreScope(scope){
+    try {
+      const raw = localStorage.getItem(storageKey(scope));
+      if(raw) writeScope(scope, JSON.parse(raw));
+    } catch(e) {}
+  }
+
+  function scheduleSave(scope){
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => saveScope(scope), 250);
+  }
+
+  function bindScope(scope){
+    if(!scope || scope.dataset.autosaveReady === '1') return;
+    scope.dataset.autosaveReady = '1';
+    restoreScope(scope);
+    scope.addEventListener('input', () => scheduleSave(scope), true);
+    scope.addEventListener('change', () => scheduleSave(scope), true);
+  }
+
+  function init(){
+    const forms = Array.from(document.querySelectorAll('form'));
+    if(forms.length){ forms.forEach(bindScope); }
+    else if(document.querySelector(selector)){ bindScope(document.body); }
+  }
+
+  window.clearAutoSavedForm = function(scope){
+    try { localStorage.removeItem(storageKey(scope || document.querySelector('form') || document.body)); } catch(e) {}
+  };
+
+  document.addEventListener('DOMContentLoaded', init);
+  window.addEventListener('pageshow', init);
+  window.addEventListener('beforeunload', () => {
+    Array.from(document.querySelectorAll('form')).forEach(saveScope);
+    if(!document.querySelector('form') && document.querySelector(selector)) saveScope(document.body);
+  });
+  new MutationObserver(init).observe(document.documentElement, { childList:true, subtree:true });
+})();
+</script>
+
+</body>
+</html>

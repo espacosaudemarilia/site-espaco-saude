@@ -1,0 +1,3548 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Revista Espaço Saúde - 8ª Edição (Out, Nov, Dez 2026)</title>
+<!-- Tailwind CSS para Estilização Rápida e Responsiva -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Configuração de Cores e Fontes Personalizadas -->
+<script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-green': '#2c4c3b',
+                        'brand-light': '#f9f6f0',
+                        'brand-gold': '#b59a5d',
+                        'brand-dark': '#1a1a1a',
+                    },
+                    fontFamily: {
+                        'serif': ['"Montserrat"', 'sans-serif'],
+                        'sans': ['"Poppins"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&amp;family=Poppins:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+        /* Estilos adicionais para efeito de revista */
+        body {
+            background-color: #f9f6f0;
+            color: #1a1a1a;
+        }
+        section[id], header[id] {
+            scroll-margin-top: 92px;
+        }
+        .magazine-column {
+            column-count: 1;
+            column-gap: 2rem;
+        }
+        @media (min-width: 768px) {
+            .magazine-column {
+                column-count: 2;
+            }
+        }
+        .drop-cap::first-letter {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 4rem;
+            float: left;
+            line-height: 1;
+            margin-right: 0.5rem;
+            margin-top: -0.2rem;
+            color: #2c4c3b;
+        }
+        .image-placeholder {
+            background-color: #e5e5e5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+            padding: 1rem;
+        }
+
+
+        /* Capa 8ª edição — fotografia full bleed + texto sobreposto */
+        .cover-hero {
+            position: relative;
+            min-height: calc(100svh - 61px);
+            background: #223128;
+            color: #fff;
+            overflow: hidden;
+            isolation: isolate;
+        }
+        .cover-hero__photo {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 50% 18%;
+            z-index: -3;
+            filter: saturate(1.04) contrast(1.02);
+        }
+        .cover-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: -2;
+            background:
+                linear-gradient(90deg, rgba(18,34,28,.92) 0%, rgba(18,34,28,.78) 26%, rgba(18,34,28,.40) 54%, rgba(18,34,28,.12) 82%, rgba(18,34,28,.08) 100%),
+                linear-gradient(180deg, rgba(73,48,22,.24) 0%, rgba(20,29,22,.08) 30%, rgba(20,29,22,.12) 70%, rgba(10,16,12,.48) 100%);
+        }
+        .cover-hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: linear-gradient(180deg, rgba(0,0,0,.18), transparent 24%, transparent 72%, rgba(0,0,0,.18));
+            pointer-events: none;
+        }
+        .cover-hero__inner {
+            width: min(1440px, 100%);
+            min-height: calc(100svh - 61px);
+            margin: 0 auto;
+            padding: clamp(24px, 4vw, 58px) clamp(22px, 6vw, 86px) clamp(32px, 5vw, 72px);
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+            gap: 28px;
+        }
+        .cover-hero__top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 24px;
+        }
+        .cover-hero__logo {
+            width: clamp(132px, 14vw, 205px);
+            height: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 3px 14px rgba(0,0,0,.24));
+        }
+        .cover-hero__logo--longev {
+            width: clamp(118px, 13vw, 190px);
+            margin-left: auto;
+        }
+        .cover-hero__number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            border: 1px solid rgba(255,255,255,.4);
+            border-radius: 999px;
+            padding: 9px 13px;
+            background: rgba(9,33,42,.18);
+            backdrop-filter: blur(5px);
+        }
+        .cover-hero__title {
+            align-self: center;
+            justify-self: center;
+            width: min(1120px, 100%);
+            text-align: center;
+            text-shadow: 0 4px 24px rgba(0,0,0,.38);
+        }
+        .cover-hero__label {
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(12px, 1.2vw, 16px);
+            font-weight: 600;
+            letter-spacing: .30em;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+            color: #F4D8A7;
+        }
+        .cover-hero__title h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(48px, 7.2vw, 112px);
+            font-weight: 900;
+            line-height: .9;
+            letter-spacing: -.065em;
+            text-transform: uppercase;
+            margin: 0;
+            max-width: none;
+        }
+        .cover-hero__issue {
+            display: block;
+            margin-top: 18px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(17px, 2vw, 27px);
+            font-weight: 700;
+            letter-spacing: .20em;
+            text-transform: uppercase;
+            color: #F2E4C1;
+        }
+        .cover-hero__edition {
+            margin-top: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(13px, 1.25vw, 18px);
+            font-weight: 500;
+            letter-spacing: .06em;
+            color: rgba(255,255,255,.92);
+        }
+        .cover-hero__bottom {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(300px, .9fr);
+            align-items: end;
+            gap: 42px;
+        }
+        .cover-hero__headline {
+            max-width: 700px;
+        }
+        .cover-hero__headline h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(25px, 3.3vw, 48px);
+            font-weight: 700;
+            line-height: 1.05;
+            letter-spacing: -.035em;
+            margin: 0 0 12px;
+        }
+        .cover-hero__headline p {
+            font-family: 'Poppins', sans-serif;
+            max-width: 590px;
+            color: rgba(255,255,255,.8);
+            font-size: clamp(13px, 1.15vw, 16px);
+            line-height: 1.65;
+        }
+        .cover-hero__stories {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            padding-left: 0;
+            border-left: 0;
+        }
+        .cover-hero__stories a {
+            display: block;
+            padding: 16px 16px 15px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,.22);
+            backdrop-filter: blur(8px);
+            text-decoration: none;
+            color: #fff;
+            box-shadow: 0 14px 32px rgba(0,0,0,.16);
+            transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+        }
+        .cover-hero__stories a:hover,
+        .cover-hero__stories a:focus-visible {
+            transform: translateY(-2px);
+            box-shadow: 0 18px 36px rgba(0,0,0,.18);
+            outline: none;
+        }
+        .cover-hero__stories a:nth-child(1) {
+            background: linear-gradient(135deg, rgba(67,114,74,.86), rgba(49,91,63,.78));
+        }
+        .cover-hero__stories a:nth-child(2) {
+            background: linear-gradient(135deg, rgba(162,52,99,.88), rgba(124,38,84,.78));
+        }
+        .cover-hero__stories a:nth-child(3) {
+            background: linear-gradient(135deg, rgba(35,104,157,.88), rgba(25,74,122,.78));
+        }
+        .cover-hero__stories a:nth-child(4) {
+            background: linear-gradient(135deg, rgba(119,146,40,.88), rgba(94,120,29,.78));
+        }
+        .cover-hero__stories p {
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            line-height: 1.5;
+            color: rgba(255,255,255,.93);
+            margin: 0;
+        }
+        .cover-hero__stories strong {
+            display: block;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            color: #fff;
+            margin-bottom: 5px;
+        }
+        @media (max-width: 768px) {
+            .cover-hero { min-height: 760px; }
+            .cover-hero__inner { min-height: 760px; padding: 22px 20px 34px; }
+            .cover-hero__photo { object-position: 52% 18%; }
+            .cover-hero::before {
+                background:
+                    linear-gradient(0deg, rgba(17,31,26,.95) 0%, rgba(17,31,26,.72) 36%, rgba(17,31,26,.22) 68%, rgba(17,31,26,.22) 100%),
+                    linear-gradient(90deg, rgba(17,31,26,.46), rgba(17,31,26,.08));
+            }
+            .cover-hero__logo { width: 128px; }
+            .cover-hero__logo--longev { width: 116px; }
+            .cover-hero__number { font-size: 10px; padding: 7px 10px; }
+            .cover-hero__title { align-self: end; margin-bottom: 12px; text-align: center; }
+            .cover-hero__title h1 { font-size: clamp(40px, 12vw, 66px); line-height: .93; }
+            .cover-hero__issue { font-size: 16px; letter-spacing: .16em; }
+            .cover-hero__edition { margin: 12px auto 0; max-width: 330px; }
+            .cover-hero__bottom { grid-template-columns: 1fr; gap: 20px; }
+            .cover-hero__headline h2 { font-size: 27px; }
+            .cover-hero__stories { padding-top: 16px; border-top: 1px solid rgba(255,255,255,.22); grid-template-columns: 1fr 1fr; }
+            .cover-hero__stories a { padding: 14px 14px 13px; }
+            .cover-hero__stories p:last-child { grid-column: 1 / -1; }
+        }
+        @media (max-width: 430px) {
+            .cover-hero { min-height: 720px; }
+            .cover-hero__inner { min-height: 720px; }
+            .cover-hero__photo { object-position: 56% 14%; }
+            .cover-hero__stories { grid-template-columns: 1fr; }
+            .cover-hero__stories p:last-child { grid-column: auto; }
+            .cover-hero__headline p { display: none; }
+        }
+
+
+        /* Menu superior da revista */
+        .mag-nav {
+            position: sticky;
+            top: 0;
+            z-index: 60;
+            min-height: 62px;
+            background: rgba(249,246,240,.97);
+            border-bottom: 1px solid rgba(44,76,59,.18);
+            backdrop-filter: blur(12px);
+        }
+        .mag-nav__inner {
+            width: min(1440px, 100%);
+            min-height: 62px;
+            margin: 0 auto;
+            padding: 0 clamp(16px, 3.2vw, 48px);
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+        .mag-nav__back {
+            flex: 0 0 auto;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .10em;
+            text-transform: uppercase;
+            color: #2c4c3b;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .mag-nav__edition {
+            flex: 0 0 auto;
+            padding-left: 20px;
+            border-left: 1px solid rgba(44,76,59,.22);
+            font-family: 'Poppins', sans-serif;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: .13em;
+            text-transform: uppercase;
+            color: #77736d;
+            white-space: nowrap;
+        }
+        .mag-nav__menu {
+            min-width: 0;
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        .mag-nav__menu::-webkit-scrollbar { display: none; }
+        .mag-nav__menu a {
+            position: relative;
+            flex: 0 0 auto;
+            padding: 9px 12px;
+            border-radius: 999px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 10px;
+            font-weight: 600;
+            line-height: 1;
+            letter-spacing: .05em;
+            color: #43564c;
+            text-decoration: none;
+            white-space: nowrap;
+            border: 1px solid transparent;
+            transition: background .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease;
+        }
+        .mag-nav__menu a:hover,
+        .mag-nav__menu a:focus-visible {
+            background: #2c4c3b;
+            color: #fff;
+            outline: none;
+        }
+        .mag-nav__menu a.is-featured {
+            background: #b59a5d;
+            color: #fff;
+        }
+        .mag-nav__menu a.is-current {
+            background: #183f33;
+            color: #fff;
+            border-color: rgba(24,63,51,.92);
+            box-shadow: 0 0 0 3px rgba(24,63,51,.14);
+        }
+        .mag-nav__menu a.is-current::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: 8px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+            transform: translateY(-50%);
+            opacity: .95;
+        }
+
+        /* Hierarquia editorial da capa */
+        .cover-hero__bottom {
+            grid-template-columns: minmax(0, .95fr) minmax(340px, .7fr);
+            gap: clamp(26px, 4vw, 62px);
+        }
+        .cover-hero__headline {
+            max-width: 760px;
+            align-self: end;
+        }
+        .cover-hero__headline .cover-hero__mini-label {
+            display: inline-block;
+            margin-bottom: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: #F4D8A7;
+        }
+        .cover-hero__headline h2 {
+            font-size: clamp(31px, 4.2vw, 62px);
+            font-weight: 800;
+            line-height: .96;
+            letter-spacing: -.055em;
+            text-transform: uppercase;
+            text-shadow: 0 3px 20px rgba(0,0,0,.28);
+        }
+        .cover-hero__feature {
+            display: block;
+            align-self: end;
+            padding: clamp(19px, 2.2vw, 30px);
+            border: 1px solid rgba(255,255,255,.38);
+            background: rgba(10,39,45,.62);
+            backdrop-filter: blur(8px);
+            color: #fff;
+            text-decoration: none;
+            box-shadow: 0 16px 40px rgba(0,0,0,.15);
+            transition: transform .2s ease, background .2s ease;
+        }
+        .cover-hero__feature:hover { transform: translateY(-3px); background: rgba(10,39,45,.76); }
+        .cover-hero__feature-label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 14px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: #F4D8A7;
+        }
+        .cover-hero__feature-label span:last-child {
+            padding: 5px 8px;
+            border: 1px solid rgba(184,222,209,.5);
+            border-radius: 999px;
+            letter-spacing: .08em;
+        }
+        .cover-hero__feature-date {
+            display: block;
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(45px, 5.6vw, 76px);
+            font-weight: 900;
+            line-height: .84;
+            letter-spacing: -.07em;
+            color: #fff;
+        }
+        .cover-hero__feature-month {
+            display: block;
+            margin-top: 7px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(18px, 2vw, 25px);
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: #F4D8A7;
+        }
+        .cover-hero__feature h3 {
+            margin: 18px 0 7px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(20px, 2vw, 28px);
+            font-weight: 800;
+            line-height: 1.05;
+        }
+        .cover-hero__feature p {
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            line-height: 1.55;
+            color: rgba(255,255,255,.78);
+        }
+        .cover-hero__stories {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            padding-left: 0;
+            border-left: 0;
+            background: rgba(255,255,255,.25);
+            border: 1px solid rgba(255,255,255,.24);
+        }
+        .cover-hero__stories a {
+            min-width: 0;
+            padding: 13px 16px;
+            background: rgba(7,31,38,.55);
+            color: inherit;
+            text-decoration: none;
+            transition: background .2s ease;
+        }
+        .cover-hero__stories a:hover { background: rgba(36,89,71,.72); }
+        .cover-hero__stories p {
+            margin: 0;
+            font-size: 10.5px;
+        }
+        .cover-hero__stories strong {
+            font-size: 11px;
+            letter-spacing: .045em;
+        }
+        section[id], div[id] { scroll-margin-top: 82px; }
+
+        @media (max-width: 1000px) {
+            .mag-nav__edition { display: none; }
+            .mag-nav__inner { gap: 12px; }
+            .cover-hero__bottom { grid-template-columns: minmax(0, 1fr) minmax(280px, .75fr); }
+        }
+        @media (max-width: 768px) {
+            .mag-nav__inner {
+                min-height: 58px;
+                padding: 0 14px;
+            }
+            .mag-nav__back { font-size: 10px; }
+            .mag-nav__menu { gap: 1px; }
+            .mag-nav__menu a { font-size: 9px; padding: 8px 9px; }
+            .cover-hero__bottom { grid-template-columns: 1fr; gap: 14px; }
+            .cover-hero__headline h2 { font-size: clamp(29px, 8vw, 42px); }
+            .cover-hero__headline p { max-width: 470px; }
+            .cover-hero__feature { max-width: 460px; }
+            .cover-hero__stories { grid-template-columns: 1fr 1fr; padding-top: 0; border-top: 1px solid rgba(255,255,255,.24); }
+            .cover-hero__stories a { padding: 12px; }
+            .cover-hero__stories p:last-child { grid-column: auto; }
+        }
+        @media (max-width: 560px) {
+            .mag-nav__back { width: 72px; overflow: hidden; text-overflow: ellipsis; }
+            .cover-hero__feature-date { font-size: 48px; }
+            .cover-hero__stories { grid-template-columns: 1fr; }
+            .cover-hero__stories p:last-child { grid-column: auto; }
+        }
+
+
+        /* Boas-vindas — foto fixa no desktop, texto em rolagem */
+        .welcome-editorial {
+            display: grid;
+            grid-template-columns: minmax(320px, .82fr) minmax(0, 1.18fr);
+            gap: clamp(42px, 6vw, 88px);
+            align-items: start;
+            padding: clamp(22px, 2vw, 36px) 0;
+        }
+        .welcome-editorial__photo-column {
+            align-self: stretch;
+        }
+        .welcome-editorial__photo-sticky {
+            position: sticky;
+            top: 92px;
+        }
+        .welcome-editorial__photo-frame {
+            margin: 0;
+            background: #ece8df;
+            border: 1px solid rgba(44,76,59,.18);
+            box-shadow: 0 24px 60px rgba(28,43,34,.12);
+            overflow: hidden;
+        }
+        .welcome-editorial__photo-frame img {
+            display: block;
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            object-position: center;
+        }
+        .welcome-editorial__photo-frame figcaption {
+            padding: 16px 18px 18px;
+            background: #f9f6f0;
+            border-top: 1px solid rgba(44,76,59,.14);
+            font-family: 'Poppins', sans-serif;
+            font-size: 11px;
+            line-height: 1.5;
+            color: #555f59;
+        }
+        .welcome-editorial__photo-frame figcaption strong {
+            display: block;
+            margin-bottom: 2px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13px;
+            font-weight: 800;
+            color: #2c4c3b;
+        }
+        .welcome-editorial__copy {
+            max-width: 720px;
+        }
+        .welcome-editorial__eyebrow {
+            margin-bottom: 11px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: #b59a5d;
+        }
+        .welcome-editorial__title {
+            margin: 0 0 28px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(38px, 4.8vw, 68px);
+            font-weight: 800;
+            line-height: .98;
+            letter-spacing: -.045em;
+            color: #2c4c3b;
+        }
+        .welcome-editorial__text {
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(16px, 1.25vw, 18px);
+            line-height: 1.9;
+            color: #40443f;
+        }
+        .welcome-editorial__text p {
+            margin: 0 0 22px;
+        }
+        .welcome-editorial__text .opening {
+            font-size: clamp(20px, 1.75vw, 25px);
+            line-height: 1.55;
+            font-weight: 500;
+            color: #24382d;
+        }
+        .welcome-editorial__text .signature-block {
+            margin-top: 38px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(44,76,59,.22);
+        }
+        .welcome-editorial__text .signature-name {
+            display: block;
+            margin-bottom: 4px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 21px;
+            font-weight: 800;
+            color: #2c4c3b;
+        }
+        .welcome-editorial__text .signature-role {
+            display: block;
+            font-size: 12px;
+            line-height: 1.6;
+            color: #6a6d68;
+        }
+        @media (max-width: 860px) {
+            .welcome-editorial {
+                grid-template-columns: 1fr;
+                gap: 34px;
+            }
+            .welcome-editorial__photo-sticky {
+                position: static;
+            }
+            .welcome-editorial__photo-frame {
+                max-width: 560px;
+                margin: 0 auto;
+            }
+            .welcome-editorial__copy {
+                max-width: 760px;
+                margin: 0 auto;
+            }
+        }
+        @media (max-width: 560px) {
+            .welcome-editorial {
+                padding-top: 0;
+            }
+            .welcome-editorial__title {
+                font-size: 38px;
+            }
+            .welcome-editorial__text {
+                font-size: 15px;
+                line-height: 1.82;
+            }
+            .welcome-editorial__text .opening {
+                font-size: 19px;
+            }
+        }
+
+
+
+        .editorial-justify {
+            text-align: justify;
+            text-justify: inter-word;
+            hyphens: auto;
+        }
+        .dr-julio-card {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+        .dr-julio-card__image {
+            width: 100%;
+            height: auto;
+            display: block;
+            background: #e8e4dc;
+            border: 1px solid rgba(44,76,59,.14);
+            box-shadow: 0 18px 44px rgba(28,43,34,.10);
+        }
+        .dr-julio-card__kicker {
+            margin: 18px 0 6px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: #b59a5d;
+        }
+        .dr-julio-card__copy {
+            margin-top: 14px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            line-height: 1.85;
+            color: #474844;
+            text-align: justify;
+            text-justify: inter-word;
+            hyphens: auto;
+        }
+        .dr-julio-card__copy p { margin: 0 0 16px; }
+        .dr-julio-card__copy p:last-child { margin-bottom: 0; }
+
+        .week-side-stack {
+            display: grid;
+            gap: 32px;
+            align-content: start;
+        }
+        .imersion-card {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+        .imersion-card__image {
+            width: 100%;
+            height: auto;
+            display: block;
+            background: #e8e4dc;
+            border: 1px solid rgba(44,76,59,.14);
+            box-shadow: 0 18px 44px rgba(28,43,34,.10);
+        }
+        .imersion-card__kicker {
+            margin: 14px 0 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: #8b857d;
+        }
+        .imersion-card__copy {
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            line-height: 1.9;
+            color: #474844;
+        }
+        .imersion-card__copy p { margin: 0; }
+        @media (max-width: 768px) {
+            .week-side-stack {
+                gap: 26px;
+            }
+            .imersion-card__copy {
+                font-size: 14px;
+                line-height: 1.8;
+            }
+        }
+
+        .walk-feature {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 28px;
+            align-items: start;
+        }
+        .walk-feature__copy {
+            display: grid;
+            gap: 12px;
+            align-content: start;
+        }
+        .walk-feature__meta {
+            font-family: 'Poppins', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: #8b857d;
+        }
+        .walk-feature__text {
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            line-height: 1.9;
+            color: #474844;
+        }
+        @media (min-width: 1024px) {
+            .walk-feature {
+                grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+                gap: 34px;
+            }
+        }
+        @media (max-width: 768px) {
+            .walk-feature__text {
+                font-size: 14px;
+                line-height: 1.8;
+            }
+        }
+
+        /* Lançamento LONGEV — carrossel editorial */
+        .longev-launch {
+            display: grid;
+            gap: 20px;
+        }
+        .longev-launch__meta {
+            font-family: 'Poppins', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: #8b857d;
+        }
+        .longev-launch__copy {
+            display: grid;
+            gap: 14px;
+            color: #474844;
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            line-height: 1.9;
+        }
+        .longev-carousel {
+            position: relative;
+            border-radius: 4px;
+            overflow: hidden;
+            background: #e8e4dc;
+            box-shadow: 0 20px 48px rgba(28,43,34,.11);
+            border: 1px solid rgba(44,76,59,.14);
+        }
+        .longev-carousel__viewport {
+            position: relative;
+            aspect-ratio: 4 / 5;
+            overflow: hidden;
+        }
+        .longev-carousel__slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity .35s ease;
+        }
+        .longev-carousel__slide.is-active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .longev-carousel__slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            background: #ded8cf;
+        }
+        .longev-carousel__controls {
+            position: absolute;
+            inset: auto 14px 14px auto;
+            display: flex;
+            gap: 8px;
+            z-index: 2;
+        }
+        .longev-carousel__btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 999px;
+            border: 1px solid rgba(255,255,255,.4);
+            background: rgba(11,32,27,.55);
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 17px;
+            font-weight: 700;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+            transition: background .2s ease, transform .2s ease;
+        }
+        .longev-carousel__btn:hover,
+        .longev-carousel__btn:focus-visible {
+            background: rgba(44,76,59,.92);
+            transform: translateY(-1px);
+            outline: none;
+        }
+        .longev-carousel__caption {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 1;
+            padding: 18px 18px 16px;
+            background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(10,18,15,.82) 100%);
+            color: #fff;
+        }
+        .longev-carousel__caption strong {
+            display: block;
+            margin-bottom: 4px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+        }
+        .longev-carousel__caption span {
+            display: block;
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            line-height: 1.5;
+            color: rgba(255,255,255,.78);
+        }
+        .longev-carousel__dots {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            align-items: center;
+            padding: 14px 16px 16px;
+            background: #f3eee7;
+            border-top: 1px solid rgba(44,76,59,.10);
+        }
+        .longev-carousel__dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 999px;
+            border: 0;
+            background: rgba(44,76,59,.22);
+            cursor: pointer;
+            transition: transform .2s ease, background .2s ease;
+        }
+        .longev-carousel__dot.is-active {
+            background: #2c4c3b;
+            transform: scale(1.1);
+        }
+        .longev-carousel__count {
+            margin-left: auto;
+            font-family: 'Poppins', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: .08em;
+            color: #7d776f;
+        }
+        @media (max-width: 768px) {
+            .longev-launch__copy {
+                font-size: 14px;
+                line-height: 1.8;
+            }
+            .longev-carousel__btn {
+                width: 38px;
+                height: 38px;
+            }
+            .longev-carousel__caption {
+                padding: 14px 14px 12px;
+            }
+        }
+
+
+        /* Colunas & Artigos - leitura expansivel */
+        .articles-editorial {
+            padding: clamp(34px, 5vw, 72px) clamp(18px, 4vw, 50px);
+            background: #fff;
+            border: 1px solid rgba(44,76,59,.12);
+            box-shadow: 0 18px 48px rgba(28,43,34,.08);
+        }
+        .articles-editorial__head {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(260px, .65fr);
+            gap: 32px;
+            align-items: end;
+            padding-bottom: 30px;
+            border-bottom: 1px solid rgba(44,76,59,.16);
+            margin-bottom: 6px;
+        }
+        .articles-editorial__head h2 {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(38px, 5vw, 64px);
+            font-weight: 800;
+            line-height: .98;
+            letter-spacing: -.045em;
+            color: #2c4c3b;
+        }
+        .articles-editorial__head p {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            line-height: 1.7;
+            color: #686b66;
+        }
+        .article-card {
+            scroll-margin-top: 86px;
+            padding: 42px 0;
+            border-bottom: 1px solid rgba(44,76,59,.16);
+        }
+        .article-card:last-child { border-bottom: 0; padding-bottom: 0; }
+        .article-preview {
+            display: grid;
+            grid-template-columns: minmax(250px, .66fr) minmax(0, 1.34fr);
+            gap: clamp(28px, 5vw, 68px);
+            align-items: center;
+        }
+        .article-preview__image {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            border: 1px solid rgba(44,76,59,.14);
+            box-shadow: 0 20px 48px rgba(28,43,34,.11);
+            background: #e8e4dc;
+        }
+        .article-preview__image--mauro {
+            object-fit: contain;
+            object-position: center top;
+            background: #080808;
+        }
+        .article-preview__eyebrow,
+        .article-reader__eyebrow {
+            margin-bottom: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: #b59a5d;
+        }
+        .article-preview__title,
+        .article-reader__title {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            line-height: 1.03;
+            letter-spacing: -.045em;
+            color: #1a1a1a;
+        }
+        .article-preview__title { font-size: clamp(28px, 3.3vw, 46px); }
+        .article-reader__title { font-size: clamp(34px, 4.6vw, 62px); }
+        .article-preview__subtitle,
+        .article-reader__subtitle {
+            margin: 10px 0 18px;
+            font-family: 'Poppins', sans-serif;
+            color: #657169;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .article-preview__author,
+        .article-reader__author {
+            margin-bottom: 20px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: #2c4c3b;
+        }
+        .article-preview__excerpt {
+            position: relative;
+            max-width: 760px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            line-height: 1.85;
+            color: #474844;
+        }
+        .article-preview__excerpt p { margin: 0 0 14px; text-align: justify; text-justify: inter-word; hyphens: auto; }
+        .article-action {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            margin-top: 8px;
+            padding: 12px 17px;
+            border: 1px solid #2c4c3b;
+            border-radius: 999px;
+            background: #2c4c3b;
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background .2s ease, color .2s ease, transform .2s ease;
+        }
+        .article-action:hover,
+        .article-action:focus-visible {
+            background: #fff;
+            color: #2c4c3b;
+            transform: translateY(-1px);
+            outline: none;
+        }
+        .article-action--secondary {
+            background: transparent;
+            color: #2c4c3b;
+        }
+        .article-action--next {
+            margin-top: 28px;
+            background: #b59a5d;
+            border-color: #b59a5d;
+        }
+        .article-reader {
+            display: none;
+            grid-template-columns: minmax(280px, .72fr) minmax(0, 1.28fr);
+            gap: clamp(36px, 6vw, 84px);
+            align-items: start;
+        }
+        .article-card.is-open .article-preview { display: none; }
+        .article-card.is-open .article-reader { display: grid; }
+        .article-reader__sticky {
+            position: sticky;
+            top: 88px;
+        }
+        .article-reader__photo {
+            width: 100%;
+            height: auto;
+            max-height: calc(100vh - 150px);
+            object-fit: contain;
+            object-position: top center;
+            display: block;
+            background: #e8e4dc;
+            border: 1px solid rgba(44,76,59,.14);
+            box-shadow: 0 20px 48px rgba(28,43,34,.11);
+        }
+        .article-reader__photo-caption {
+            padding: 13px 3px 0;
+            font-family: 'Poppins', sans-serif;
+            font-size: 11px;
+            line-height: 1.5;
+            color: #77766f;
+        }
+        .article-reader__toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            align-items: center;
+            margin: 0 0 22px;
+        }
+        .article-reader__text {
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            line-height: 1.9;
+            color: #3f423e;
+        }
+        .article-reader__text p {
+            margin: 0 0 20px;
+            text-align: justify;
+            text-justify: inter-word;
+            hyphens: auto;
+        }
+        .article-reader__text h4 {
+            margin: 38px 0 14px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(20px, 2vw, 27px);
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -.025em;
+            color: #2c4c3b;
+        }
+        .article-reader__quote {
+            margin: 28px 0;
+            padding: 22px 24px;
+            border-left: 4px solid #b59a5d;
+            background: #f7f2ea;
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(18px, 2vw, 25px);
+            font-weight: 600;
+            line-height: 1.45;
+            color: #2c4c3b;
+        }
+        .article-reader__list {
+            margin: 4px 0 24px 20px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            line-height: 1.8;
+            color: #3f423e;
+        }
+        .article-reader__list li { margin: 5px 0; }
+        .article-reader__figure {
+            margin: 30px 0 34px;
+            padding: 12px;
+            background: #f7f2ea;
+            border: 1px solid rgba(44,76,59,.14);
+        }
+        .article-reader__figure img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .article-reader__figure figcaption {
+            padding: 10px 4px 0;
+            font-family: 'Poppins', sans-serif;
+            font-size: 11px;
+            line-height: 1.5;
+            color: #77766f;
+        }
+        .article-signature {
+            margin-top: 36px;
+            padding-top: 22px;
+            border-top: 1px solid rgba(44,76,59,.16);
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            line-height: 1.65;
+            color: #656962;
+        }
+        .article-signature strong {
+            display: block;
+            margin-bottom: 2px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 18px;
+            color: #2c4c3b;
+        }
+        @media (max-width: 860px) {
+            .articles-editorial__head,
+            .article-preview,
+            .article-reader {
+                grid-template-columns: 1fr;
+            }
+            .article-preview__image { max-width: 520px; }
+            .article-reader__sticky { position: static; }
+            .article-reader__photo { max-height: none; max-width: 560px; }
+        }
+        @media (max-width: 560px) {
+            .articles-editorial { padding: 34px 18px; }
+            .article-card { padding: 34px 0; }
+            .article-reader__text,
+            .article-reader__list { font-size: 14.5px; line-height: 1.82; }
+            .article-preview__excerpt { font-size: 14px; line-height: 1.8; }
+        }
+
+
+        /* Instituto Vida — Outubro Rosa + Novembro Azul */
+        .vida-feature {
+            padding-top: 48px;
+        }
+        .vida-feature__intro {
+            display: grid;
+            grid-template-columns: minmax(280px, .82fr) minmax(0, 1.18fr);
+            gap: clamp(30px, 5vw, 64px);
+            align-items: center;
+            margin-bottom: 34px;
+        }
+        .vida-feature__cover {
+            width: 100%;
+            aspect-ratio: 1092 / 1440;
+            object-fit: cover;
+            display: block;
+            border: 1px solid rgba(44,76,59,.14);
+            box-shadow: 0 22px 52px rgba(28,43,34,.12);
+        }
+        .vida-feature__brand {
+            max-width: 330px;
+            width: min(100%, 330px);
+            height: auto;
+            margin: 0 0 26px;
+            display: block;
+        }
+        .vida-feature__eyebrow {
+            margin-bottom: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: #b59a5d;
+        }
+        .vida-feature__title {
+            margin: 0 0 16px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(34px, 4.3vw, 58px);
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -.045em;
+            color: #1a1a1a;
+        }
+        .vida-feature__lead {
+            max-width: 690px;
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            line-height: 1.85;
+            color: #5d625d;
+            text-align: justify;
+            text-justify: inter-word;
+            hyphens: auto;
+        }
+        .vida-months {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+            align-items: stretch;
+        }
+        .vida-month {
+            position: relative;
+            overflow: hidden;
+            padding: clamp(28px, 3.5vw, 46px);
+            border-radius: 2px;
+            min-width: 0;
+        }
+        .vida-month::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: linear-gradient(145deg, rgba(255,255,255,.12), transparent 42%);
+        }
+        .vida-month--rosa {
+            background: linear-gradient(145deg, #8f1d53 0%, #c62e78 55%, #e55b9d 100%);
+            color: #fff;
+        }
+        .vida-month--azul {
+            background: linear-gradient(145deg, #063e6f 0%, #0a6eae 56%, #2c93cf 100%);
+            color: #fff;
+        }
+        .vida-month__tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 17px;
+            padding: 7px 11px;
+            border: 1px solid rgba(255,255,255,.34);
+            border-radius: 999px;
+            background: rgba(255,255,255,.08);
+            font-family: 'Poppins', sans-serif;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+        }
+        .vida-month__title {
+            margin: 0 0 8px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(31px, 3.6vw, 50px);
+            font-weight: 900;
+            line-height: .98;
+            letter-spacing: -.045em;
+        }
+        .vida-month__subtitle {
+            margin: 0 0 25px;
+            max-width: 620px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 1.65;
+            color: rgba(255,255,255,.82);
+        }
+        .vida-month__copy {
+            position: relative;
+            z-index: 1;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14.5px;
+            line-height: 1.88;
+            color: rgba(255,255,255,.92);
+        }
+        .vida-month__copy p {
+            margin: 0 0 18px;
+            text-align: justify;
+            text-justify: inter-word;
+            hyphens: auto;
+        }
+        .vida-month__copy p:last-child { margin-bottom: 0; }
+        .vida-month__closing {
+            margin-top: 26px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,.28);
+            font-weight: 600;
+        }
+        @media (max-width: 900px) {
+            .vida-feature__intro,
+            .vida-months {
+                grid-template-columns: 1fr;
+            }
+            .vida-feature__cover {
+                max-width: 560px;
+                margin: 0 auto;
+            }
+            .vida-feature__brand { max-width: 285px; }
+        }
+        @media (max-width: 560px) {
+            .vida-month { padding: 26px 21px; }
+            .vida-month__copy { font-size: 14px; line-height: 1.82; }
+            .vida-feature__lead { font-size: 14px; line-height: 1.8; }
+        }
+
+
+        /* Instituto Vida — leitura interativa */
+        .vida-feature__intro {
+            align-items: start;
+        }
+        .vida-feature__intro > div {
+            align-self: start;
+            padding-top: 0;
+        }
+        .vida-feature__brand {
+            width: min(100%, 235px);
+            max-width: 235px;
+            margin: 0 0 20px;
+        }
+        .vida-months[hidden],
+        .vida-expanded[hidden] {
+            display: none !important;
+        }
+        .vida-month-card {
+            position: relative;
+            overflow: hidden;
+            min-width: 0;
+            padding: clamp(28px, 3.5vw, 44px);
+            border-radius: 2px;
+            color: #fff;
+            min-height: 390px;
+            display: flex;
+            align-items: flex-end;
+        }
+        .vida-month-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: linear-gradient(145deg, rgba(255,255,255,.15), transparent 42%);
+        }
+        .vida-month-card--rosa {
+            background: linear-gradient(145deg, #8f1d53 0%, #c62e78 55%, #e55b9d 100%);
+        }
+        .vida-month-card--azul {
+            background: linear-gradient(145deg, #063e6f 0%, #0a6eae 56%, #2c93cf 100%);
+        }
+        .vida-month-preview {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+        }
+        .vida-month-preview__excerpt {
+            max-width: 560px;
+            margin: 0 0 22px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            line-height: 1.78;
+            color: rgba(255,255,255,.9);
+        }
+        .vida-read-btn {
+            margin-top: 0;
+            background: #fff;
+            border-color: #fff;
+            color: #1a1a1a;
+        }
+        .vida-read-btn:hover,
+        .vida-read-btn:focus-visible {
+            background: transparent;
+            color: #fff;
+            border-color: rgba(255,255,255,.8);
+        }
+        .vida-expanded {
+            padding-top: 12px;
+        }
+        .vida-reader {
+            display: grid;
+            grid-template-columns: minmax(280px, .72fr) minmax(0, 1.28fr);
+            gap: clamp(36px, 6vw, 84px);
+            align-items: start;
+        }
+        .vida-reader__sticky {
+            position: sticky;
+            top: 88px;
+        }
+        .vida-reader__photo {
+            width: 100%;
+            height: auto;
+            max-height: calc(100vh - 150px);
+            object-fit: contain;
+            object-position: top center;
+            display: block;
+            background: #f2eee7;
+            border: 1px solid rgba(44,76,59,.14);
+            box-shadow: 0 20px 48px rgba(28,43,34,.11);
+        }
+        .vida-reader__caption {
+            padding: 12px 3px 0;
+            font-family: 'Poppins', sans-serif;
+            font-size: 11px;
+            line-height: 1.5;
+            color: #77766f;
+        }
+        .vida-reader__content {
+            padding: clamp(28px, 4vw, 52px);
+            border: 1px solid rgba(44,76,59,.12);
+            box-shadow: 0 22px 50px rgba(28,43,34,.08);
+            min-width: 0;
+        }
+        .vida-reader--rosa .vida-reader__content {
+            background: linear-gradient(180deg, #fff0f7 0%, #f9dce9 100%);
+            border-color: rgba(183,37,105,.18);
+        }
+        .vida-reader--azul .vida-reader__content {
+            background: linear-gradient(180deg, #eef8ff 0%, #dceefb 100%);
+            border-color: rgba(10,110,174,.18);
+        }
+        .vida-reader__eyebrow {
+            margin-bottom: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+        }
+        .vida-reader--rosa .vida-reader__eyebrow { color: #a31959; }
+        .vida-reader--azul .vida-reader__eyebrow { color: #075f98; }
+        .vida-reader__title {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(34px, 4.6vw, 60px);
+            font-weight: 800;
+            line-height: 1.02;
+            letter-spacing: -.045em;
+            color: #1a1a1a;
+        }
+        .vida-reader--rosa .vida-reader__title { color: #781741; }
+        .vida-reader--azul .vida-reader__title { color: #063e6f; }
+        .vida-reader__subtitle {
+            margin: 10px 0 18px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            line-height: 1.65;
+            color: #555e58;
+        }
+        .vida-reader__switch {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 0 0 28px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(44,76,59,.14);
+        }
+        .vida-switch-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 42px;
+            padding: 10px 16px;
+            border-radius: 999px;
+            border: 1px solid currentColor;
+            background: rgba(255,255,255,.62);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: transform .2s ease, background .2s ease, color .2s ease;
+        }
+        .vida-switch-btn:hover,
+        .vida-switch-btn:focus-visible {
+            transform: translateY(-1px);
+            outline: none;
+        }
+        .vida-reader--rosa .vida-switch-btn {
+            color: #8f1d53;
+        }
+        .vida-reader--rosa .vida-switch-btn:hover,
+        .vida-reader--rosa .vida-switch-btn:focus-visible {
+            background: #8f1d53;
+            color: #fff;
+        }
+        .vida-reader--azul .vida-switch-btn {
+            color: #063e6f;
+        }
+        .vida-reader--azul .vida-switch-btn:hover,
+        .vida-reader--azul .vida-switch-btn:focus-visible {
+            background: #063e6f;
+            color: #fff;
+        }
+        .vida-reader__text {
+            font-family: 'Poppins', sans-serif;
+            font-size: 15.5px;
+            line-height: 1.9;
+            color: #343b37;
+        }
+        .vida-reader__text p {
+            margin: 0 0 22px;
+            text-align: justify;
+            text-justify: inter-word;
+            hyphens: auto;
+        }
+        .vida-reader__closing {
+            margin-top: 30px !important;
+            padding-top: 22px;
+            border-top: 1px solid rgba(44,76,59,.18);
+            font-weight: 600;
+        }
+        .vida-reader--rosa .vida-reader__closing { color: #8f1d53; }
+        .vida-reader--azul .vida-reader__closing { color: #063e6f; }
+        .vida-close-btn {
+            margin-top: 14px;
+        }
+        @media (max-width: 900px) {
+            .vida-feature__brand {
+                max-width: 210px;
+                width: min(100%, 210px);
+            }
+            .vida-reader {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .vida-reader__sticky {
+                position: static;
+            }
+            .vida-reader__photo {
+                max-height: none;
+                max-width: 560px;
+                margin: 0 auto;
+            }
+        }
+        @media (max-width: 560px) {
+            .vida-month-card {
+                min-height: 340px;
+                padding: 26px 21px;
+            }
+            .vida-month-preview__excerpt,
+            .vida-reader__text {
+                font-size: 14px;
+                line-height: 1.82;
+            }
+            .vida-reader__title {
+                font-size: 36px;
+            }
+            .vida-reader__content {
+                padding: 24px 20px;
+            }
+            .vida-reader__switch {
+                margin-bottom: 22px;
+            }
+        }
+
+
+        /* Feira Espaço Saúde — convite ao público + chamada para expositores */
+        .fair-section {
+            position: relative;
+            overflow: hidden;
+            background: #143d31;
+            color: #fff;
+            border-radius: 4px;
+            box-shadow: 0 28px 70px rgba(24,55,44,.18);
+        }
+        .fair-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 8% 4%, rgba(184,222,209,.16), transparent 30%),
+                radial-gradient(circle at 94% 92%, rgba(181,154,93,.14), transparent 34%);
+        }
+        .fair-grid {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: minmax(0, .98fr) minmax(0, 1.02fr);
+            gap: clamp(34px, 5vw, 72px);
+            padding: clamp(24px, 4vw, 54px);
+            align-items: start;
+        }
+        .fair-left-column {
+            display: grid;
+            gap: 18px;
+            align-content: start;
+        }
+        .fair-visual {
+            position: relative;
+            margin: 0;
+            align-self: start;
+        }
+        .fair-visual img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 3px;
+            box-shadow: 0 24px 60px rgba(0,0,0,.25);
+            border: 1px solid rgba(255,255,255,.18);
+        }
+        .fair-visual .fair-facts {
+            margin-top: 14px;
+        }
+        .fair-visual .fair-fact {
+            background: rgba(255,255,255,.09);
+            border-color: rgba(255,255,255,.20);
+        }
+        .fair-copy {
+            padding: clamp(4px, 1vw, 12px) 0;
+        }
+        .fair-kicker {
+            margin-bottom: 11px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: #B8DED1;
+        }
+        .fair-title {
+            margin: 0 0 22px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(38px, 4.8vw, 70px);
+            font-weight: 850;
+            line-height: .96;
+            letter-spacing: -.05em;
+        }
+        .fair-lead {
+            margin-bottom: 20px;
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(17px, 1.35vw, 20px);
+            line-height: 1.72;
+            color: rgba(255,255,255,.9);
+            text-align: justify;
+            text-justify: inter-word;
+        }
+        .fair-body {
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            line-height: 1.85;
+            color: rgba(255,255,255,.76);
+            text-align: justify;
+            text-justify: inter-word;
+        }
+        .fair-body p { margin: 0 0 18px; }
+        .fair-facts {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0,1fr));
+            gap: 10px;
+            margin: 14px 0 0;
+        }
+        .fair-fact {
+            padding: 16px 17px;
+            background: rgba(255,255,255,.07);
+            border: 1px solid rgba(255,255,255,.16);
+            border-radius: 3px;
+        }
+        .fair-fact strong {
+            display: block;
+            margin-bottom: 3px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            font-weight: 800;
+            color: #fff;
+        }
+        .fair-fact span {
+            display: block;
+            font-family: 'Poppins', sans-serif;
+            font-size: 11px;
+            line-height: 1.5;
+            color: #B8DED1;
+        }
+        .fair-attractions {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0,1fr));
+            gap: 1px;
+            margin: 0;
+            background: rgba(255,255,255,.15);
+            border: 1px solid rgba(255,255,255,.15);
+        }
+        .fair-attraction {
+            min-height: 116px;
+            padding: 17px;
+            background: rgba(8,35,27,.66);
+        }
+        .fair-attraction b {
+            display: block;
+            margin-bottom: 5px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13px;
+            font-weight: 800;
+            color: #fff;
+        }
+        .fair-attraction span {
+            display: block;
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            line-height: 1.55;
+            color: rgba(255,255,255,.68);
+        }
+        .fair-left-column .fair-attractions {
+            border-color: rgba(184,222,209,.24);
+        }
+        .fair-left-column .fair-attraction {
+            background: rgba(8,35,27,.78);
+        }
+        .fair-program {
+            margin: 0 0 30px;
+            padding: 22px;
+            background: #f5f0e8;
+            color: #1e382e;
+            border-radius: 3px;
+        }
+        .fair-program h3 {
+            margin: 0 0 14px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 17px;
+            font-weight: 800;
+        }
+        .fair-program__line {
+            display: grid;
+            grid-template-columns: 58px 1fr;
+            gap: 12px;
+            padding: 8px 0;
+            border-top: 1px solid rgba(44,76,59,.14);
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            line-height: 1.45;
+        }
+        .fair-program__line:first-of-type { border-top: 0; }
+        .fair-program__line time {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            color: #2c4c3b;
+        }
+        .fair-exhibitor {
+            position: relative;
+            overflow: hidden;
+            margin-top: 34px;
+            padding: clamp(28px, 3vw, 40px);
+            border: 2px solid rgba(181,154,93,.9);
+            border-radius: 6px;
+            background:
+                linear-gradient(135deg, rgba(181,154,93,.18), rgba(255,255,255,.06) 42%, rgba(6,28,22,.72) 100%),
+                #0d2f27;
+            box-shadow: 0 24px 60px rgba(0,0,0,.24);
+        }
+        .fair-exhibitor::before {
+            content: 'EXPOSITORES';
+            position: absolute;
+            right: -8px;
+            top: 10px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(42px, 6vw, 82px);
+            font-weight: 900;
+            letter-spacing: -.06em;
+            color: rgba(255,255,255,.035);
+            pointer-events: none;
+        }
+        .fair-exhibitor__label {
+            position: relative;
+            z-index: 1;
+            display: inline-block;
+            margin: 0 0 10px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: #b59a5d;
+            color: #102d3a;
+            font-family: 'Poppins', sans-serif;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+        }
+        .fair-exhibitor h3 {
+            position: relative;
+            z-index: 1;
+            margin: 0 0 12px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(26px, 3vw, 38px);
+            font-weight: 900;
+            line-height: 1.02;
+            letter-spacing: -.035em;
+            color: #fff;
+        }
+        .fair-exhibitor > p:not(.fair-exhibitor__label) {
+            position: relative;
+            z-index: 1;
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            line-height: 1.8;
+            color: rgba(255,255,255,.82);
+            text-align: justify;
+            text-justify: inter-word;
+        }
+        .fair-exhibitor__meta {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+            margin: 22px 0 24px;
+        }
+        .fair-exhibitor__meta span {
+            padding: 11px 12px;
+            border: 1px solid rgba(184,222,209,.28);
+            background: rgba(255,255,255,.06);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 1.35;
+            color: #B8DED1;
+        }
+        .fair-cta-row {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .fair-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            padding: 11px 15px;
+            border-radius: 3px;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            transition: transform .2s ease, background .2s ease, color .2s ease;
+        }
+        .fair-btn:hover { transform: translateY(-2px); }
+        .fair-btn--primary { background: #B8DED1; color: #102D3A; }
+        .fair-btn--primary:hover { background: #fff; }
+        .fair-btn--ghost { border: 1px solid rgba(255,255,255,.28); color: #fff; }
+        .fair-btn--ghost:hover { background: rgba(255,255,255,.09); }
+        .walk-december {
+            overflow: hidden;
+            border-radius: 4px;
+            background: linear-gradient(135deg, #102D3A 0%, #173f38 100%);
+            color: #fff;
+            box-shadow: 0 20px 55px rgba(0,0,0,.12);
+        }
+        .walk-december__grid {
+            display: grid;
+            grid-template-columns: minmax(0, .94fr) minmax(380px, 1.06fr);
+            align-items: start;
+        }
+        .walk-december__visual {
+            background: #0d252e;
+            min-width: 0;
+            align-self: start;
+        }
+        .walk-december__visual img {
+            display: block;
+            width: 100%;
+            height: auto;
+            min-height: 0;
+            aspect-ratio: 1 / 1;
+            object-fit: contain;
+            object-position: center top;
+        }
+        .walk-december__content {
+            display: flex;
+            align-items: center;
+            padding: clamp(30px, 4.5vw, 62px);
+        }
+        .walk-december__box {
+            width: 100%;
+            max-width: 620px;
+        }
+        .walk-december__eyebrow {
+            display: inline-block;
+            margin-bottom: 13px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: #B8DED1;
+        }
+        .walk-december__title {
+            margin: 0 0 10px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(34px, 4vw, 58px);
+            font-weight: 900;
+            line-height: .96;
+            letter-spacing: -.045em;
+            text-transform: uppercase;
+            color: #fff;
+        }
+        .walk-december__subtitle {
+            margin: 0 0 24px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(17px, 1.8vw, 23px);
+            font-weight: 700;
+            line-height: 1.22;
+            color: #9EF53A;
+        }
+        .walk-december__text {
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            line-height: 1.85;
+            color: rgba(255,255,255,.82);
+            text-align: justify;
+            text-justify: inter-word;
+            hyphens: auto;
+        }
+        .walk-december__text p { margin: 0 0 16px; }
+        .walk-december__facts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 24px 0;
+        }
+        .walk-december__facts span {
+            padding: 8px 10px;
+            border: 1px solid rgba(184,222,209,.30);
+            border-radius: 999px;
+            background: rgba(255,255,255,.06);
+            font-family: 'Poppins', sans-serif;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: .04em;
+            color: #fff;
+        }
+        .walk-december__donation {
+            margin: 0 0 24px;
+            padding: 16px 18px;
+            border: 1px solid rgba(158,245,58,.22);
+            border-radius: 14px;
+            background: rgba(255,255,255,.06);
+        }
+        .walk-december__donation p {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            line-height: 1.75;
+            color: rgba(255,255,255,.88);
+            text-align: justify;
+            text-justify: inter-word;
+        }
+        .walk-december__donation p + p { margin-top: 10px; }
+        .walk-december__donation strong { color: #fff; }
+        .walk-december__donation-list { color: #DDF8C0; }
+        .walk-december__donation-items {
+            margin: 8px 0 0;
+            padding-left: 20px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            line-height: 1.75;
+            color: #DDF8C0;
+        }
+        .walk-december__donation-items li::marker { color: #9EF53A; }
+        .walk-december__btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 48px;
+            padding: 13px 18px;
+            border-radius: 3px;
+            background: #9EF53A;
+            color: #102D3A;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            transition: transform .2s ease, background .2s ease;
+        }
+        .walk-december__btn:hover { transform: translateY(-2px); background: #fff; }
+        @media (max-width: 960px) {
+            .walk-december__grid { grid-template-columns: 1fr; }
+            .walk-december__visual img { height: auto; min-height: 0; object-fit: contain; }
+        }
+        @media (max-width: 560px) {
+            .walk-december__content { padding: 26px 20px 30px; }
+            .walk-december__title { font-size: 38px; }
+            .walk-december__text { font-size: 14px; line-height: 1.8; text-align: left; }
+            .walk-december__donation p { text-align: left; }
+            .walk-december__btn { width: 100%; }
+        }
+        @media (max-width: 960px) {
+            .fair-grid { grid-template-columns: 1fr; }
+            .fair-visual { position: static; max-width: 760px; margin: 0 auto; }
+        }
+        @media (max-width: 560px) {
+            .fair-grid { padding: 18px; gap: 28px; }
+            .fair-facts, .fair-attractions { grid-template-columns: 1fr; }
+            .fair-lead, .fair-body { text-align: left; }
+            .fair-program { padding: 18px; }
+            .fair-cta-row { display: grid; grid-template-columns: 1fr; }
+            .fair-btn { width: 100%; }
+        }
+
+
+
+        /* Serviços do estúdio — navegação interativa */
+        .studio-services {
+            margin-top: 0;
+            padding: clamp(56px, 7vw, 92px) 0;
+            background: #f6f2ea;
+            border-top: 1px solid rgba(44,76,59,.14);
+        }
+        .studio-services__inner,
+        .partners-section__inner {
+            width: min(1180px, calc(100% - 40px));
+            margin: 0 auto;
+        }
+        .studio-services__head {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(280px, .72fr);
+            gap: 34px;
+            align-items: end;
+            margin-bottom: 34px;
+        }
+        .studio-services__eyebrow,
+        .partners-section__eyebrow {
+            margin-bottom: 9px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .19em;
+            text-transform: uppercase;
+            color: #b59a5d;
+        }
+        .studio-services__title,
+        .partners-section__title {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(34px, 4.8vw, 64px);
+            font-weight: 900;
+            line-height: .98;
+            letter-spacing: -.05em;
+            color: #102D3A;
+        }
+        .studio-services__intro {
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            line-height: 1.8;
+            color: #5b625d;
+        }
+        .studio-services__buttons {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+        }
+        .studio-service-btn {
+            appearance: none;
+            width: 100%;
+            min-height: 60px;
+            padding: 14px 16px;
+            border: 1px solid rgba(16,45,58,.20);
+            border-radius: 3px;
+            background: #fff;
+            color: #173f38;
+            text-align: left;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13px;
+            font-weight: 800;
+            line-height: 1.25;
+            transition: transform .2s ease, background .2s ease, color .2s ease, border-color .2s ease;
+        }
+        .studio-service-btn:hover,
+        .studio-service-btn:focus-visible,
+        .studio-service-btn[aria-expanded="true"] {
+            transform: translateY(-2px);
+            background: #102D3A;
+            border-color: #102D3A;
+            color: #fff;
+            outline: none;
+        }
+        .studio-service-panels {
+            margin-top: 16px;
+        }
+        .studio-service-panel {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 28px;
+            align-items: center;
+            padding: clamp(22px, 3vw, 34px);
+            background: #102D3A;
+            color: #fff;
+            border-radius: 3px;
+            box-shadow: 0 18px 46px rgba(16,45,58,.12);
+        }
+        .studio-service-panel[hidden] { display: none !important; }
+        .studio-service-panel h3 {
+            margin: 0 0 8px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(21px, 2.3vw, 30px);
+            font-weight: 900;
+            line-height: 1.05;
+            letter-spacing: -.025em;
+        }
+        .studio-service-panel p {
+            margin: 0;
+            max-width: 760px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            line-height: 1.78;
+            color: rgba(255,255,255,.78);
+        }
+        .studio-service-wa {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 46px;
+            padding: 12px 16px;
+            border-radius: 3px;
+            background: #B8DED1;
+            color: #102D3A;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: .065em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+        .studio-service-wa:hover { background: #fff; }
+        .studio-services__contact-note {
+            margin-top: 16px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            color: #68706b;
+        }
+
+        .soccer-school {
+            padding: clamp(56px, 7vw, 92px) 0;
+            background: linear-gradient(180deg, #f4f8fb 0%, #ffffff 100%);
+            border-top: 1px solid rgba(16,45,58,.10);
+        }
+        .soccer-school__inner {
+            width: min(1180px, calc(100% - 40px));
+            margin: 0 auto;
+        }
+        .soccer-school__grid {
+            display: grid;
+            grid-template-columns: minmax(0, .98fr) minmax(320px, .82fr);
+            gap: clamp(24px, 4vw, 48px);
+            align-items: start;
+        }
+        .soccer-school__visual {
+            margin: 0;
+            border-radius: 4px;
+            overflow: hidden;
+            border: 1px solid rgba(16,45,58,.12);
+            box-shadow: 0 24px 60px rgba(16,45,58,.16);
+            background: #fff;
+        }
+        .soccer-school__visual img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .soccer-school__content {
+            display: flex;
+            align-items: stretch;
+        }
+        .soccer-school__card {
+            width: 100%;
+            padding: clamp(28px, 4vw, 42px);
+            background: #102D3A;
+            color: #fff;
+            border-radius: 4px;
+            box-shadow: 0 22px 54px rgba(16,45,58,.14);
+        }
+        .soccer-school__eyebrow {
+            display: inline-block;
+            margin-bottom: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: #B8DED1;
+        }
+        .soccer-school__title {
+            margin: 0 0 12px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(34px, 4vw, 56px);
+            font-weight: 900;
+            line-height: .95;
+            letter-spacing: -.05em;
+            color: #fff;
+        }
+        .soccer-school__subtitle {
+            margin: 0 0 20px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(19px, 2vw, 28px);
+            font-weight: 800;
+            line-height: 1.15;
+            color: #AFFF5A;
+        }
+        .soccer-school__text p {
+            margin: 0 0 15px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            line-height: 1.85;
+            color: rgba(255,255,255,.82);
+        }
+        .soccer-school__facts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 22px;
+        }
+        .soccer-school__facts span {
+            display: inline-flex;
+            align-items: center;
+            min-height: 32px;
+            padding: 8px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(255,255,255,.18);
+            background: rgba(255,255,255,.06);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: .03em;
+            color: #fff;
+        }
+        .soccer-school__actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 24px;
+        }
+        .soccer-school__btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 48px;
+            padding: 12px 18px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: .07em;
+            text-transform: uppercase;
+            transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+        }
+        .soccer-school__btn:hover { transform: translateY(-2px); }
+        .soccer-school__btn--primary {
+            background: #AFFF5A;
+            color: #102D3A;
+            box-shadow: 0 10px 24px rgba(175,255,90,.22);
+        }
+        .soccer-school__btn--secondary {
+            background: rgba(255,255,255,.08);
+            border: 1px solid rgba(255,255,255,.16);
+            color: #fff;
+        }
+
+        /* Parceiros — encerramento da revista */
+        .partners-section {
+            padding: clamp(56px, 7vw, 88px) 0 clamp(64px, 8vw, 96px);
+            background: #fff;
+            border-top: 1px solid rgba(44,76,59,.14);
+        }
+        .partners-section__head {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            align-items: end;
+            margin-bottom: 30px;
+        }
+        .partners-section__copy {
+            max-width: 450px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            line-height: 1.75;
+            color: #68706b;
+        }
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 12px;
+        }
+        .partner-logo {
+            min-height: 150px;
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fbfaf7;
+            border: 1px solid rgba(44,76,59,.13);
+            border-radius: 3px;
+        }
+        .partner-logo img {
+            display: block;
+            width: 100%;
+            max-width: 160px;
+            max-height: 105px;
+            object-fit: contain;
+        }
+        @media (max-width: 900px) {
+            .studio-services__head { grid-template-columns: 1fr; gap: 16px; }
+            .studio-services__buttons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .studio-service-panel { grid-template-columns: 1fr; gap: 18px; }
+            .studio-service-wa { width: fit-content; }
+            .soccer-school__grid { grid-template-columns: 1fr; }
+            .partners-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .partners-section__head { display: block; }
+            .partners-section__copy { margin-top: 14px; }
+        }
+        @media (max-width: 560px) {
+            .studio-services__inner,
+            .partners-section__inner,
+            .soccer-school__inner { width: min(100% - 28px, 1180px); }
+            .studio-services__buttons { grid-template-columns: 1fr; }
+            .studio-service-btn { min-height: 54px; }
+            .studio-service-panel { padding: 21px 18px; }
+            .studio-service-wa { width: 100%; }
+            .soccer-school__card { padding: 22px 18px; }
+            .soccer-school__actions { flex-direction: column; }
+            .soccer-school__btn { width: 100%; }
+            .partners-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+            .partner-logo { min-height: 118px; padding: 13px; }
+            .partner-logo img { max-height: 84px; }
+        }
+
+
+        /* Semana da Longevidade — bloco azul da identidade editorial */
+        .longevity-section {
+            position: relative;
+            overflow: hidden;
+            margin-left: calc(50% - 50vw);
+            margin-right: calc(50% - 50vw);
+            padding: clamp(58px, 7vw, 92px) max(4vw, calc((100vw - 80rem) / 2 + 1rem));
+            background: #102D3A;
+            color: #fff;
+            box-shadow: 0 28px 70px rgba(16,45,58,.16);
+        }
+        .longevity-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 8% 8%, rgba(46,155,192,.22), transparent 31%),
+                radial-gradient(circle at 92% 92%, rgba(184,222,209,.14), transparent 34%),
+                linear-gradient(135deg, transparent 46%, rgba(255,255,255,.025) 46%);
+        }
+        .longevity-section > * {
+            position: relative;
+            z-index: 1;
+        }
+        .longevity-section h2,
+        .longevity-section h3,
+        .longevity-section .text-brand-dark,
+        .longevity-section .text-brand-green {
+            color: #fff !important;
+        }
+        .longevity-section .text-brand-gold,
+        .longevity-section .longev-launch__meta,
+        .longevity-section .dr-julio-card__kicker,
+        .longevity-section .imersion-card__kicker,
+        .longevity-section .walk-feature__meta {
+            color: #B8DED1 !important;
+        }
+        .longevity-section .text-gray-600,
+        .longevity-section .text-gray-500,
+        .longevity-section .longev-launch__copy,
+        .longevity-section .dr-julio-card__copy,
+        .longevity-section .imersion-card__copy,
+        .longevity-section .walk-feature__text {
+            color: rgba(255,255,255,.80) !important;
+        }
+        .longevity-section .longev-carousel {
+            border-color: rgba(255,255,255,.16);
+            box-shadow: 0 20px 48px rgba(0,0,0,.22);
+        }
+        .longevity-section .longev-carousel__dots {
+            background: #174655;
+            border-top-color: rgba(255,255,255,.12);
+        }
+        .longevity-section .longev-carousel__dot {
+            background: rgba(255,255,255,.30);
+        }
+        .longevity-section .longev-carousel__dot.is-active {
+            background: #B8DED1;
+        }
+        .longevity-section .longev-carousel__count {
+            color: rgba(255,255,255,.68);
+        }
+        .longevity-section__supporters {
+            margin-top: clamp(24px, 4vw, 40px);
+            padding: clamp(20px, 3vw, 28px);
+            border-radius: 4px;
+            background: rgba(255,255,255,.06);
+            border: 1px solid rgba(255,255,255,.12);
+            box-shadow: 0 16px 36px rgba(0,0,0,.14);
+        }
+        .longevity-section__supporters figure { margin: 0; }
+        .longevity-section__supporters img {
+            display: block;
+            width: 100%;
+            max-width: 980px;
+            margin: 0 auto;
+            border-radius: 4px;
+            background: #ffffff;
+        }
+        .longevity-section__supporters figcaption {
+            margin-top: 14px;
+            text-align: center;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            line-height: 1.7;
+            color: rgba(255,255,255,.78);
+        }
+        .longevity-section .dr-julio-card__image,
+        .longevity-section .imersion-card__image {
+            border-color: rgba(255,255,255,.16);
+            box-shadow: 0 18px 44px rgba(0,0,0,.18);
+        }
+        @media (max-width: 768px) {
+            .longevity-section {
+                margin-left: calc(50% - 50vw);
+                margin-right: calc(50% - 50vw);
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+        }
+
+    
+        .longevity-partners {
+            margin-top: clamp(30px, 5vw, 52px);
+            padding: clamp(24px, 3.5vw, 38px);
+            border-radius: 6px;
+            background: rgba(255,255,255,.055);
+            border: 1px solid rgba(255,255,255,.12);
+            box-shadow: 0 18px 42px rgba(0,0,0,.14);
+        }
+        .longevity-partners__head {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 24px;
+            margin-bottom: 28px;
+        }
+        .longevity-partners__eyebrow {
+            margin: 0 0 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: #B8DED1;
+        }
+        .longevity-partners__title {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(28px, 4vw, 46px);
+            font-weight: 900;
+            line-height: 1;
+            letter-spacing: -.035em;
+            color: #fff;
+        }
+        .longevity-partners__copy {
+            max-width: 470px;
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            line-height: 1.7;
+            color: rgba(255,255,255,.72);
+        }
+        .longevity-partners__group + .longevity-partners__group {
+            margin-top: 30px;
+            padding-top: 28px;
+            border-top: 1px solid rgba(255,255,255,.12);
+        }
+        .longevity-partners__group-title {
+            margin: 0 0 14px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px;
+            font-weight: 900;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: #fff;
+        }
+        .longevity-partners__grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 12px;
+        }
+        .longevity-partners__grid--master {
+            grid-template-columns: repeat(2, minmax(220px, 340px));
+            justify-content: center;
+        }
+        .longevity-partner-logo {
+            min-height: 145px;
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+            border: 1px solid rgba(255,255,255,.22);
+            border-radius: 4px;
+            box-shadow: 0 12px 28px rgba(0,0,0,.11);
+        }
+        .longevity-partner-logo img {
+            display: block;
+            width: 100%;
+            max-width: 170px;
+            max-height: 105px;
+            object-fit: contain;
+        }
+        .longevity-partners__grid--master .longevity-partner-logo img {
+            max-width: 255px;
+            max-height: 95px;
+        }
+        @media (max-width: 900px) {
+            .longevity-partners__head { display: block; }
+            .longevity-partners__copy { margin-top: 12px; }
+            .longevity-partners__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .longevity-partners__grid--master { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 560px) {
+            .longevity-partners { padding: 20px 14px; }
+            .longevity-partners__grid,
+            .longevity-partners__grid--master { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+            .longevity-partner-logo { min-height: 118px; padding: 12px; }
+            .longevity-partner-logo img { max-height: 82px; }
+            .longevity-partners__grid--master .longevity-partner-logo img { max-width: 190px; max-height: 76px; }
+        }
+
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-brand-gold selection:text-white">
+<!-- Navegação da revista -->
+<nav aria-label="Menu da Revista Espaço Saúde" class="mag-nav">
+<div class="mag-nav__inner">
+<a class="mag-nav__back" href="https://www.espacosaudemarilia.com.br/revistas/#edicoes">← Edições</a>
+<span class="mag-nav__edition">Edição 008 · Outubro–Dezembro 2026</span>
+<div aria-label="Pontos da revista" class="mag-nav__menu">
+<a href="#capa">Capa</a>
+<a href="#boas-vindas">Boas-vindas</a>
+<a href="#semana-longevidade">Semana da Longevidade</a>
+<a href="#artigos">Artigos</a>
+<a class="is-featured" href="#feira">Feira 12/12</a>
+<a href="#caminhada">Caminhada 26.4</a>
+<a href="#no-estudio">No estúdio</a>
+<a href="#escolinha">Escolinha</a>
+<a href="#parceiros">Parceiros</a>
+</div>
+</div>
+</nav>
+<!-- CAPA DA REVISTA -->
+<header class="cover-hero" id="capa">
+<img alt="Comunidade do Espaço Saúde e do Programa Longev em retrato editorial" class="cover-hero__photo" src="assets/capa-revista-2026-atual.jpg"/>
+<div class="cover-hero__inner">
+<div class="cover-hero__top">
+<img alt="Espaço Saúde" class="cover-hero__logo" src="assets/logo-espaco-saude-white.png"/>
+<img alt="Longev" class="cover-hero__logo cover-hero__logo--longev" src="assets/logo-longev-white.png"/>
+</div>
+<div class="cover-hero__title">
+<p class="cover-hero__label">Revista</p>
+<h1>Espaço Saúde</h1>
+<span class="cover-hero__issue">Edição 008</span>
+<p class="cover-hero__edition">Edição Trimestral · Outubro · Novembro · Dezembro 2026</p>
+</div>
+<div class="cover-hero__bottom">
+<div class="cover-hero__headline">
+<span class="cover-hero__mini-label">Nesta edição</span>
+<h2>O corpo em movimento.<br/>O cuidado em expansão.</h2>
+<p>Ciência, longevidade, comunidade e experiências que marcam um novo momento do Espaço Saúde.</p>
+</div>
+<a aria-label="Destaque: Feira Espaço Saúde em 12 de dezembro" class="cover-hero__feature" href="#feira">
+<div class="cover-hero__feature-label"><span>Destaque da edição</span><span>Entrada gratuita</span></div>
+<span class="cover-hero__feature-date">12</span>
+<span class="cover-hero__feature-month">Dezembro</span>
+<h3>Feira Espaço Saúde</h3>
+<p>Saúde, movimento, experiências e comunidade em uma manhã aberta ao público na Rua Sete de Setembro, 796.</p>
+</a>
+<div aria-label="Outros destaques desta edição" class="cover-hero__stories">
+<a href="#semana-longevidade"><p><strong>Programa LONGEV</strong>Lançamento oficial, ciência e novas possibilidades para a longevidade saudável.</p></a>
+<a href="#artigo-vida"><p><strong>Instituto Vida · Mais do que prevenção</strong>Outubro Rosa e Novembro Azul: saúde feminina e masculina como passaporte para a longevidade.</p></a>
+<a href="#artigo-mauro"><p><strong>Artigo · Prof. Dr. Mauro Guiselini</strong>A importância da avaliação e do cuidado orientado para a longevidade.</p></a>
+<a href="#caminhada"><p><strong>Caminhada Espaço Saúde 26.4</strong>A quarta caminhada do ano acontece junto com a Feira Espaço Saúde em 12 de dezembro.</p></a>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-24">
+<!-- BOAS VINDAS (FERNANDA) -->
+<section aria-labelledby="boas-vindas-titulo" class="welcome-editorial" id="boas-vindas">
+<div class="welcome-editorial__photo-column">
+<div class="welcome-editorial__photo-sticky">
+<figure class="welcome-editorial__photo-frame">
+<img alt="Fernanda Gimenes, fundadora e responsável técnica do Espaço Saúde" src="assets/fernanda-boas-vindas.png"/>
+<figcaption>
+<strong>Fernanda Gimenes</strong>
+                            Fundadora e Responsável Técnica · Espaço Saúde
+                        </figcaption>
+</figure>
+</div>
+</div>
+<div class="welcome-editorial__copy">
+<p class="welcome-editorial__eyebrow">Boas-vindas</p>
+<h2 class="welcome-editorial__title" id="boas-vindas-titulo">Movimento que transforma</h2>
+<div class="welcome-editorial__text">
+<p class="opening">Esta edição chega em um momento muito especial para o Espaço Saúde.</p>
+<p>Os últimos meses foram marcados por encontros, aprendizado, movimento e, principalmente, por novos caminhos. Vivemos o lançamento oficial do LONGEV, recebemos o professor Dr. Mauro Guiselini para uma imersão que uniu ciência e prática, colocamos Marília em movimento com a nossa caminhada e celebramos pessoas que fazem parte da nossa história.</p>
+<p>Mas, para mim, tudo isso representa algo ainda maior: representa a evolução de um propósito.</p>
+<p>O Espaço Saúde nasceu com a vontade de fazer diferente: olhar para cada pessoa de forma individual, entender suas necessidades e mostrar que o exercício físico pode transformar muito mais do que o corpo.</p>
+<p>Hoje, estamos ampliando esse olhar.</p>
+<p>Estamos conectando movimento, longevidade, ciência, tecnologia, educação e relacionamento humano para construir experiências que façam sentido dentro e, principalmente, fora do nosso espaço.</p>
+<p>O LONGEV nasce exatamente dessa visão: não queremos apenas acrescentar anos à vida, mas contribuir para que as pessoas tenham mais autonomia, capacidade e qualidade de vida para viver esses anos.</p>
+<p>E quando vejo uma caminhada reunindo pessoas, uma imersão formando profissionais, um aluno conquistando mais independência ou uma nova tecnologia sendo incorporada ao nosso trabalho, percebo que estamos construindo algo que vai muito além de um estúdio.</p>
+<p>Estamos construindo uma comunidade que acredita no movimento como ferramenta de transformação.</p>
+<p>Esta revista é um pouco desse momento.</p>
+<p>Um registro do que vivemos, uma reflexão sobre o que estamos construindo e um convite para tudo o que ainda está por vir.</p>
+<p>Seja bem-vindo a mais uma edição da Revista Espaço Saúde.</p>
+<p>Que você encontre aqui conhecimento, inspiração e, acima de tudo, motivos para continuar em movimento.</p>
+<p class="signature-block">
+<span class="signature-name">Fernanda Gimenes</span>
+<span class="signature-role">Fundadora e Responsável Técnica<br/>Espaço Saúde</span>
+</p>
+</div>
+</div>
+</section>
+<hr class="border-brand-green/20"/>
+<!-- SEMANA DA LONGEVIDADE - COBERTURA -->
+<section class="longevity-section" id="semana-longevidade">
+<div class="text-center mb-16">
+<p class="uppercase tracking-widest text-brand-gold font-semibold text-sm mb-2">Especial</p>
+<h2 class="font-serif text-4xl md:text-6xl text-brand-green">Semana da Longevidade</h2>
+<p class="mt-4 text-gray-600 max-w-2xl mx-auto">Relembre os momentos inesquecíveis da nossa semana dedicada a viver mais e melhor.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8">
+<!-- Coquetel 10/09 -->
+<article class="lg:col-span-7 longev-launch" id="lancamento-longev">
+<div aria-label="Galeria de fotos do lançamento oficial do Programa Longev" class="longev-carousel" data-carousel="longev">
+<div class="longev-carousel__viewport">
+<figure class="longev-carousel__slide is-active"><img alt="Foto 1 do lançamento oficial do Programa Longev" src="assets/longev-evento-01.jpeg"/><figcaption class="longev-carousel__caption"><strong>Lançamento oficial do Programa Longev</strong><span>Recepção de convidados, parceiros e alunos na abertura dessa nova fase do Espaço Saúde.</span></figcaption></figure><figure class="longev-carousel__slide"><img alt="Foto 2 do lançamento oficial do Programa Longev" src="assets/longev-evento-02.jpeg"/><figcaption class="longev-carousel__caption"><strong>Uma noite de conexões</strong><span>O encontro fortaleceu vínculos entre profissionais, comunidade e pessoas que acreditam na longevidade com qualidade.</span></figcaption></figure><figure class="longev-carousel__slide"><img alt="Foto 3 do lançamento oficial do Programa Longev" src="assets/longev-evento-03.jpeg"/><figcaption class="longev-carousel__caption"><strong>Presenças que constroem o projeto</strong><span>Cada registro revela a força coletiva por trás do Programa Longev.</span></figcaption></figure><figure class="longev-carousel__slide"><img alt="Foto 4 do lançamento oficial do Programa Longev" src="assets/longev-evento-04.jpeg"/><figcaption class="longev-carousel__caption"><strong>Ciência, cuidado e proximidade</strong><span>O lançamento apresentou uma proposta de acompanhamento mais completo e individualizado.</span></figcaption></figure><figure class="longev-carousel__slide"><img alt="Foto 5 do lançamento oficial do Programa Longev" src="assets/longev-evento-05.jpeg"/><figcaption class="longev-carousel__caption"><strong>Comunidade presente</strong><span>Alunos, convidados e amigos viveram uma noite marcada por acolhimento e troca.</span></figcaption></figure><figure class="longev-carousel__slide"><img alt="Foto 6 do lançamento oficial do Programa Longev" src="assets/longev-evento-06.jpeg"/><figcaption class="longev-carousel__caption"><strong>Um novo passo para o Espaço Saúde</strong><span>O programa nasce como convite para viver mais e melhor, com movimento e autonomia.</span></figcaption></figure><figure class="longev-carousel__slide"><img alt="Foto 7 do lançamento oficial do Programa Longev" src="assets/longev-evento-07.jpeg"/><figcaption class="longev-carousel__caption"><strong>Momentos que ficam na memória</strong><span>Entre conversas, encontros e registros, o evento celebrou o início de uma nova etapa.</span></figcaption></figure><figure class="longev-carousel__slide"><img alt="Foto 8 do lançamento oficial do Programa Longev" src="assets/longev-evento-08.jpeg"/><figcaption class="longev-carousel__caption"><strong>Longevidade em movimento</strong><span>O coquetel reuniu pessoas que compartilham o desejo de envelhecer com saúde, propósito e bem-estar.</span></figcaption></figure><div aria-label="Controles do carrossel" class="longev-carousel__controls">
+<button aria-label="Foto anterior" class="longev-carousel__btn" data-carousel-prev="" type="button">←</button>
+<button aria-label="Próxima foto" class="longev-carousel__btn" data-carousel-next="" type="button">→</button>
+</div>
+</div>
+<div aria-label="Selecionar foto do lançamento" class="longev-carousel__dots" role="tablist"><button aria-label="Foto 1" aria-selected="true" class="longev-carousel__dot is-active" role="tab" type="button"></button><button aria-label="Foto 2" aria-selected="false" class="longev-carousel__dot" role="tab" type="button"></button><button aria-label="Foto 3" aria-selected="false" class="longev-carousel__dot" role="tab" type="button"></button><button aria-label="Foto 4" aria-selected="false" class="longev-carousel__dot" role="tab" type="button"></button><button aria-label="Foto 5" aria-selected="false" class="longev-carousel__dot" role="tab" type="button"></button><button aria-label="Foto 6" aria-selected="false" class="longev-carousel__dot" role="tab" type="button"></button><button aria-label="Foto 7" aria-selected="false" class="longev-carousel__dot" role="tab" type="button"></button><button aria-label="Foto 8" aria-selected="false" class="longev-carousel__dot" role="tab" type="button"></button><span class="longev-carousel__count">01 / 08</span></div>
+</div>
+<div>
+<h3 class="font-serif text-2xl text-brand-dark mb-2">Lançamento Oficial do Programa Longev</h3>
+<p class="longev-launch__meta mb-4">10 de setembro · Quintal do Di Manno · Marília/SP</p>
+<div class="longev-launch__copy editorial-justify">
+<p>O Espaço Saúde deu início a uma nova fase de cuidado com a saúde de longo prazo em Marília. No dia 10 de setembro, o Quintal do Di Manno recebeu o coquetel de lançamento oficial do Programa Longev, iniciativa que reúne avaliação física, prescrição de treinamento personalizado e acompanhamento contínuo com base científica, sob orientação do Prof. Dr. Mauro Guiselini, Dr. em Ciências do Movimento Humano. Mais do que um programa de treino, o Longev nasce como um convite: repensar a forma como cada pessoa se prepara para envelhecer.</p>
+<p>Falar em longevidade, hoje, é falar em qualidade de vida em todas as fases — e não apenas em viver mais anos, mas em viver esses anos com autonomia, funcionalidade e clareza mental. É essa a base do Longev: unir movimento eficiente, estímulo cognitivo e saúde cardiovascular em um único caminho, tornando o envelhecimento saudável algo acessível e mensurável, e não apenas um desejo abstrato.</p>
+<p>A noite reuniu alunos que já vivem essa transformação no dia a dia do Espaço Saúde, a equipe de profissionais responsável por sustentar esse cuidado com técnica e proximidade, e parceiros que acreditam na mesma causa — presenças que reforçam que o Longev não é um projeto isolado, mas o resultado de uma comunidade construída ao longo do tempo. O lançamento marcou, simbolicamente, o início da Semana da Longevidade, mas também deixou claro que esse é um compromisso contínuo, não uma ação pontual.</p>
+</div>
+</div>
+</article>
+<div class="lg:col-span-5 week-side-stack">
+<!-- Homenagem Dr. Júlio -->
+<article class="dr-julio-card">
+<img alt="Dr. Júlio Roberto Corrêa recebendo homenagem do Programa Longev" class="dr-julio-card__image" src="assets/dr-julio-homenagem.jpg"/>
+<p class="dr-julio-card__kicker">Homenagem · Longevidade em movimento</p>
+<h3 class="font-serif text-2xl text-brand-dark mb-2">Homenagem ao Dr. Júlio</h3>
+<div class="dr-julio-card__copy editorial-justify">
+<p>Há quase duas décadas, Dr. Júlio faz parte da história do Espaço Saúde, em Marília. Na noite de homenagem à longevidade, ele recebeu das mãos da Fernanda Gimenes um reconhecimento por essa presença constante.</p>
+<p>Pra gente, longevidade é viver com saúde, movimento e propósito. Dr. Júlio mostra isso na prática: quase 20 anos treinando, cuidando do corpo e fazendo parte dessa comunidade.</p>
+<p>Se você também quer envelhecer com autonomia e qualidade de vida, o Estúdio Funcional Espaço Saúde é o lugar certo pra começar.</p>
+</div>
+</article>
+<!-- Imersão 12/09 -->
+<article class="imersion-card">
+<img alt="Prof. Dr. Mauro Guiselini conduzindo a Imersão para Profissionais da Saúde no Espaço Saúde" class="imersion-card__image" src="assets/imersao-mauro.png"/>
+<p class="imersion-card__kicker">Imersão · Formação profissional</p>
+<h3 class="font-serif text-2xl text-brand-dark mb-2">Imersão Longev para Profissionais da Saúde</h3>
+<p class="text-sm text-gray-500 mb-3">12 de Setembro</p>
+<div class="imersion-card__copy editorial-justify">
+<p>No dia 12 de setembro, o Espaço Saúde recebeu a Imersão para Profissionais da Saúde com o Prof. Dr. Mauro Guiselini, um sábado inteiro dedicado à capacitação prática e científica de fisioterapeutas, profissionais de Educação Física e demais profissionais da área, vindos de Marília e região. Com base na sua experiência como Dr. em Ciências do Movimento Humano, Mauro conduziu o grupo por conteúdos de avaliação e prescrição de treinamento voltados à longevidade, unindo teoria e aplicação para que cada participante saísse mais preparado para atuar com segurança, inteligência e resultado junto aos seus próprios alunos e pacientes.</p>
+</div>
+</article>
+</div>
+<!-- Caminhada 26.3 -->
+<article class="lg:col-span-12 walk-feature mt-8 md:mt-0">
+<div aria-label="Galeria de fotos da Caminhada Espaço Saúde 26.3" class="longev-carousel" data-carousel="caminhada">
+<div class="longev-carousel__viewport">
+<figure class="longev-carousel__slide is-active"><img alt="Foto 1 da Caminhada Espaço Saúde 26.3" src="assets/caminhada-extra-01.jpeg"/><figcaption class="longev-carousel__caption"><strong>Aquecimento e encontro</strong><span>Novos registros da caminhada mostram a energia do grupo desde os primeiros momentos.</span></figcaption></figure><figure class="longev-carousel__slide"><img alt="Foto 2 da Caminhada Espaço Saúde 26.3" src="assets/caminhada-extra-02.jpeg"/><figcaption class="longev-carousel__caption"><strong>Comunidade em movimento</strong><span>A caminhada reuniu diferentes idades em uma experiência de convivência e bem-estar.</span></figcaption></figure><figure class="longev-carousel__slide"><img alt="Foto 3 da Caminhada Espaço Saúde 26.3" src="assets/caminhada-extra-03.jpeg"/><figcaption class="longev-carousel__caption"><strong>Terceira caminhada do ano</strong><span>Um encontro especial nas redondezas do estúdio, com clima ainda mais próximo e exclusivo.</span></figcaption></figure><figure class="longev-carousel__slide"><img alt="Foto 4 da Caminhada Espaço Saúde 26.3" src="assets/caminhada-01.jpg"/><figcaption class="longev-carousel__caption"><strong>Concentração no estúdio</strong><span>A saída do próprio Espaço Saúde deixou a experiência mais integrada e acolhedora.</span></figcaption></figure><figure class="longev-carousel__slide"><img alt="Foto 5 da Caminhada Espaço Saúde 26.3" src="assets/caminhada-02.jpg"/><figcaption class="longev-carousel__caption"><strong>Participação crescente</strong><span>A terceira caminhada do ano reforçou a força da comunidade em torno do estúdio.</span></figcaption></figure><figure class="longev-carousel__slide"><img alt="Foto 6 da Caminhada Espaço Saúde 26.3" src="assets/caminhada-03.jpg"/><figcaption class="longev-carousel__caption"><strong>Equipe presente</strong><span>Profissionais e parceiros acompanharam o grupo ao longo de toda a manhã.</span></figcaption></figure><figure class="longev-carousel__slide"><img alt="Foto 7 da Caminhada Espaço Saúde 26.3" src="assets/caminhada-04.jpg"/><figcaption class="longev-carousel__caption"><strong>Movimento para todas as idades</strong><span>Famílias inteiras participaram desse encontro especial.</span></figcaption></figure><figure class="longev-carousel__slide"><img alt="Foto 8 da Caminhada Espaço Saúde 26.3" src="assets/caminhada-05.jpg"/><figcaption class="longev-carousel__caption"><strong>Clima acolhedor</strong><span>O percurso pelas redondezas aproximou ainda mais as pessoas e a proposta do Espaço Saúde.</span></figcaption></figure><figure class="longev-carousel__slide"><img alt="Foto 9 da Caminhada Espaço Saúde 26.3" src="assets/caminhada-07.jpg"/><figcaption class="longev-carousel__caption"><strong>Orientação em movimento</strong><span>Exercícios guiados e atenção aos participantes fizeram parte da experiência.</span></figcaption></figure><figure class="longev-carousel__slide"><img alt="Foto 10 da Caminhada Espaço Saúde 26.3" src="assets/caminhada-09.jpg"/><figcaption class="longev-carousel__caption"><strong>Cuidado ampliado</strong><span>Além da caminhada, o evento contou com escuta, acolhimento e práticas integrativas.</span></figcaption></figure><div aria-label="Controles do carrossel da caminhada" class="longev-carousel__controls">
+<button aria-label="Foto anterior" class="longev-carousel__btn" data-carousel-prev="" type="button">←</button>
+<button aria-label="Próxima foto" class="longev-carousel__btn" data-carousel-next="" type="button">→</button>
+</div>
+</div>
+<div aria-label="Selecionar foto da caminhada" class="longev-carousel__dots" role="tablist"><button aria-label="Foto 1" aria-selected="true" class="longev-carousel__dot is-active" role="tab" type="button"></button><button aria-label="Foto 2" aria-selected="false" class="longev-carousel__dot" role="tab" type="button"></button><button aria-label="Foto 3" aria-selected="false" class="longev-carousel__dot" role="tab" type="button"></button><button aria-label="Foto 4" aria-selected="false" class="longev-carousel__dot" role="tab" type="button"></button><button aria-label="Foto 5" aria-selected="false" class="longev-carousel__dot" role="tab" type="button"></button><button aria-label="Foto 6" aria-selected="false" class="longev-carousel__dot" role="tab" type="button"></button><button aria-label="Foto 7" aria-selected="false" class="longev-carousel__dot" role="tab" type="button"></button><button aria-label="Foto 8" aria-selected="false" class="longev-carousel__dot" role="tab" type="button"></button><button aria-label="Foto 9" aria-selected="false" class="longev-carousel__dot" role="tab" type="button"></button><button aria-label="Foto 10" aria-selected="false" class="longev-carousel__dot" role="tab" type="button"></button><span class="longev-carousel__count">01 / 10</span></div>
+</div>
+<div class="walk-feature__copy">
+<h3 class="font-serif text-2xl text-brand-dark mb-2">Caminhada Espaço Saúde 26.3</h3>
+<p class="walk-feature__meta">13 de setembro · Comunidade em movimento · Marília/SP</p>
+<div class="walk-feature__text editorial-justify">
+<p>No dia 13 de setembro, o Espaço Saúde realizou a 3ª Caminhada do ano em um formato especial: pela primeira vez, o encontro aconteceu nas redondezas do estúdio, tornando a experiência ainda mais próxima, acolhedora e exclusiva. Com saída do próprio Espaço Saúde, a manhã reuniu alunos, famílias, profissionais e convidados em um percurso pensado para fortalecer vínculos, estimular o movimento e mostrar que saúde também se constrói em comunidade. O resultado foi um encontro marcante, com clima leve, participação expressiva e a sensação de que cada detalhe aproximou ainda mais as pessoas da proposta do estúdio.</p>
+</div>
+</div>
+</article>
+</div>
+<div aria-labelledby="semana-parceiros-titulo" class="longevity-partners">
+<div class="longevity-partners__head">
+<div>
+<p class="longevity-partners__eyebrow">Quem tornou essa semana possível</p>
+<h3 class="longevity-partners__title" id="semana-parceiros-titulo">Apoiadores &amp; patrocinadores</h3>
+</div>
+<p class="longevity-partners__copy">Nosso agradecimento às marcas que estiveram ao lado do Espaço Saúde na Semana da Longevidade e contribuíram para tornar cada encontro ainda mais especial.</p>
+</div>
+<div class="longevity-partners__group">
+<h4 class="longevity-partners__group-title">Apoiadores</h4>
+<div class="longevity-partners__grid">
+<div class="longevity-partner-logo"><img alt="HELF Assessoria e Treinamentos" decoding="async" loading="lazy" src="assets/semana-parceiros/helf.png"/></div>
+<div class="longevity-partner-logo"><img alt="Podkagirotto" decoding="async" loading="lazy" src="assets/semana-parceiros/podkagirotto.png"/></div>
+<div class="longevity-partner-logo"><img alt="Piracanjuba Pro Force" decoding="async" loading="lazy" src="assets/semana-parceiros/piracanjuba-pro-force.png"/></div>
+<div class="longevity-partner-logo"><img alt="Cantina Mamma Mia" decoding="async" loading="lazy" src="assets/semana-parceiros/mamma-mia.png"/></div>
+<div class="longevity-partner-logo"><img alt="Restaurante Queijo Quente" decoding="async" loading="lazy" src="assets/semana-parceiros/queijo-quente.png"/></div>
+</div>
+</div>
+<div class="longevity-partners__group">
+<h4 class="longevity-partners__group-title">Patrocinadores Master</h4>
+<div class="longevity-partners__grid longevity-partners__grid--master">
+<div class="longevity-partner-logo"><img alt="CMD Centro Médico Diagnóstico" decoding="async" loading="lazy" src="assets/semana-parceiros/cmd.png"/></div>
+<div class="longevity-partner-logo"><img alt="Instituto Vida" decoding="async" loading="lazy" src="assets/semana-parceiros/instituto-vida.png"/></div>
+</div>
+</div>
+</div>
+</section>
+<!-- ARTIGOS EDITORIAIS -->
+<section aria-labelledby="artigos-titulo" class="articles-editorial" id="artigos">
+<div class="articles-editorial__head">
+<div>
+<p class="article-preview__eyebrow">Colunas &amp; Artigos</p>
+<h2 id="artigos-titulo">Ideias para cuidar melhor.</h2>
+</div>
+<p>Leia os destaques e abra cada artigo para acessar o conteúdo completo. Ao abrir um novo texto, o anterior retorna automaticamente ao modo resumido.</p>
+</div>
+<!-- Artigo Fernanda -->
+<article class="article-card" data-article-card="fernanda" id="artigo-fernanda">
+<div class="article-preview">
+<img alt="Fernanda Gimenes no Espaço Saúde" class="article-preview__image" src="assets/fernanda-artigo-atual.png"/>
+<div>
+<p class="article-preview__eyebrow">Tecnologia · Educação Física</p>
+<h3 class="article-preview__title">Tecnologia a serviço do movimento</h3>
+<p class="article-preview__subtitle">Ciência, inovação e olhar humano no Espaço Saúde</p>
+<p class="article-preview__author">Fernanda Gimenes · Fundadora e Responsável Técnica</p>
+<div class="article-preview__excerpt">
+<p>Falar em tecnologia na Educação Física é falar em inovação, ciência, dados e novas possibilidades.</p>
+<p>Mas, para o Espaço Saúde, tecnologia só tem valor quando está a serviço de um propósito maior: cuidar melhor das pessoas.</p>
+</div>
+<button aria-expanded="false" class="article-action" data-open-article="fernanda" type="button">Continuar lendo <span aria-hidden="true">↓</span></button>
+</div>
+</div>
+<div aria-hidden="true" class="article-reader">
+<aside class="article-reader__media">
+<div class="article-reader__sticky">
+<img alt="Fernanda Gimenes no Espaço Saúde" class="article-reader__photo" src="assets/fernanda-artigo-atual.png"/>
+<p class="article-reader__photo-caption">Fernanda Gimenes · Fundadora e Responsável Técnica · Espaço Saúde</p>
+</div>
+</aside>
+<div class="article-reader__content">
+<p class="article-reader__eyebrow">Tecnologia · Educação Física</p>
+<h3 class="article-reader__title">Tecnologia a serviço do movimento</h3>
+<p class="article-reader__subtitle">Ciência, inovação e olhar humano no Espaço Saúde</p>
+<p class="article-reader__author">Fernanda Gimenes</p>
+<div class="article-reader__text">
+<p>Falar em tecnologia na Educação Física é falar em inovação, ciência, dados e novas possibilidades.</p>
+<p>Mas, para o Espaço Saúde, tecnologia só tem valor quando está a serviço de um propósito maior: cuidar melhor das pessoas.</p>
+<p>Ao longo da nossa trajetória, fomos incorporando ferramentas que ajudam a avaliar, acompanhar e compreender melhor cada aluno. Hoje, esse caminho também se amplia com novas tecnologias, inteligência artificial e recursos que tornam a prática profissional cada vez mais estratégica.</p>
+<blockquote class="article-reader__quote">“A tecnologia não substitui o professor. Ela amplia o olhar do professor.”</blockquote>
+<p>É o profissional que interpreta as informações, observa as mudanças, interage, orienta e acompanha de perto. É ele quem transforma dados em decisões e conhecimento em prática.</p>
+<p>Porque cuidar não é apenas saber o resultado de uma avaliação. É perceber se o aluno está evoluindo, se precisa de um novo estímulo, se está mais seguro, mais confiante e mais autônomo para realizar aquilo que faz parte da sua vida.</p>
+<h4>Um polo de tecnologia na Educação Física</h4>
+<p>É dentro dessa visão que queremos fortalecer o Espaço Saúde como um polo de tecnologia aplicada à Educação Física.</p>
+<p>Um ambiente de conexão entre ciência, inovação, tecnologia e prática profissional, onde novas ferramentas possam ser conhecidas, testadas, aplicadas e compartilhadas com responsabilidade e fundamento científico.</p>
+<p>Mais do que acompanhar as novidades, queremos compreender o que realmente gera valor para o profissional e, principalmente, para quem está sendo atendido.</p>
+<p>Porque inovação, para nós, não significa substituir o contato humano pela tecnologia. Significa utilizar tudo o que a tecnologia oferece para ampliar o cuidado, qualificar o atendimento e gerar melhores experiências e resultados.</p>
+<p>E esse é o futuro que estamos construindo no Espaço Saúde: alta tecnologia, ciência e inovação, sem perder o acolhimento, a conexão, a afetividade e o olhar humano.</p>
+<p>Porque, no final, a tecnologia é a ferramenta.</p>
+<p>O propósito continua sendo cuidar de pessoas através do movimento.</p>
+<div class="article-signature">
+<strong>Fernanda Gimenes</strong>
+                                Fundadora e Responsável Técnica<br/>Espaço Saúde
+                            </div>
+<button class="article-action article-action--secondary article-action--next" data-close-article="fernanda" type="button">Fechar artigo <span aria-hidden="true">↑</span></button>
+</div>
+</div>
+</div>
+</article>
+<!-- Artigo Mauro -->
+<article class="article-card" data-article-card="mauro" id="artigo-mauro">
+<div class="article-preview">
+<img alt="Prof. Dr. Mauro Guiselini" class="article-preview__image article-preview__image--mauro" src="assets/mauro-artigo.jpg"/>
+<div>
+<p class="article-preview__eyebrow">LONGEV · Avaliação Multifuncional</p>
+<h3 class="article-preview__title">Importância da Avaliação Multifuncional no Programa LONGEV</h3>
+<p class="article-preview__author">Prof. Dr. Mauro Guiselini</p>
+<div class="article-preview__excerpt">
+<p>Os Profissionais da Área da Saúde, Médicos, Nutricionistas, Fisioterapeutas e Psicólogos, para prescrição de tratamento, que inclui procedimentos, medicamentos, exames clínicos, têm como conduta realizar o diagnóstico do paciente.</p>
+<p>O diagnóstico é fundamental, imprescindível, para tornar o treinamento o mais eficaz.</p>
+</div>
+<button aria-expanded="false" class="article-action" data-open-article="mauro" type="button">Continuar lendo <span aria-hidden="true">↓</span></button>
+</div>
+</div>
+<div aria-hidden="true" class="article-reader">
+<aside class="article-reader__media">
+<div class="article-reader__sticky">
+<img alt="Prof. Dr. Mauro Guiselini" class="article-reader__photo" src="assets/mauro-artigo.jpg"/>
+<p class="article-reader__photo-caption">Prof. Dr. Mauro Guiselini · Especialista em longevidade saudável</p>
+</div>
+</aside>
+<div class="article-reader__content">
+<p class="article-reader__eyebrow">LONGEV · Avaliação Multifuncional</p>
+<h3 class="article-reader__title">Importância da Avaliação Multifuncional no Programa LONGEV</h3>
+<p class="article-reader__author">Prof. Dr. Mauro Guiselini</p>
+<div class="article-reader__text">
+<h4>Atenção para a Realidade!</h4>
+<p>Os Profissionais da Área da Saúde, Médicos, Nutricionistas, Fisioterapeutas e Psicólogos, para prescrição de tratamento, que inclui procedimentos, medicamentos, exames clínicos, têm como conduta realizar o diagnóstico do paciente. Nele estão incluídos a anamnese, exames laboratoriais e de imagem, que são realizados para tornar o tratamento o mais eficaz; não é possível prescrevê-lo sem informações baseadas em evidências científicas e de acordo com a “queixa do cliente/paciente”.</p>
+<p>No entanto, temos uma realidade um tanto quanto inadequada, muito profissionais de Educação Física, que também fazem parte da área da saúde, academias, estúdios, entre outros locais com objetivos similares, para a prescrição do treinamento, a grande maioria o faz considerando somente os objetivos pelos quais os alunos/clientes estão iniciando a prática do exercício físico.</p>
+<p>O diagnóstico é fundamental, imprescindível, para tornar o treinamento o mais eficaz, deve incluir a anamnese (com múltiplas informações sobre o aluno/cliente), as metas/objetivos pelos quais está iniciando ou reiniciando o treinamento, a aplicação da Avaliação Multifuncional ( que vai identificar as suas necessidades e possíveis déficits de movimento), a interpretação dos resultados e classificação do nível de capacidade funcional, o planejamento do programa de treinamento e, por fim, a elaboração das sessões de treinamento, incluindo a seleção de exercício e método de treinamento</p>
+<p>O sucesso de um Programa, em especial, com foco na Longevidade Saudável, deve compatibilizar as Metas/Objetivos (identificados na anamnese) com as Necessidades (identificadas na Avaliação Multifuncional) e, a partir dessas informações elaborar um programa de treinamento com excelência no atendimento, com acolhimento, conectividade, controle e alegria, com estratégias de ensino que consigam concretizar as transformações desejadas pelos alunos/clientes.</p>
+<h4>A Realidade do Estudio Funcional Espaço Saúde</h4>
+<p>O diagnóstico é uma etapa essencial para os alunos que participam do Programa LONGEV, pois permite conhecer melhor o estado de saúde de cada participante, o nível de desenvolvimento de determinadas capacidades biomotoras e garantir que as atividades propostas sejam seguras e eficazes. Por meio dela, é possível identificar limitações e necessidades individuais relacionadas ao nível de desenvolvimento da capacidade funcional e respectivas capacidade biomotoras</p>
+<p>Especificamente, a Avaliação MultiFuncional ajuda a definir metas/objetivos realistas, facilitando a personalização do treino tendo em vista o conhecimento da sua real capacidade funcional e possíveis déficits de movimento. Dessa forma, cada aluno/cliente realiza os exercícios no nível adequado da sua capacidade funcional, o que contribui para evitar desconfortos e reduzir o risco de lesões e quedas. Outro ponto importante é que a Avaliação Multifuncional também permite acompanhar a sua evolução ao longo do tempo. Com reavaliações periódicas, o programa consegue verificar melhorias, ajustar a intensidade e adaptar as atividades conforme o progresso ou dificuldades encontradas. Assim, o aluno/cliente percebe resultados, mantém a motivação e melhora sua autonomia para as atividades do dia a dia, contribuindo para a funcionalidade.</p>
+<p>Portanto, a Avaliação Multifuncional é fundamental para que o Programa LONGEV ofereça cuidado integral, promove segurança durante as práticas e contribui para uma longevidade mais saudável e com melhor qualidade de vida, ajudando, de forma eficaz, compatibilizar os objetivos com as necessidades identificadas Por meio da sua aplicação. Um aspecto importante é ajudar o aluno/cliente a conhecer a sua real capacidade funcional mostrando, por meio de resultados práticos, o seu nível de desenvolvimento funcional, contribuindo para a melhorar a consciência da importância da prática regular do exercício físico.</p>
+<p>É, sem dúvida, uma importante estratégia para valorizar o Profissional de Educação Física do Estudio, como um centro de promoção da saúde e bem-estar.</p>
+<h4>Para saber mais da nossa Avaliação Multifuncional</h4>
+<p>A avaliação da capacidade funcional dos alunos/clientes que participam do Programa LONGEV, é essencial para identificar, entre outros indicadores clínicos, o nível de desenvolvimento das capacidades biomotoras relacionadas com a autonomia e a independência deles nas atividades cotidianas, laborais e de lazer (como, por exemplo, tomar banho, se vestir, alimentar-se, caminhar e realizar tarefas domésticas). Permite identificar as necessidades específicas para ajudá-los a terem mais autonomia, independência e prescrever exercícios adequados a concretização dos objetivos específicos do Programa.</p>
+<p>São utilizados os seguintes Protocolos: Short Performance Physical Test (SPPT), Senior Fitness Test, Teste Unipodal, Teste de Força de Preensão Manual, aplicados pelos Profissionais de Educação Física do Estudio Espaço Saúde Funcional, gravados, gravados para análise e interpretação dos resultados e compartilhados com os alunos/clientes.</p>
+<h4>A Avaliação Multifuncional LONGEV é importante por várias razões:</h4>
+<figure class="article-reader__figure">
+<img alt="Infográfico sobre os benefícios e objetivos da Avaliação Multifuncional LONGEV" src="assets/mauro-avaliacao-multifuncional.jpg"/>
+<figcaption>Infográfico da Avaliação Multifuncional LONGEV fornecido para esta edição.</figcaption>
+</figure>
+<h4>1. Prevenção de Dependência:</h4>
+<p>A Avaliação Multifuncional, realizada no início do treinamento, permite identificar possíveis déficits neuromotores ou alterações de indicadores clínicos (glicemia, hipertensão) que os alunos/clientes possam estar enfrentando, o que ajuda a evitar a perda de autonomia e promove intervenções preventivas. A Avaliação fortalece a segurança e ajudam a identificar fatores que aumentam o risco durante atividades, como: pressão arterial descontrolada, tonturas, problemas articulares, desequilíbrio. Resultado: prática mais segura com menor chances de lesões.</p>
+<h4>2. Promoção da Qualidade de Vida:</h4>
+<p>Ao identificar limitações funcionais, é possível ajudar o aluno/cliente adulto/idoso se adaptar as demandas do ambiente, ajustar atividades e promover o desenvolvimento da capacidade funcional e respectivas capacidades biomotoras tais como a resistência de força muscular, potência, a endurance aeróbia/anaeróbia, mobilidade, estabilidade, coordenação motora e consciência corporal, contribuindo para uma vida mais ativa e independente.</p>
+<h4>3. Planejamento de Cuidados e Treinamento Personalizado:</h4>
+<p>Com base nos resultados da avaliação, os profissionais de Educação Física do Programa podem elaborar programas de treinamento específicos para atender às necessidades do aluno/cliente, promovendo maior conforto e segurança. Permite planejar atividades personalizadas. Com a avaliação, o programa consegue definir objetivos realistas, como:</p>
+<ul class="article-reader__list">
+<li>melhorar a estabilidade/equilíbrio</li>
+<li>melhorar a mobilidade/flexibilidade</li>
+<li>aumentar força muscular</li>
+<li>manter autonomia nas atividades diárias</li>
+</ul>
+<p>Garante que cada idoso faça um treino no nível certo, respeitando seu corpo.</p>
+<h4>4. Prevenção de Quedas e Acidentes:</h4>
+<p>Os testes avaliam o nível da capacidade funcional, incluindo as capacidades biomotoras estabilidade/equilíbrio, velocidade, agilidade, força e a coordenação do aluno/cliente, detecta limitações, sinais de fragilidade, ajudando a prevenir quedas, que são uma das principais causas de hospitalização e complicações graves na terceira idade. Ajuda a prevenir complicações, evitando exercícios inadequados.</p>
+<h4>5. Melhora da Saúde Mental e Emocional:</h4>
+<p>Ao manter ou recuperar a capacidade de realizar tarefas diárias, os alunos/clientes se sentem mais confiantes e valorizados, reduzindo o risco de depressão e sentimentos de inutilidade.</p>
+<h4>6. Monitoramento, Controle e Correção dos “Déficits de Movimento”:</h4>
+<p>Identificar possíveis déficits de movimento permite a correção de assimetrias decorrentes de encurtamento e/ou enfraquecimento muscular e da diminuição da consciência corporal, que provocam alterações na execução das habilidades motoras básicas. Acompanha a evolução e mede resultados. As reavaliações mostram se houve melhora na capacidade funcional. Isso melhora a motivação e reforça o valor do programa</p>
+<h4>7. Monitoramento e Controle da Evolução de Doenças:</h4>
+<p>Em casos de doenças degenerativas, como Alzheimer e Parkinson, a avaliação multifuncional permite monitorar o avanço da doença e ajustar os cuidados conforme as mudanças na capacidade funcional do idoso.</p>
+<h4>Considerações</h4>
+<p>Portanto, avaliar a capacidade funcional dos alunos clientes adultos/idosos contribui diretamente para a manutenção de sua autonomia, independência, segurança e qualidade de vida, além de auxiliar no planejamento de intervenções adequadas e na prevenção de complicações de saúde.</p>
+<p>Importante salientar que a Avaliação Multifuncional não tem como objetivo primário o diagnóstico de disfunções fisiológicas dos sistemas cardiopulmonar, neuromuscular, endócrino, renal), seu principal objetivo é identificar possíveis déficits de movimento decorrentes das alterações das capacidades biomotoras. A avaliação clínica das disfunções é de competência de profissionais da área da saúde especializados para tal finalidade (médicos, nutricionistas, psicólogos e fisioterapeutas).</p>
+<p>Portanto, o planejamento do Programa Longevidade Saudável deve considerar as metas/objetivos dos alunos ingressantes, relatadas na anamnese, as necessidades decorrentes dos resultados obtidos na Avaliação Multifuncional e, eventualmente objetivos específicos solicitados pelos familiares ou demais profissionais da área da saúde que, por sua vez, sejam de competência dos Profissionais de Educação Física responsáveis pela condução do programa. Disfunções específicas devem ser tratadas por Profissionais Especializados saindo, portanto, da responsabilidade do Programa Longevidade Saudável.</p>
+<button class="article-action article-action--secondary article-action--next" data-close-article="mauro" type="button">Fechar artigo <span aria-hidden="true">↑</span></button>
+</div>
+</div>
+</div>
+</article>
+<!-- Instituto Vida — Outubro Rosa + Novembro Azul -->
+<article class="article-card vida-feature" id="artigo-vida">
+<div class="vida-feature__intro">
+<img alt="Outubro Rosa e Novembro Azul — prevenção, saúde e longevidade" class="vida-feature__cover" src="assets/instituto-vida-outubro-novembro.jpg"/>
+<div>
+<img alt="Instituto Vida" class="vida-feature__brand" src="assets/logo-instituto-vida.png"/>
+<p class="vida-feature__eyebrow">Saúde integral · Instituto Vida</p>
+<h3 class="vida-feature__title">Mais do que prevenção</h3>
+<p class="vida-feature__lead">O cuidado preventivo acompanha mulheres e homens em diferentes fases da vida. Nesta edição, o Instituto Vida apresenta dois olhares complementares sobre longevidade: Outubro Rosa, dedicado à saúde feminina, e Novembro Azul, voltado à saúde masculina.</p>
+</div>
+</div>
+<div class="vida-months" data-vida-months="">
+<section aria-labelledby="titulo-outubro-rosa" class="vida-month-card vida-month-card--rosa" id="vida-outubro-preview">
+<div class="vida-month-preview">
+<span class="vida-month__tag">Outubro · Saúde feminina</span>
+<h4 class="vida-month__title" id="titulo-outubro-rosa">Outubro Rosa</h4>
+<p class="vida-month__subtitle">Mais do que Prevenção: O Cuidado com a Saúde Feminina como Passaporte para a Longevidade</p>
+<p class="vida-month-preview__excerpt">O mês de outubro veste-se de rosa para nos lembrar de um compromisso fundamental: o cuidado contínuo com a saúde da mulher.</p>
+<button aria-expanded="false" class="article-action vida-read-btn" data-open-vida="outubro" type="button">Leia sobre Outubro Rosa <span aria-hidden="true">↓</span></button>
+</div>
+</section>
+<section aria-labelledby="titulo-novembro-azul" class="vida-month-card vida-month-card--azul" id="vida-novembro-preview">
+<div class="vida-month-preview">
+<span class="vida-month__tag">Novembro · Saúde masculina</span>
+<h4 class="vida-month__title" id="titulo-novembro-azul">Novembro Azul</h4>
+<p class="vida-month__subtitle">A Saúde Masculina em Foco: Quebrando Tabus para Construir um Futuro Longevo e Saudável</p>
+<p class="vida-month-preview__excerpt">Novembro Azul chama a atenção para a saúde do homem e para a importância de transformar a prevenção em parte da rotina.</p>
+<button aria-expanded="false" class="article-action vida-read-btn" data-open-vida="novembro" type="button">Leia sobre Novembro Azul <span aria-hidden="true">↓</span></button>
+</div>
+</section>
+</div>
+<section aria-hidden="true" class="vida-expanded" data-vida-expanded="outubro" hidden="">
+<div class="vida-reader vida-reader--rosa">
+<div class="vida-reader__sticky">
+<img alt="Campanha Outubro Rosa e Novembro Azul do Instituto Vida" class="vida-reader__photo" src="assets/instituto-vida-outubro-novembro.jpg"/>
+<p class="vida-reader__caption">Outubro Rosa · prevenção, saúde, vida e longevidade.</p>
+</div>
+<div class="vida-reader__content">
+<p class="vida-reader__eyebrow">Saúde feminina · Instituto Vida</p>
+<h4 class="vida-reader__title">Outubro Rosa</h4>
+<p class="vida-reader__subtitle">Mais do que Prevenção: O Cuidado com a Saúde Feminina como Passaporte para a Longevidade</p>
+<div aria-label="Alternar artigos do Instituto Vida" class="vida-reader__switch">
+<button class="vida-switch-btn" data-switch-vida="novembro" type="button">Ler Novembro Azul <span aria-hidden="true">→</span></button>
+</div>
+<div class="vida-reader__text">
+<p>O mês de outubro veste-se de rosa para nos lembrar de um compromisso fundamental: o cuidado contínuo com a saúde da mulher. Historicamente associado à conscientização sobre o câncer de mama e de colo do útero, o movimento Outubro Rosa transcende a simples realização de exames preventivos. Ele representa uma reflexão profunda sobre como as escolhas e os diagnósticos precoces efetuados hoje moldam diretamente os anos — e a qualidade — do nosso futuro.</p>
+<p>Falar de prevenção é, em sua essência, falar de tempo. O câncer de mama, quando diagnosticado em suas fases iniciais, apresenta chances de cura que superam os 90%. A mamografia, o ultrassom das mamas e as consultas ginecológicas de rotina deixam de ser apenas compromissos na agenda para se tornarem instrumentos concretos de preservação da vida. Diagnosticar antecipadamente significa ter acesso a tratamentos menos invasivos, com recuperação mais rápida e menor impacto na rotina diária.</p>
+<p>No entanto, a verdadeira virada de chave para a longevidade feminina reside em enxergar a saúde de forma integral. A prevenção não começa na sala de exames, mas nos hábitos diários. Uma alimentação equilibrada, a prática regular de atividades físicas, a gestão do estresse e o sono reparador formam a base sobre a qual se constrói um envelhecimento ativo, saudável e autônomo. Cuidar de si mesma é um ato contínuo de responsabilidade e amor-próprio.</p>
+<p>Com o avanço da medicina preventiva, viver mais deixou de ser o único objetivo; o foco atual é viver bem, com vitalidade e independência em todas as etapas da vida. Prevenir-se durante o Outubro Rosa é garantir que os próximos capítulos da sua história sejam escritos com saúde, disposição e bem-estar.</p>
+<p>Neste mês, faça do autoatendimento e da rotina médica prioridades inegociáveis. Agende seus exames, converse com sua médica ou médico e incentive as mulheres ao seu redor a fazerem o mesmo. A sua longevidade começa com as atitudes que você toma hoje.</p>
+<p class="vida-reader__closing">O Instituto Vida apoia essa causa oferecendo exames laboratoriais e diagnósticos de alta precisão para garantir a segurança e o cuidado que a sua saúde merece em cada etapa da prevenção.</p>
+<button class="article-action article-action--secondary vida-close-btn" data-close-vida="outubro" type="button">Fechar artigo <span aria-hidden="true">↑</span></button>
+</div>
+</div>
+</div>
+</section>
+<section aria-hidden="true" class="vida-expanded" data-vida-expanded="novembro" hidden="">
+<div class="vida-reader vida-reader--azul">
+<div class="vida-reader__sticky">
+<img alt="Campanha Outubro Rosa e Novembro Azul do Instituto Vida" class="vida-reader__photo" src="assets/instituto-vida-outubro-novembro.jpg"/>
+<p class="vida-reader__caption">Novembro Azul · consciência, prevenção, saúde e qualidade de vida.</p>
+</div>
+<div class="vida-reader__content">
+<p class="vida-reader__eyebrow">Saúde masculina · Instituto Vida</p>
+<h4 class="vida-reader__title">Novembro Azul</h4>
+<p class="vida-reader__subtitle">A Saúde Masculina em Foco: Quebrando Tabus para Construir um Futuro Longevo e Saudável</p>
+<div aria-label="Alternar artigos do Instituto Vida" class="vida-reader__switch">
+<button class="vida-switch-btn" data-switch-vida="outubro" type="button"><span aria-hidden="true">←</span> Ler Outubro Rosa</button>
+</div>
+<div class="vida-reader__text">
+<p>À medida que o ano avança, o movimento Novembro Azul assume o protagonismo para chamar a atenção sobre a saúde do homem. Tradicionalmente focado na conscientização e no combate ao câncer de próstata, o movimento carrega uma mensagem ainda maior: a necessidade urgente de desmistificar o cuidado médico masculino e incentivar a prevenção como pilar central de uma vida longa e plena.</p>
+<p>Historicamente, o público masculino tende a procurar assistência médica apenas quando apresenta sintomas aparentes ou dores intensas. Essa postura atrasa diagnósticos decisivos. O câncer de próstata, por exemplo, costuma ser silencioso em suas fases iniciais. Exames como o PSA (dosagem sanguínea) e o exame de toque retal são simples, rápidos e fundamentais para a detecção precoce — momento em que as chances de cura chegam a 90%. Vencer o preconceito e a desinformação é o primeiro e mais importante passo para salvar vidas.</p>
+<p>Contudo, o impacto do Novembro Azul vai além da urologia. Cuidar da saúde masculina implica olhar para o corpo como um todo: monitorar a pressão arterial, acompanhar os níveis de glicemia e colesterol, e cuidar da saúde cardiovascular e mental. Estatísticas mostram que homens que mantêm acompanhamento médico regular e adotam rotinas saudáveis vivem mais e com melhor qualidade de vida, reduzindo drasticamente os riscos de eventos graves como infartos e acidentes vasculares cerebrais.</p>
+<p>A longevidade não é fruto do acaso; ela é construída diariamente através do cultivo de bons hábitos, da prática de exercícios físicos e do acompanhamento preventivo regular. Estar presente na vida da família, acompanhar o crescimento dos filhos e netos e desfrutar das conquistas com vitalidade exige que a saúde seja tratada como prioridade ao longo de todo o ano.</p>
+<p>Novembro é o momento ideal para mudar de atitude. Cuide de você, supere os estigmas e faça da prevenção a sua maior aliada. Agende suas consultas e exames de rotina: investir na sua saúde hoje é garantir a sua presença nos melhores momentos do amanhã.</p>
+<p class="vida-reader__closing">O Instituto Vida junta-se a essa campanha disponibilizando exames laboratoriais essenciais para o acompanhamento da saúde do homem, reforçando o compromisso com a prevenção e o diagnóstico precoce.</p>
+<button class="article-action article-action--secondary vida-close-btn" data-close-vida="novembro" type="button">Fechar artigo <span aria-hidden="true">↑</span></button>
+</div>
+</div>
+</div>
+</section>
+</article>
+</section>
+<!-- EVENTOS DE DEZEMBRO (FEIRA E CAMINHADA) -->
+<section aria-labelledby="feira-titulo" class="fair-section" id="feira">
+<div class="fair-grid">
+<div class="fair-left-column">
+<figure class="fair-visual">
+<img alt="Feira Espaço Saúde em 12 de dezembro de 2026, das 7h às 12h30, na Rua Sete de Setembro, 796, em Marília" src="assets/feira-espaco-saude.png"/>
+<div aria-label="Informações principais da feira" class="fair-facts">
+<div class="fair-fact"><strong>12 de dezembro</strong><span>Sábado · 7h às 12h30</span></div>
+<div class="fair-fact"><strong>Rua Sete de Setembro, 796</strong><span>Marília · SP</span></div>
+<div class="fair-fact"><strong>Entrada gratuita</strong><span>Evento aberto ao público</span></div>
+<div class="fair-fact"><strong>Para toda a família</strong><span>Crianças · adultos · idosos</span></div>
+</div>
+</figure>
+<div aria-label="Atrações da Feira Espaço Saúde" class="fair-attractions">
+<div class="fair-attraction"><b>Avaliações gratuitas</b><span>Bioimpedância, pressão arterial e avaliação física.</span></div>
+<div class="fair-attraction"><b>Caminhada 26.4</b><span>A 4ª edição da Caminhada Espaço Saúde abre a programação.</span></div>
+<div class="fair-attraction"><b>Saúde e bem-estar</b><span>Profissionais, serviços, prevenção e longevidade em contato com o público.</span></div>
+<div class="fair-attraction"><b>Comida e comércio local</b><span>Food truck, feira orgânica, café, artesanato, bolsas e empreendedores de Marília.</span></div>
+<div class="fair-attraction"><b>Espaço kids</b><span>Brinquedos e circuito de futebol para as crianças.</span></div>
+<div class="fair-attraction"><b>Passaporte Saúde</b><span>Visite os stands, complete o percurso e participe do sorteio final.</span></div>
+</div>
+</div>
+<div class="fair-copy">
+<p class="fair-kicker">12 de dezembro · Entrada gratuita</p>
+<h2 class="fair-title" id="feira-titulo">Uma manhã para viver a saúde de perto.</h2>
+<p class="fair-lead">No sábado, 12 de dezembro, o Espaço Saúde abre as portas para uma manhã diferente: um encontro pensado para quem quer cuidar da saúde, conhecer novos serviços, experimentar atividades e compartilhar bons momentos em família.</p>
+<div class="fair-body">
+<p>Das 7h às 12h30, a Feira Espaço Saúde reúne avaliações gratuitas, profissionais de saúde, prevenção e longevidade, alimentação, comércio local, atividades para crianças e experiências para todas as idades. A proposta é simples: aproximar a comunidade de informações, pessoas e serviços que podem fazer diferença na rotina — em um ambiente leve, acessível e aberto ao público.</p>
+<p>Ao longo da manhã, o público poderá circular pelos stands, conhecer profissionais e serviços, participar de atividades abertas, aproveitar o espaço kids e descobrir iniciativas de saúde, bem-estar e comércio local. É uma oportunidade para viver o Espaço Saúde de um jeito diferente, com informação, convivência e experiências para todas as idades.</p>
+</div>
+<div class="fair-exhibitor">
+<p class="fair-exhibitor__label">Para profissionais, marcas e negócios locais</p>
+<h3>Quer fazer parte da feira como expositor?</h3>
+<p>Se você tem um produto, serviço ou negócio que conversa com saúde, bem-estar, alimentação, qualidade de vida ou com a comunidade de Marília, a Feira Espaço Saúde também pode ser uma vitrine para o seu trabalho. O expositor recebe estrutura padronizada, participa do Passaporte Saúde, entra na divulgação do evento e tem contato direto com o público ao longo da manhã.</p>
+<div class="fair-exhibitor__meta">
+<span>Valores a negociar com a organização</span>
+<span>Confirmação até 31/10</span>
+<span>Vagas limitadas</span>
+<span>Passaporte Saúde</span>
+</div>
+<div class="fair-cta-row">
+<a class="fair-btn fair-btn--primary" href="https://wa.me/5514998112025?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20como%20participar%20da%20Feira%20Espa%C3%A7o%20Sa%C3%BAde%20como%20expositor." rel="noopener" target="_blank">Quero ser expositor · WhatsApp</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section aria-labelledby="caminhada-dez-titulo" class="walk-december" id="caminhada">
+<div class="walk-december__grid">
+<figure class="walk-december__visual">
+<img alt="Caminhada Espaço Saúde 26.4 — 12 de dezembro, saída às 8h, inscrição solidária com 1 item de higiene pessoal para a Fundação Mansão Ismael" src="assets/caminhada-26-4-solidaria.png"/>
+</figure>
+<div class="walk-december__content">
+<div class="walk-december__box">
+<span class="walk-december__eyebrow">Feira Espaço Saúde · 12 de dezembro</span>
+<h2 class="walk-december__title" id="caminhada-dez-titulo">Caminhada 26.4</h2>
+<p class="walk-december__subtitle">A quarta caminhada do ano — e a promessa de ser a maior de todas.</p>
+<div class="walk-december__text">
+<p>No dia 12 de dezembro, o Espaço Saúde encerra 2026 em movimento com a quarta Caminhada Espaço Saúde do ano. A edição 26.4 chega com uma expectativa especial: depois de três encontros que aproximaram alunos, famílias, profissionais e a comunidade, queremos fazer desta a maior caminhada que já realizamos.</p>
+<p>Para nós, é um grande privilégio ver essa iniciativa crescer a cada edição. Mais do que percorrer um trajeto, a caminhada se tornou um encontro de pessoas que acreditam que saúde também se constrói com convivência, alegria, movimento e participação.</p>
+<p>Desta vez, a experiência será ainda maior: a Caminhada 26.4 acontecerá junto com a Feira Espaço Saúde. A saída será às 8h e, para participar, cada inscrito fará a entrega solidária de 1 item de higiene pessoal para a Fundação Mansão Ismael. Na sequência, a manhã continua com saúde, bem-estar, serviços, experiências, alimentação, comércio local e atividades para toda a família.</p>
+<p>E este não é um ponto final. Em 2027 teremos novas caminhadas, novos encontros e mais oportunidades para colocar Marília em movimento. A 26.4 é o nosso convite para fechar este ciclo com a gente e celebrar tudo o que construímos juntos ao longo do ano.</p>
+</div>
+<div aria-label="Informações da Caminhada 26.4" class="walk-december__facts">
+<span>12 de dezembro de 2026</span>
+<span>Saída às 8h</span>
+<span>Rua Sete de Setembro, 796</span>
+<span>Inscrição solidária</span>
+<span>1 item de higiene pessoal</span>
+<span>Para toda a família</span>
+</div>
+<div class="walk-december__donation">
+<p><strong>Inscrição solidária para a Fundação Mansão Ismael:</strong> a participação na caminhada será confirmada com a entrega de 1 item de higiene pessoal.</p>
+<p class="walk-december__donation-list"><strong>Itens sugeridos:</strong></p>
+<ul class="walk-december__donation-items">
+<li>Lenço umedecido</li>
+<li>Desodorante</li>
+<li>Hidratante</li>
+</ul>
+</div>
+<a class="walk-december__btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfTS16xUtI1QqgpCFrTaZcPsly_OYdlSOrThtoq2dg6vXbTNw/viewform?usp=publish-editor" rel="noopener" target="_blank">Faça sua inscrição solidária ↗</a>
+</div>
+</div>
+</div>
+</section>
+<section aria-labelledby="servicos-revista-titulo" class="studio-services" id="no-estudio">
+<div class="studio-services__inner">
+<div class="studio-services__head">
+<div>
+<p class="studio-services__eyebrow">Espaço Saúde · possibilidades de cuidado</p>
+<h2 class="studio-services__title" id="servicos-revista-titulo">Tudo que você encontra no estúdio</h2>
+</div>
+<p class="studio-services__intro">Treinamento, Pilates, terapias, cuidados corporais e estética em um mesmo espaço. Clique em uma opção para conhecer a proposta e, se fizer sentido para você, fale diretamente com a equipe para agendar.</p>
+</div>
+<div aria-label="Serviços disponíveis no Espaço Saúde" class="studio-services__buttons">
+<button aria-expanded="false" class="studio-service-btn" data-service-open="treino-funcional" type="button">Treino Funcional</button>
+<button aria-expanded="false" class="studio-service-btn" data-service-open="personal-trainer" type="button">Personal Trainer</button>
+<button aria-expanded="false" class="studio-service-btn" data-service-open="musculacao-circuitada" type="button">Musculação Circuitada</button>
+<button aria-expanded="false" class="studio-service-btn" data-service-open="pilates" type="button">Pilates</button>
+<button aria-expanded="false" class="studio-service-btn" data-service-open="liberacao-miofascial" type="button">Liberação Miofascial</button>
+<button aria-expanded="false" class="studio-service-btn" data-service-open="terapias-integrativas" type="button">Terapias Integrativas</button>
+<button aria-expanded="false" class="studio-service-btn" data-service-open="massoterapia" type="button">Massoterapia</button>
+<button aria-expanded="false" class="studio-service-btn" data-service-open="reflexologia" type="button">Reflexologia</button>
+<button aria-expanded="false" class="studio-service-btn" data-service-open="naturopatia" type="button">Naturopatia</button>
+<button aria-expanded="false" class="studio-service-btn" data-service-open="quiropraxia" type="button">Quiropraxia</button>
+<button aria-expanded="false" class="studio-service-btn" data-service-open="acupuntura" type="button">Acupuntura</button>
+<button aria-expanded="false" class="studio-service-btn" data-service-open="estetica" type="button">Estética</button>
+<button aria-expanded="false" class="studio-service-btn" data-service-open="podologia" type="button">Podologia</button>
+</div>
+<div aria-live="polite" class="studio-service-panels">
+<article class="studio-service-panel" data-service-panel="" hidden="" id="service-treino-funcional">
+<div>
+<h3>Treino Funcional</h3>
+<p>Movimentos do dia a dia trabalhados de forma segura e progressiva para desenvolver força, coordenação, equilíbrio, estabilidade e mais segurança no próprio corpo.</p>
+</div>
+<a class="studio-service-wa" href="https://wa.me/5514998112025?text=Ol%C3%A1%21%20Vi%20a%20Revista%20Espa%C3%A7o%20Sa%C3%BAde%20e%20gostaria%20de%20agendar%20Treino%20Funcional." rel="noopener" target="_blank">Agendar · WhatsApp 14 99811-2025</a>
+</article>
+<article class="studio-service-panel" data-service-panel="" hidden="" id="service-personal-trainer">
+<div>
+<h3>Personal Trainer</h3>
+<p>Acompanhamento individual e exclusivo, com planejamento de treino de acordo com seus objetivos, limitações e evolução, além de correção técnica e orientação próxima.</p>
+</div>
+<a class="studio-service-wa" href="https://wa.me/5514998112025?text=Ol%C3%A1%21%20Vi%20a%20Revista%20Espa%C3%A7o%20Sa%C3%BAde%20e%20gostaria%20de%20agendar%20Personal%20Trainer." rel="noopener" target="_blank">Agendar · WhatsApp 14 99811-2025</a>
+</article>
+<article class="studio-service-panel" data-service-panel="" hidden="" id="service-musculacao-circuitada">
+<div>
+<h3>Musculação Circuitada</h3>
+<p>Treino de força em circuito que trabalha diferentes grupos musculares em sequência, combinando eficiência, força funcional e condicionamento em uma proposta personalizada.</p>
+</div>
+<a class="studio-service-wa" href="https://wa.me/5514998112025?text=Ol%C3%A1%21%20Vi%20a%20Revista%20Espa%C3%A7o%20Sa%C3%BAde%20e%20gostaria%20de%20agendar%20Muscula%C3%A7%C3%A3o%20Circuitada." rel="noopener" target="_blank">Agendar · WhatsApp 14 99811-2025</a>
+</article>
+<article class="studio-service-panel" data-service-panel="" hidden="" id="service-pilates">
+<div>
+<h3>Pilates</h3>
+<p>Em grupo ou individual com aparelhos, trabalha força, flexibilidade, equilíbrio, controle corporal, postura e mobilidade com movimentos precisos e progressivos.</p>
+</div>
+<a class="studio-service-wa" href="https://wa.me/5514998112025?text=Ol%C3%A1%21%20Vi%20a%20Revista%20Espa%C3%A7o%20Sa%C3%BAde%20e%20gostaria%20de%20agendar%20Pilates." rel="noopener" target="_blank">Agendar · WhatsApp 14 99811-2025</a>
+</article>
+<article class="studio-service-panel" data-service-panel="" hidden="" id="service-liberacao-miofascial">
+<div>
+<h3>Liberação Miofascial</h3>
+<p>Técnica voltada à fáscia e aos tecidos musculares para reduzir tensões, melhorar a mobilidade e auxiliar na recuperação do corpo.</p>
+</div>
+<a class="studio-service-wa" href="https://wa.me/5514998112025?text=Ol%C3%A1%21%20Vi%20a%20Revista%20Espa%C3%A7o%20Sa%C3%BAde%20e%20gostaria%20de%20agendar%20Libera%C3%A7%C3%A3o%20Miofascial." rel="noopener" target="_blank">Agendar · WhatsApp 14 99811-2025</a>
+</article>
+<article class="studio-service-panel" data-service-panel="" hidden="" id="service-terapias-integrativas">
+<div>
+<h3>Terapias Integrativas</h3>
+<p>Abordagens complementares voltadas ao equilíbrio do organismo, ao bem-estar e ao cuidado integral, respeitando as necessidades de cada pessoa.</p>
+</div>
+<a class="studio-service-wa" href="https://wa.me/5514998112025?text=Ol%C3%A1%21%20Vi%20a%20Revista%20Espa%C3%A7o%20Sa%C3%BAde%20e%20gostaria%20de%20agendar%20Terapias%20Integrativas." rel="noopener" target="_blank">Agendar · WhatsApp 14 99811-2025</a>
+</article>
+<article class="studio-service-panel" data-service-panel="" hidden="" id="service-massoterapia">
+<div>
+<h3>Massoterapia</h3>
+<p>Massagem terapêutica para relaxamento, redução de tensões musculares, melhora da circulação e apoio à recuperação física.</p>
+</div>
+<a class="studio-service-wa" href="https://wa.me/5514998112025?text=Ol%C3%A1%21%20Vi%20a%20Revista%20Espa%C3%A7o%20Sa%C3%BAde%20e%20gostaria%20de%20agendar%20Massoterapia." rel="noopener" target="_blank">Agendar · WhatsApp 14 99811-2025</a>
+</article>
+<article class="studio-service-panel" data-service-panel="" hidden="" id="service-reflexologia">
+<div>
+<h3>Reflexologia</h3>
+<p>Estímulo de pontos reflexos, principalmente nos pés, como recurso complementar para relaxamento e promoção de bem-estar geral.</p>
+</div>
+<a class="studio-service-wa" href="https://wa.me/5514998112025?text=Ol%C3%A1%21%20Vi%20a%20Revista%20Espa%C3%A7o%20Sa%C3%BAde%20e%20gostaria%20de%20agendar%20Reflexologia." rel="noopener" target="_blank">Agendar · WhatsApp 14 99811-2025</a>
+</article>
+<article class="studio-service-panel" data-service-panel="" hidden="" id="service-naturopatia">
+<div>
+<h3>Naturopatia</h3>
+<p>Cuidado integrativo que observa o corpo como um todo e utiliza recursos naturais e hábitos de vida como parte de uma abordagem de prevenção e bem-estar.</p>
+</div>
+<a class="studio-service-wa" href="https://wa.me/5514998112025?text=Ol%C3%A1%21%20Vi%20a%20Revista%20Espa%C3%A7o%20Sa%C3%BAde%20e%20gostaria%20de%20agendar%20Naturopatia." rel="noopener" target="_blank">Agendar · WhatsApp 14 99811-2025</a>
+</article>
+<article class="studio-service-panel" data-service-panel="" hidden="" id="service-quiropraxia">
+<div>
+<h3>Quiropraxia</h3>
+<p>Atendimento voltado ao sistema musculoesquelético, com técnicas manuais que buscam melhorar mobilidade, função e conforto corporal.</p>
+</div>
+<a class="studio-service-wa" href="https://wa.me/5514998112025?text=Ol%C3%A1%21%20Vi%20a%20Revista%20Espa%C3%A7o%20Sa%C3%BAde%20e%20gostaria%20de%20agendar%20Quiropraxia." rel="noopener" target="_blank">Agendar · WhatsApp 14 99811-2025</a>
+</article>
+<article class="studio-service-panel" data-service-panel="" hidden="" id="service-acupuntura">
+<div>
+<h3>Acupuntura</h3>
+<p>Técnica tradicional que utiliza pontos específicos do corpo e pode integrar o cuidado para dor, tensão, relaxamento e equilíbrio geral.</p>
+</div>
+<a class="studio-service-wa" href="https://wa.me/5514998112025?text=Ol%C3%A1%21%20Vi%20a%20Revista%20Espa%C3%A7o%20Sa%C3%BAde%20e%20gostaria%20de%20agendar%20Acupuntura." rel="noopener" target="_blank">Agendar · WhatsApp 14 99811-2025</a>
+</article>
+<article class="studio-service-panel" data-service-panel="" hidden="" id="service-estetica">
+<div>
+<h3>Estética</h3>
+<p>Tratamentos estéticos realizados com cuidado e profissionalismo, integrando bem-estar, autocuidado e atenção individualizada.</p>
+</div>
+<a class="studio-service-wa" href="https://wa.me/5514998112025?text=Ol%C3%A1%21%20Vi%20a%20Revista%20Espa%C3%A7o%20Sa%C3%BAde%20e%20gostaria%20de%20agendar%20Est%C3%A9tica." rel="noopener" target="_blank">Agendar · WhatsApp 14 99811-2025</a>
+</article>
+<article class="studio-service-panel" data-service-panel="" hidden="" id="service-podologia">
+<div>
+<h3>Podologia</h3>
+<p>Cuidado especializado com a saúde dos pés, incluindo avaliação, prevenção e atenção a desconfortos, unhas e pele, com atendimento individualizado e foco em bem-estar e qualidade de vida.</p>
+</div>
+<a class="studio-service-wa" href="https://wa.me/5514998112025?text=Ol%C3%A1%21%20Vi%20a%20Revista%20Espa%C3%A7o%20Sa%C3%BAde%20e%20gostaria%20de%20agendar%20Podologia." rel="noopener" target="_blank">Agendar · WhatsApp 14 99811-2025</a>
+</article>
+</div>
+<p class="studio-services__contact-note">Agendamentos e informações: WhatsApp 14 99811-2025.</p>
+</div>
+</section>
+<section aria-labelledby="escolinha-titulo" class="soccer-school" id="escolinha">
+<div class="soccer-school__inner">
+<div class="soccer-school__grid">
+<figure class="soccer-school__visual">
+<img alt="Arte de divulgação da Escolinha de Futebol Espaço Saúde, com crianças e equipe em campo, informações sobre idade, dias e contato." src="assets/escolinha-futebol-espaco-saude.png"/>
+</figure>
+<div class="soccer-school__content">
+<div class="soccer-school__card">
+<span class="soccer-school__eyebrow">Espaço Saúde · inscrições 2027</span>
+<h2 class="soccer-school__title" id="escolinha-titulo">Escolinha de Futebol<br/>Espaço Saúde</h2>
+<p class="soccer-school__subtitle">Para os pais que querem ver seus filhos crescerem com esporte, disciplina e alegria.</p>
+<div class="soccer-school__text">
+<p>Se você está buscando uma atividade para começar 2027 com mais movimento, convivência e desenvolvimento para o seu filho, a Escolinha de Futebol Espaço Saúde é um ótimo caminho. Mais do que aprender fundamentos do futebol, as crianças vivem um ambiente de disciplina, amizade, coordenação, confiança e incentivo ao cuidado com a saúde.</p>
+<p>A proposta é acolher meninos e meninas em uma experiência que une esporte e formação. É um espaço para brincar, evoluir, respeitar limites, aprender em grupo e fortalecer hábitos saudáveis desde cedo — algo que impacta dentro e fora de campo.</p>
+<p>E existe também outra possibilidade: se você quer levar essa ideia para o seu condomínio, vale a pena conversar com a equipe. O Espaço Saúde está aberto a avaliar a implantação da escolinha no próprio condomínio, aproximando ainda mais o esporte da rotina das famílias.</p>
+<p>Para saber sobre turmas para o ano que vem, inscrições e a possibilidade de levar a escolinha para o seu condomínio, entre em contato pelo WhatsApp <strong>14 99803-7293</strong>.</p>
+</div>
+<div aria-label="Informações da escolinha de futebol" class="soccer-school__facts">
+<span>Meninos e meninas a partir de 5 anos</span>
+<span>Turmas para 2027</span>
+<span>Possibilidade no próprio condomínio</span>
+</div>
+<div class="soccer-school__actions">
+<a class="soccer-school__btn soccer-school__btn--primary" href="https://wa.me/5514998037293?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20a%20Escolinha%20de%20Futebol%20Espa%C3%A7o%20Sa%C3%BAde%20para%20o%20ano%20que%20vem." rel="noopener" target="_blank">Quero inscrever meu filho</a>
+<a class="soccer-school__btn soccer-school__btn--secondary" href="https://wa.me/5514998037293?text=Ol%C3%A1%21%20Gostaria%20de%20avaliar%20a%20possibilidade%20de%20ter%20a%20Escolinha%20de%20Futebol%20Espa%C3%A7o%20Sa%C3%BAde%20no%20meu%20condom%C3%ADnio." rel="noopener" target="_blank">Quero levar para meu condomínio</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section aria-labelledby="parceiros-titulo" class="partners-section" id="parceiros">
+<div class="partners-section__inner">
+<div class="partners-section__head">
+<div>
+<p class="partners-section__eyebrow">Quem caminha com a gente</p>
+<h2 class="partners-section__title" id="parceiros-titulo">Parceiros desta edição</h2>
+</div>
+<p class="partners-section__copy">Nosso agradecimento às marcas e profissionais que apoiam iniciativas do Espaço Saúde e ajudam a ampliar a conexão entre saúde, movimento e comunidade.</p>
+</div>
+<div class="partners-grid">
+<div class="partner-logo"><img alt="Dudu Coffee" decoding="async" loading="lazy" src="assets/parceiros/dudu-coffee.png"/></div>
+<div class="partner-logo"><img alt="Marco Mariano" decoding="async" loading="lazy" src="assets/parceiros/marco-mariano.png"/></div>
+<div class="partner-logo"><img alt="Onlife" decoding="async" loading="lazy" src="assets/parceiros/onlife.png"/></div>
+<div class="partner-logo"><img alt="Sapiens" decoding="async" loading="lazy" src="assets/parceiros/sapiens.png"/></div>
+<div class="partner-logo"><img alt="CMD" decoding="async" loading="lazy" src="assets/parceiros/cmd.png"/></div>
+<div class="partner-logo"><img alt="Yumi Kids" decoding="async" loading="lazy" src="assets/parceiros/yumi-kids.png"/></div>
+<div class="partner-logo"><img alt="Papo com Papa" decoding="async" loading="lazy" src="assets/parceiros/papo-com-papa.png"/></div>
+<div class="partner-logo"><img alt="Casa Hera" decoding="async" loading="lazy" src="assets/parceiros/casa-hera.png"/></div>
+<div class="partner-logo"><img alt="Instituto Vida" decoding="async" loading="lazy" src="assets/parceiros/instituto-vida.png"/></div>
+<div class="partner-logo"><img alt="Dr. Paulo Rocha" decoding="async" loading="lazy" src="assets/parceiros/dr-paulo-rocha.png"/></div>
+</div>
+</div>
+</section>
+</main>
+<!-- RODAPÉ -->
+<footer class="bg-brand-dark text-gray-400 py-8 text-center text-sm border-t border-gray-800">
+<p>© 2026 Espaço Saúde Marília. Todos os direitos reservados.</p>
+<p class="mt-2">Revista Digital - Edição 8</p>
+</footer>
+<script>
+        document.querySelectorAll('[data-carousel]').forEach((carousel) => {
+            const slides = Array.from(carousel.querySelectorAll('.longev-carousel__slide'));
+            const dots = Array.from(carousel.querySelectorAll('.longev-carousel__dot'));
+            const prev = carousel.querySelector('[data-carousel-prev]');
+            const next = carousel.querySelector('[data-carousel-next]');
+            const count = carousel.querySelector('.longev-carousel__count');
+            let index = 0;
+
+            const update = (newIndex) => {
+                index = (newIndex + slides.length) % slides.length;
+                slides.forEach((slide, i) => {
+                    slide.classList.toggle('is-active', i === index);
+                });
+                dots.forEach((dot, i) => {
+                    const active = i === index;
+                    dot.classList.toggle('is-active', active);
+                    dot.setAttribute('aria-selected', active ? 'true' : 'false');
+                });
+                if (count) {
+                    count.textContent = `${String(index + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+                }
+            };
+
+            prev?.addEventListener('click', () => update(index - 1));
+            next?.addEventListener('click', () => update(index + 1));
+            dots.forEach((dot, i) => dot.addEventListener('click', () => update(i)));
+
+            let startX = null;
+            const viewport = carousel.querySelector('.longev-carousel__viewport');
+            viewport?.addEventListener('touchstart', (event) => {
+                startX = event.changedTouches[0].clientX;
+            }, { passive: true });
+            viewport?.addEventListener('touchend', (event) => {
+                if (startX === null) return;
+                const endX = event.changedTouches[0].clientX;
+                const delta = endX - startX;
+                if (Math.abs(delta) > 40) {
+                    update(index + (delta < 0 ? 1 : -1));
+                }
+                startX = null;
+            }, { passive: true });
+
+            update(0);
+        });
+    </script>
+<script>
+        (() => {
+            const cards = Array.from(document.querySelectorAll('[data-article-card]'));
+
+            const setCardState = (card, open) => {
+                card.classList.toggle('is-open', open);
+                const reader = card.querySelector('.article-reader');
+                if (reader) reader.setAttribute('aria-hidden', open ? 'false' : 'true');
+                card.querySelectorAll('[data-open-article]').forEach((button) => {
+                    button.setAttribute('aria-expanded', open ? 'true' : 'false');
+                });
+            };
+
+            const closeAll = () => cards.forEach((card) => setCardState(card, false));
+
+            const openArticle = (name, shouldScroll = true) => {
+                const target = document.querySelector(`[data-article-card="${name}"]`);
+                if (!target) return;
+                closeAll();
+                setCardState(target, true);
+                if (shouldScroll) {
+                    requestAnimationFrame(() => target.scrollIntoView({ behavior: 'auto', block: 'start' }));
+                }
+            };
+
+            document.querySelectorAll('[data-open-article]').forEach((button) => {
+                button.addEventListener('click', () => openArticle(button.dataset.openArticle, true));
+            });
+
+            document.querySelectorAll('[data-close-article]').forEach((button) => {
+                button.addEventListener('click', () => {
+                    const card = button.closest('[data-article-card]');
+                    if (!card) return;
+                    setCardState(card, false);
+                    requestAnimationFrame(() => card.scrollIntoView({ behavior: 'auto', block: 'start' }));
+                });
+            });
+        })();
+    </script>
+<script>
+        (() => {
+            const months = document.querySelector('[data-vida-months]');
+            const expanded = Array.from(document.querySelectorAll('[data-vida-expanded]'));
+            const openButtons = Array.from(document.querySelectorAll('[data-open-vida]'));
+            const closeButtons = Array.from(document.querySelectorAll('[data-close-vida]'));
+            const switchButtons = Array.from(document.querySelectorAll('[data-switch-vida]'));
+
+            const closeVida = (scrollTarget = null) => {
+                expanded.forEach((section) => {
+                    section.hidden = true;
+                    section.setAttribute('aria-hidden', 'true');
+                });
+                openButtons.forEach((button) => button.setAttribute('aria-expanded', 'false'));
+                if (months) months.hidden = false;
+                if (scrollTarget) {
+                    requestAnimationFrame(() => scrollTarget.scrollIntoView({ behavior: 'auto', block: 'start' }));
+                }
+            };
+
+            const openVida = (name) => {
+                document.querySelectorAll('[data-article-card].is-open').forEach((card) => {
+                    card.classList.remove('is-open');
+                    const reader = card.querySelector('.article-reader');
+                    if (reader) reader.setAttribute('aria-hidden', 'true');
+                    card.querySelectorAll('[data-open-article]').forEach((button) => button.setAttribute('aria-expanded', 'false'));
+                });
+
+                expanded.forEach((section) => {
+                    const active = section.dataset.vidaExpanded === name;
+                    section.hidden = !active;
+                    section.setAttribute('aria-hidden', active ? 'false' : 'true');
+                });
+                openButtons.forEach((button) => button.setAttribute('aria-expanded', button.dataset.openVida === name ? 'true' : 'false'));
+                if (months) months.hidden = true;
+
+                const target = document.querySelector(`[data-vida-expanded="${name}"]`);
+                if (target) requestAnimationFrame(() => target.scrollIntoView({ behavior: 'auto', block: 'start' }));
+            };
+
+            openButtons.forEach((button) => {
+                button.addEventListener('click', () => openVida(button.dataset.openVida));
+            });
+
+            closeButtons.forEach((button) => {
+                button.addEventListener('click', () => {
+                    const name = button.dataset.closeVida;
+                    const preview = document.getElementById(`vida-${name}-preview`);
+                    closeVida(preview);
+                });
+            });
+
+            switchButtons.forEach((button) => {
+                button.addEventListener('click', () => {
+                    openVida(button.dataset.switchVida);
+                });
+            });
+
+            document.querySelectorAll('[data-open-article]').forEach((button) => {
+                button.addEventListener('click', () => closeVida());
+            });
+        })();
+    </script>
+<script>
+        (function(){
+            const buttons = Array.from(document.querySelectorAll('[data-service-open]'));
+            const panels = Array.from(document.querySelectorAll('[data-service-panel]'));
+
+            function closeServices(){
+                panels.forEach(panel => panel.hidden = true);
+                buttons.forEach(button => button.setAttribute('aria-expanded', 'false'));
+            }
+
+            buttons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const id = button.getAttribute('data-service-open');
+                    const panel = document.getElementById('service-' + id);
+                    const wasOpen = button.getAttribute('aria-expanded') === 'true';
+                    closeServices();
+                    if (!wasOpen && panel) {
+                        panel.hidden = false;
+                        button.setAttribute('aria-expanded', 'true');
+                        if (window.matchMedia('(max-width: 700px)').matches) {
+                            requestAnimationFrame(() => panel.scrollIntoView({behavior:'smooth', block:'nearest'}));
+                        }
+                    }
+                });
+            });
+        })();
+    </script>
+<script>
+        (() => {
+            const links = Array.from(document.querySelectorAll('.mag-nav__menu a[href^="#"]'));
+            const sectionMap = new Map();
+            links.forEach((link) => {
+                const id = link.getAttribute('href').slice(1);
+                const section = document.getElementById(id);
+                if (section) sectionMap.set(id, { link, section });
+            });
+
+            if (!sectionMap.size) return;
+
+            const entriesState = new Map();
+
+            const activate = (id) => {
+                sectionMap.forEach(({ link }, key) => {
+                    link.classList.toggle('is-current', key === id);
+                    if (key === id) {
+                        link.setAttribute('aria-current', 'true');
+                        link.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+                    } else {
+                        link.removeAttribute('aria-current');
+                    }
+                });
+            };
+
+            const computeActive = () => {
+                let activeId = null;
+                let bestScore = -1;
+                sectionMap.forEach(({ section }, id) => {
+                    const state = entriesState.get(id);
+                    if (!state || !state.isIntersecting) return;
+                    const score = state.ratio + (1 - Math.min(Math.abs(state.top), 800) / 800) * 0.35;
+                    if (score > bestScore) {
+                        bestScore = score;
+                        activeId = id;
+                    }
+                });
+
+                if (!activeId) {
+                    const cover = sectionMap.get('capa');
+                    if (cover && window.scrollY < window.innerHeight * 0.45) {
+                        activeId = 'capa';
+                    } else {
+                        let fallback = null;
+                        let fallbackTop = Infinity;
+                        sectionMap.forEach(({ section }, id) => {
+                            const top = Math.abs(section.getBoundingClientRect().top);
+                            if (top < fallbackTop) {
+                                fallbackTop = top;
+                                fallback = id;
+                            }
+                        });
+                        activeId = fallback;
+                    }
+                }
+
+                if (activeId) activate(activeId);
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    entriesState.set(entry.target.id, {
+                        isIntersecting: entry.isIntersecting,
+                        ratio: entry.intersectionRatio,
+                        top: entry.boundingClientRect.top
+                    });
+                });
+                computeActive();
+            }, {
+                rootMargin: '-18% 0px -56% 0px',
+                threshold: [0.08, 0.18, 0.3, 0.5, 0.7]
+            });
+
+            sectionMap.forEach(({ section }) => observer.observe(section));
+            window.addEventListener('scroll', computeActive, { passive: true });
+            window.addEventListener('resize', computeActive);
+            computeActive();
+        })();
+    </script>
+</body>
+</html>

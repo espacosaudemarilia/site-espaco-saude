@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avaliação MultiFuncional | Espaço Saúde</title>
+<link rel="stylesheet" href="/assets/css/menu.css">
+<link rel="stylesheet" href="/assets/css/footer.css">
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+<!-- Relatório padrão Espaço Saúde: fonte única do formato do relatório. -->
+<script src="/assets/js/relatorio-campos-multifuncional.js"></script>
+<script src="/assets/js/relatorio-espaco-saude.js"></script>
+<style>
+:root{
+  --cor-primaria:#1a1a2e;
+  --cor-azul:#2e6da4;
+  --cor-vermelho:#b02020;
+  --cor-laranja:#d9641e;
+  --cor-verde:#3a7d1e;
+  --cor-texto:#333;
+  --cor-fundo:#f5f5f5;
+  --radius:8px;
+  --sombra:0 2px 8px rgba(0,0,0,.1);
+  font-family:'Segoe UI','Open Sans',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--cor-fundo);color:var(--cor-texto);line-height:1.45;padding:16px}
+.container{max-width:960px;margin:0 auto}
+header.topo{background:var(--cor-primaria);color:#fff;border-radius:var(--radius);padding:20px;text-align:center;margin-bottom:20px;box-shadow:var(--sombra)}
+header.topo h1{font-size:1.5rem}
+header.topo p{opacity:.85;font-size:.9rem;margin-top:4px}
+
+.card{background:#fff;border-radius:var(--radius);box-shadow:var(--sombra);margin-bottom:22px;overflow:hidden}
+.card>.titulo{color:#fff;padding:12px 16px;font-size:1.05rem;font-weight:700}
+.card>.subtitulo{padding:8px 16px;font-weight:600;font-size:.95rem}
+.card .conteudo{padding:16px}
+
+.azul .titulo{background:var(--cor-azul)}
+.azul .subtitulo{background:#dbe9f5;color:#1c4a73}
+.vermelho .titulo{background:var(--cor-vermelho)}
+.vermelho .subtitulo{background:#f6d7c9;color:#7a1414}
+.laranja .titulo{background:var(--cor-laranja)}
+.laranja .subtitulo{background:#f8dcc7;color:#8a3c0a}
+.verde .titulo{background:var(--cor-verde)}
+.verde .subtitulo{background:#d9efc9;color:#25520f}
+
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{border:1px solid #c9c9c9;padding:8px;text-align:left;vertical-align:middle}
+th{color:#fff}
+.azul th{background:var(--cor-azul)}
+.vermelho th{background:var(--cor-vermelho)}
+.laranja th{background:var(--cor-laranja)}
+.verde th{background:var(--cor-verde)}
+td.grupo{font-weight:600;background:#efefef}
+
+.simnao{display:flex;gap:10px;justify-content:center;white-space:nowrap}
+.simnao label{display:flex;align-items:center;gap:4px;cursor:pointer;font-size:.85rem}
+.chk-obs{width:20px;height:20px;cursor:pointer;accent-color:var(--cor-azul,#2E5F8A)}
+td.centro{text-align:center}
+
+.obs{margin-top:14px}
+.obs label{font-weight:600;display:block;margin-bottom:6px}
+textarea{width:100%;min-height:80px;border:1px solid #c9c9c9;border-radius:var(--radius);padding:10px;font:inherit;resize:vertical}
+input[type=text],input[type=number],input[type=date],select{
+  width:100%;border:1px solid #c9c9c9;border-radius:6px;padding:8px;font:inherit;background:#fff}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--cor-azul)}
+
+
+.anamnese-grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:768px){.anamnese-grid{grid-template-columns:1fr 1fr}}
+.anamnese-bloco{border:1px solid #d2d9e0;border-radius:8px;padding:14px;background:#fff}
+.anamnese-bloco h3{color:#1c4a73;font-size:1rem;margin-bottom:12px;border-bottom:1px solid #dbe9f5;padding-bottom:7px}
+.campo-anamnese{margin-bottom:11px}
+.campo-anamnese:last-child{margin-bottom:0}
+.campo-anamnese label{font-weight:600;display:block;margin-bottom:5px;font-size:.88rem}
+.campo-anamnese textarea{min-height:64px}
+.opcoes-inline{display:flex;gap:16px;flex-wrap:wrap;padding:5px 0}
+.opcoes-inline label{font-weight:400;display:flex;align-items:center;gap:5px;margin:0}
+.anamnese-intro{padding:0 16px 14px;color:#555;font-size:.9rem}
+
+.dados-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:768px){.dados-grid{grid-template-columns:2fr 1fr 1fr}}
+
+.flex-tabela-img{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}
+@media(min-width:768px){.flex-tabela-img{grid-template-columns:1.1fr .9fr}}
+
+.legenda{font-size:.8rem;color:#555;margin-top:8px}
+.instrucao{background:#eef4fa;border-left:4px solid var(--cor-azul);padding:10px 14px;margin:0;font-size:.88rem;color:#1c4a73}
+.instrucao strong{color:#123a5e}
+.ref-tabela{margin-top:14px}
+.ref-tabela caption{font-weight:700;padding:6px;background:#efefef;border:1px solid #c9c9c9;border-bottom:none}
+.ref-tabela td,.ref-tabela th{font-size:.82rem;padding:5px 8px}
+.classificacao-auto{font-weight:700}
+
+.acoes{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:26px 0}
+button{border:none;border-radius:var(--radius);padding:14px 26px;font-size:1rem;font-weight:700;cursor:pointer;box-shadow:var(--sombra)}
+.btn-salvar{background:var(--cor-verde);color:#fff}
+.btn-pdf{background:var(--cor-azul);color:#fff}
+.btn-limpar{background:#888;color:#fff}
+button:disabled{opacity:.6;cursor:wait}
+#status-msg{text-align:center;font-weight:700;min-height:24px}
+#status-msg.ok{color:var(--cor-verde)}
+#status-msg.erro{color:var(--cor-vermelho)}
+
+svg text{font-family:inherit}
+
+/* Relatório unificado: usado ao finalizar e ao abrir pelo painel */
+#relatorio-view{display:none;max-width:960px;margin:0 auto}
+.relatorio-cabecalho{background:#fff;border-radius:var(--radius);box-shadow:var(--sombra);padding:28px;margin-bottom:22px}
+.relatorio-cabecalho h1{color:#173a59;font-size:1.8rem;margin-bottom:6px}
+.relatorio-cabecalho p{color:#667789}
+.relatorio-bloco{background:#fff;border-radius:var(--radius);box-shadow:var(--sombra);padding:22px;margin-bottom:18px}
+.relatorio-bloco h2,.relatorio-bloco h3{color:#173a59;border-bottom:2px solid #dbe9f5;padding-bottom:7px;margin-bottom:12px}
+.relatorio-identificacao{width:100%;border-collapse:collapse}
+.relatorio-identificacao th{background:#eef4fa;color:#173a59;width:34%}
+.relatorio-identificacao th,.relatorio-identificacao td{border:1px solid #dbe9f5;padding:9px 12px;text-align:left;vertical-align:top}
+.relatorio-nome-topo{font-weight:900;font-size:1.9rem;color:#173a59;text-align:center;margin:2px 0 20px}
+.ficha-impressao-wrap .card{margin-bottom:16px}
+.relatorio-lista{padding-left:20px}
+.relatorio-lista li{margin:7px 0}
+.relatorio-acoes{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:22px 0}
+.relatorio-acoes button{color:#fff}
+.btn-voltar{background:#777}
+.ficha-impressao{page-break-before:always}
+.ficha-impressao .acoes,.ficha-impressao #status-msg{display:none!important}
+.ficha-impressao input,.ficha-impressao textarea,.ficha-impressao select{border:none!important;background:transparent!important;padding:0!important;resize:none;appearance:none;-webkit-appearance:none}
+.ficha-impressao input[type=radio]{appearance:auto;-webkit-appearance:auto}
+.ficha-impressao .card{box-shadow:none;border:1px solid #ccc}
+
+
+.opcoes-check{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px 12px;margin-top:6px}
+.opcoes-check label{display:flex;align-items:center;gap:6px;font-size:.9rem}
+.campo-condicional{display:none;padding:10px;background:#fff7e8;border:1px solid #efd39c;border-radius:6px}
+.campo-condicional.ativo{display:block}
+
+.pagina-relatorio{background:#fff;margin:0 auto 22px;padding:0;}
+.pagina-impressao-1,.pagina-impressao-2{min-height:calc(297mm - 24mm);page-break-after:always;break-after:page;}
+.inicio-relatorio-analitico{page-break-before:always;break-before:page;}
+.impressao-cabecalho{text-align:center;padding-top:34px;}
+.bloco-impressao{box-shadow:none;border:1px solid #d8d8d8;}
+.campo-impressao,.linha-impressao{display:grid;grid-template-columns:34% 1fr;gap:14px;padding:12px 10px;border-bottom:1px solid #e3e3e3;align-items:start;}
+.campo-impressao:last-child,.linha-impressao:last-child{border-bottom:none;}
+.campo-impressao strong,.linha-impressao strong{color:#173a59;}
+.impressao-anamnese{margin-bottom:16px;}
+.impressao-anamnese h3{color:#1c4a73;border-bottom:1px solid #dbe9f5;padding-bottom:7px;margin-bottom:4px;}
+@page{size:A4;margin:12mm;}
+@media print{
+  body{background:#fff;padding:0}
+  .acoes,#status-msg,.relatorio-acoes,#site-header,#site-footer{display:none!important}
+  #formulario-view.relatorio-ativo{display:none!important}
+  #relatorio-view{display:block!important}
+  .card{box-shadow:none;border:1px solid #ccc;page-break-inside:avoid}
+  textarea{min-height:50px}
+}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+<div class="container" id="formulario-view">
+
+<header class="topo">
+  <h1>Avaliação MultiFuncional</h1>
+  <p>Estúdio Funcional Espaço Saúde</p>
+</header>
+
+<!-- ================= DADOS DO ALUNO ================= -->
+<section class="card azul">
+  <div class="titulo">Dados do Aluno</div>
+  <div class="conteudo dados-grid">
+    <div><label for="aluno-nome"><strong>Nome do aluno</strong></label><input type="text" id="aluno-nome" placeholder="Nome completo"></div>
+    <div><label for="aluno-data"><strong>Data da avaliação</strong></label><input type="date" id="aluno-data"></div>
+    <div><label for="aluno-avaliador"><strong>Avaliador</strong></label><select id="aluno-avaliador"><option value="">Carregando avaliadores...</option></select></div>
+  </div>
+</section>
+
+<!-- ================= ANAMNESE ================= -->
+<section class="card azul" id="secao-anamnese">
+  <div class="titulo">Anamnese</div>
+  <div class="subtitulo">Questionário para início do programa de treinamento</div>
+  <p class="anamnese-intro">Estas informações ajudam a identificar fatores de saúde, rotina, limitações e objetivos que devem ser considerados na prescrição dos exercícios.</p>
+  <div class="conteudo anamnese-grid">
+
+    <div class="anamnese-bloco">
+      <h3>1. Identificação</h3>
+      <div class="campo-anamnese"><label>Sexo</label><div class="opcoes-inline"><label><input type="radio" name="anam-sexo" value="masculino"> Masculino</label><label><input type="radio" name="anam-sexo" value="feminino"> Feminino</label><label><input type="radio" name="anam-sexo" value="outro"> Outro</label></div></div>
+      <div class="campo-anamnese"><label for="anam-profissao">Profissão</label><input type="text" id="anam-profissao"></div>
+      <div class="campo-anamnese"><label for="anam-mora">Com quem mora?</label><select id="anam-mora"><option value="">Selecione...</option><option>Sozinho(a)</option><option>Cônjuge/companheiro(a)</option><option>Filhos</option><option>Familiares</option><option>Instituição/residência assistida</option><option>Outros</option></select></div>
+      <div class="campo-anamnese"><label for="anam-emergencia">Telefone de emergência</label><input type="text" id="anam-emergencia"></div>
+      <div class="campo-anamnese"><label for="anam-obs-identificacao">Anotações da identificação</label><textarea id="anam-obs-identificacao" placeholder="Informações complementares..."></textarea></div>
+    </div>
+
+    <div class="anamnese-bloco">
+      <h3>2. Histórico Médico</h3>
+      <div class="campo-anamnese"><label>Doenças crônicas diagnosticadas</label><div class="opcoes-check">
+        <label><input type="checkbox" name="anam-doencas-opcoes" value="Hipertensão"> Hipertensão</label>
+        <label><input type="checkbox" name="anam-doencas-opcoes" value="Diabetes"> Diabetes</label>
+        <label><input type="checkbox" name="anam-doencas-opcoes" value="Osteoporose"> Osteoporose</label>
+        <label><input type="checkbox" name="anam-doencas-opcoes" value="Doença cardíaca"> Doença cardíaca</label>
+        <label><input type="checkbox" name="anam-doencas-opcoes" value="Doença pulmonar"> Doença pulmonar</label>
+        <label><input type="checkbox" name="anam-doencas-opcoes" value="Artrite/artrose"> Artrite/artrose</label>
+        <label><input type="checkbox" name="anam-doencas-opcoes" value="Nenhuma"> Nenhuma</label>
+        <label><input type="checkbox" id="anam-doencas-outras-check" name="anam-doencas-opcoes" value="Outras"> Outras</label>
+      </div></div>
+      <div class="campo-anamnese campo-condicional" id="campo-anam-doencas-outras"><label for="anam-doencas-outras">Quais outras doenças?</label><textarea id="anam-doencas-outras"></textarea></div>
+      <div class="campo-anamnese"><label>Já passou por procedimento cirúrgico?</label><div class="opcoes-inline"><label><input type="radio" name="anam-cirurgia" value="sim"> Sim</label><label><input type="radio" name="anam-cirurgia" value="nao"> Não</label></div></div>
+      <div class="campo-anamnese"><label for="anam-cirurgias">Qual cirurgia e quando?</label><textarea id="anam-cirurgias"></textarea></div>
+      <div class="campo-anamnese"><label>Utiliza medicação contínua?</label><div class="opcoes-inline"><label><input type="radio" name="anam-usa-medicacao" value="sim"> Sim</label><label><input type="radio" name="anam-usa-medicacao" value="nao"> Não</label></div></div>
+      <div class="campo-anamnese"><label for="anam-medicacoes">Quais medicamentos?</label><textarea id="anam-medicacoes"></textarea></div>
+      <div class="campo-anamnese"><label>Possui alergias?</label><div class="opcoes-inline"><label><input type="radio" name="anam-tem-alergia" value="sim"> Sim</label><label><input type="radio" name="anam-tem-alergia" value="nao"> Não</label></div></div>
+      <div class="campo-anamnese"><label for="anam-alergias">Quais alergias?</label><textarea id="anam-alergias"></textarea></div>
+      <div class="campo-anamnese"><label>Fez exames médicos recentemente?</label><div class="opcoes-inline"><label><input type="radio" name="anam-fez-exames" value="sim"> Sim</label><label><input type="radio" name="anam-fez-exames" value="nao"> Não</label></div></div>
+      <div class="campo-anamnese"><label for="anam-exames">Resultados ou alterações encontradas</label><textarea id="anam-exames"></textarea></div>
+      <div class="campo-anamnese"><label for="anam-obs-medico">Anotações do histórico médico</label><textarea id="anam-obs-medico" placeholder="Informações complementares..."></textarea></div>
+    </div>
+
+    <div class="anamnese-bloco">
+      <h3>3. Histórico Familiar</h3>
+      <div class="campo-anamnese"><label>Doenças presentes na família</label><div class="opcoes-check">
+        <label><input type="checkbox" name="anam-familiar-opcoes" value="Hipertensão"> Hipertensão</label>
+        <label><input type="checkbox" name="anam-familiar-opcoes" value="Diabetes"> Diabetes</label>
+        <label><input type="checkbox" name="anam-familiar-opcoes" value="Doença cardíaca"> Doença cardíaca</label>
+        <label><input type="checkbox" name="anam-familiar-opcoes" value="AVC"> AVC</label>
+        <label><input type="checkbox" name="anam-familiar-opcoes" value="Câncer"> Câncer</label>
+        <label><input type="checkbox" name="anam-familiar-opcoes" value="Osteoporose"> Osteoporose</label>
+        <label><input type="checkbox" name="anam-familiar-opcoes" value="Nenhuma"> Nenhuma</label>
+        <label><input type="checkbox" id="anam-familiar-outras-check" name="anam-familiar-opcoes" value="Outras"> Outras</label>
+      </div></div>
+      <div class="campo-anamnese campo-condicional" id="campo-anam-familiar-outras"><label for="anam-familiar-outras">Quais outras doenças?</label><textarea id="anam-familiar-outras"></textarea></div>
+      <div class="campo-anamnese"><label for="anam-obs-familiar">Anotações do histórico familiar</label><textarea id="anam-obs-familiar" placeholder="Grau de parentesco e informações complementares..."></textarea></div>
+    </div>
+
+    <div class="anamnese-bloco">
+      <h3>4. Histórico de Atividade Física</h3>
+      <div class="campo-anamnese"><label>Pratica ou já praticou exercício regularmente?</label><div class="opcoes-inline"><label><input type="radio" name="anam-pratica-resposta" value="sim"> Sim</label><label><input type="radio" name="anam-pratica-resposta" value="nao"> Não</label></div></div>
+      <div class="campo-anamnese"><label for="anam-pratica">Modalidades praticadas</label><textarea id="anam-pratica"></textarea></div>
+      <div class="campo-anamnese"><label for="anam-parou">Há quanto tempo parou?</label><select id="anam-parou"><option value="">Selecione...</option><option>Não parou / pratica atualmente</option><option>Menos de 3 meses</option><option>3 a 6 meses</option><option>6 a 12 meses</option><option>Mais de 1 ano</option><option>Nunca praticou</option></select></div>
+      <div class="campo-anamnese"><label for="anam-experiencia">Experiência com exercícios</label><select id="anam-experiencia"><option value="">Selecione...</option><option>Nenhuma</option><option>Iniciante</option><option>Intermediária</option><option>Avançada</option></select></div>
+      <div class="campo-anamnese"><label>Teve lesão ou desconforto durante atividades físicas?</label><div class="opcoes-inline"><label><input type="radio" name="anam-lesao-atividade-resposta" value="sim"> Sim</label><label><input type="radio" name="anam-lesao-atividade-resposta" value="nao"> Não</label></div></div>
+      <div class="campo-anamnese"><label for="anam-lesao-atividade">Qual lesão ou desconforto?</label><textarea id="anam-lesao-atividade"></textarea></div>
+      <div class="campo-anamnese"><label for="anam-obs-atividade">Anotações do histórico de atividade física</label><textarea id="anam-obs-atividade"></textarea></div>
+    </div>
+
+    <div class="anamnese-bloco">
+      <h3>5. Queixas Principais</h3>
+      <div class="campo-anamnese"><label>Sente dores articulares ou musculares?</label><div class="opcoes-inline"><label><input type="radio" name="anam-tem-dores" value="sim"> Sim</label><label><input type="radio" name="anam-tem-dores" value="nao"> Não</label></div></div>
+      <div class="campo-anamnese"><label for="anam-dores">Onde e com qual intensidade?</label><textarea id="anam-dores"></textarea></div>
+      <div class="campo-anamnese"><label>Sente falta de ar durante esforços físicos?</label><div class="opcoes-inline"><label><input type="radio" name="anam-falta-ar" value="sim"> Sim</label><label><input type="radio" name="anam-falta-ar" value="nao"> Não</label></div></div>
+      <div class="campo-anamnese"><label>Tem tontura, vertigens ou desmaios?</label><div class="opcoes-inline"><label><input type="radio" name="anam-tontura" value="sim"> Sim</label><label><input type="radio" name="anam-tontura" value="nao"> Não</label></div></div>
+      <div class="campo-anamnese"><label>Tem dificuldade para dormir?</label><div class="opcoes-inline"><label><input type="radio" name="anam-dormir" value="sim"> Sim</label><label><input type="radio" name="anam-dormir" value="nao"> Não</label></div></div>
+      <div class="campo-anamnese"><label>Percebe alterações no equilíbrio?</label><div class="opcoes-inline"><label><input type="radio" name="anam-equilibrio" value="sim"> Sim</label><label><input type="radio" name="anam-equilibrio" value="nao"> Não</label></div></div>
+      <div class="campo-anamnese"><label>Apresenta incontinência urinária?</label><div class="opcoes-inline"><label><input type="radio" name="anam-incontinencia" value="sim"> Sim</label><label><input type="radio" name="anam-incontinencia" value="nao"> Não</label></div></div>
+      <div class="campo-anamnese"><label for="anam-obs-queixas">Anotações das queixas principais</label><textarea id="anam-obs-queixas"></textarea></div>
+    </div>
+
+    <div class="anamnese-bloco">
+      <h3>6. Estilo de Vida</h3>
+      <div class="campo-anamnese"><label for="anam-tabagismo">Tabagismo</label><select id="anam-tabagismo"><option value="">Selecione...</option><option>Nunca fumou</option><option>Ex-fumante</option><option>Fumante ocasional</option><option>Fumante diário</option></select></div>
+      <div class="campo-anamnese"><label for="anam-etilismo">Consumo de bebidas alcoólicas</label><select id="anam-etilismo"><option value="">Selecione...</option><option>Não consome</option><option>Raramente</option><option>1 a 2 vezes por semana</option><option>3 ou mais vezes por semana</option></select></div>
+      <div class="campo-anamnese"><label for="anam-alimentacao">Como considera sua alimentação?</label><select id="anam-alimentacao"><option value="">Selecione...</option><option>Saudável</option><option>Regular</option><option>Inadequada</option></select></div>
+      <div class="campo-anamnese"><label for="anam-hidratacao">Copos de água por dia</label><select id="anam-hidratacao"><option value="">Selecione...</option><option>Até 2 copos</option><option>3 a 5 copos</option><option>6 a 8 copos</option><option>Mais de 8 copos</option></select></div>
+      <div class="campo-anamnese"><label for="anam-sono">Horas de sono por noite</label><select id="anam-sono"><option value="">Selecione...</option><option>Menos de 5 horas</option><option>5 a 6 horas</option><option>7 a 8 horas</option><option>Mais de 8 horas</option></select></div>
+      <div class="campo-anamnese"><label for="anam-estresse">Nível de estresse</label><select id="anam-estresse"><option value="">Selecione...</option><option>Baixo</option><option>Moderado</option><option>Alto</option><option>Muito alto</option></select></div>
+      <div class="campo-anamnese"><label>Realiza atividades que exigem esforço físico no dia a dia?</label><div class="opcoes-inline"><label><input type="radio" name="anam-rotina-resposta" value="sim"> Sim</label><label><input type="radio" name="anam-rotina-resposta" value="nao"> Não</label></div></div>
+      <div class="campo-anamnese"><label for="anam-rotina">Quais atividades?</label><textarea id="anam-rotina"></textarea></div>
+      <div class="campo-anamnese"><label for="anam-obs-estilo">Anotações do estilo de vida</label><textarea id="anam-obs-estilo"></textarea></div>
+    </div>
+
+    <div class="anamnese-bloco">
+      <h3>7. Avaliação Funcional</h3>
+      <div class="campo-anamnese"><label>Consegue realizar atividades básicas do dia a dia sem ajuda?</label><div class="opcoes-inline"><label><input type="radio" name="anam-avd" value="sim"> Sim</label><label><input type="radio" name="anam-avd" value="nao"> Não</label></div></div>
+      <div class="campo-anamnese"><label>Como avalia sua mobilidade?</label><div class="opcoes-inline"><label><input type="radio" name="anam-mobilidade" value="boa"> Boa</label><label><input type="radio" name="anam-mobilidade" value="regular"> Regular</label><label><input type="radio" name="anam-mobilidade" value="ruim"> Ruim</label></div></div>
+      <div class="campo-anamnese"><label>Usa equipamento de auxílio para locomoção?</label><div class="opcoes-inline"><label><input type="radio" name="anam-auxilio" value="sim"> Sim</label><label><input type="radio" name="anam-auxilio" value="nao"> Não</label></div></div>
+      <div class="campo-anamnese"><label for="anam-auxilio-qual">Qual equipamento?</label><select id="anam-auxilio-qual"><option value="">Selecione...</option><option>Bengala</option><option>Andador</option><option>Cadeira de rodas</option><option>Muletas</option><option>Outro</option></select></div>
+      <div class="campo-anamnese"><label for="anam-obs-funcional">Anotações da avaliação funcional</label><textarea id="anam-obs-funcional"></textarea></div>
+    </div>
+
+    <div class="anamnese-bloco">
+      <h3>8. Avaliação Cardiovascular e Respiratória</h3>
+      <div class="campo-anamnese"><label>Já recebeu diagnóstico cardiovascular ou respiratório?</label><div class="opcoes-inline"><label><input type="radio" name="anam-cardio-diagnostico-resposta" value="sim"> Sim</label><label><input type="radio" name="anam-cardio-diagnostico-resposta" value="nao"> Não</label></div></div>
+      <div class="campo-anamnese"><label for="anam-cardio-diagnostico">Qual diagnóstico?</label><textarea id="anam-cardio-diagnostico"></textarea></div>
+      <div class="campo-anamnese"><label>Já teve dor no peito ou palpitações?</label><div class="opcoes-inline"><label><input type="radio" name="anam-cardio-dor" value="sim"> Sim</label><label><input type="radio" name="anam-cardio-dor" value="nao"> Não</label></div></div>
+      <div class="campo-anamnese"><label for="anam-cardio-respirar">Dificuldade para respirar</label><select id="anam-cardio-respirar"><option value="">Selecione...</option><option>Não apresenta</option><option>Em atividades intensas</option><option>Em atividades moderadas</option><option>Em atividades leves</option><option>Em repouso</option></select></div>
+      <div class="campo-anamnese"><label>Já fez exame cardíaco?</label><div class="opcoes-inline"><label><input type="radio" name="anam-cardio-exame-resposta" value="sim"> Sim</label><label><input type="radio" name="anam-cardio-exame-resposta" value="nao"> Não</label></div></div>
+      <div class="campo-anamnese"><label for="anam-cardio-exame">Qual exame e quando?</label><textarea id="anam-cardio-exame"></textarea></div>
+      <div class="campo-anamnese"><label for="anam-obs-cardio">Anotações cardiovasculares e respiratórias</label><textarea id="anam-obs-cardio"></textarea></div>
+    </div>
+
+    <div class="anamnese-bloco">
+      <h3>9. Objetivos e Motivação</h3>
+      <div class="campo-anamnese"><label for="anam-motivo">Principal motivação</label><select id="anam-motivo"><option value="">Selecione...</option><option>Melhorar a saúde</option><option>Reduzir dores</option><option>Emagrecer</option><option>Ganhar força</option><option>Melhorar mobilidade</option><option>Socialização</option><option>Recomendação médica</option><option>Outro</option></select></div>
+      <div class="campo-anamnese"><label>Objetivos com a atividade física</label><div class="opcoes-check"><label><input type="checkbox" name="anam-objetivos-opcoes" value="Saúde geral"> Saúde geral</label><label><input type="checkbox" name="anam-objetivos-opcoes" value="Perda de peso"> Perda de peso</label><label><input type="checkbox" name="anam-objetivos-opcoes" value="Ganho de força"> Ganho de força</label><label><input type="checkbox" name="anam-objetivos-opcoes" value="Mobilidade"> Mobilidade</label><label><input type="checkbox" name="anam-objetivos-opcoes" value="Equilíbrio"> Equilíbrio</label><label><input type="checkbox" name="anam-objetivos-opcoes" value="Condicionamento"> Condicionamento</label></div></div>
+      <div class="campo-anamnese"><label for="anam-disponibilidade">Disponibilidade semanal</label><select id="anam-disponibilidade"><option value="">Selecione...</option><option>1 vez por semana</option><option>2 vezes por semana</option><option>3 vezes por semana</option><option>4 vezes por semana</option><option>5 ou mais vezes por semana</option></select></div>
+      <div class="campo-anamnese"><label>Participa de atividades sociais ou recreativas?</label><div class="opcoes-inline"><label><input type="radio" name="anam-outras-atividades-resposta" value="sim"> Sim</label><label><input type="radio" name="anam-outras-atividades-resposta" value="nao"> Não</label></div></div>
+      <div class="campo-anamnese"><label for="anam-outras-atividades">Quais atividades?</label><textarea id="anam-outras-atividades"></textarea></div>
+      <div class="campo-anamnese"><label for="anam-obs-objetivos">Anotações sobre objetivos e motivação</label><textarea id="anam-obs-objetivos"></textarea></div>
+    </div>
+
+    <div class="anamnese-bloco">
+      <h3>10. Avaliação Psicológica e Social</h3>
+      <div class="campo-anamnese"><label for="anam-emocional">Como se sente emocionalmente?</label><select id="anam-emocional"><option value="">Selecione...</option><option>Bem / estável</option><option>Ansioso(a)</option><option>Triste</option><option>Desmotivado(a)</option><option>Com sintomas depressivos</option><option>Prefere não responder</option></select></div>
+      <div class="campo-anamnese"><label>Tem suporte familiar e social?</label><div class="opcoes-inline"><label><input type="radio" name="anam-suporte" value="sim"> Sim</label><label><input type="radio" name="anam-suporte" value="parcial"> Parcial</label><label><input type="radio" name="anam-suporte" value="nao"> Não</label></div></div>
+      <div class="campo-anamnese"><label>Participa de grupos ou atividades comunitárias?</label><div class="opcoes-inline"><label><input type="radio" name="anam-grupos-resposta" value="sim"> Sim</label><label><input type="radio" name="anam-grupos-resposta" value="nao"> Não</label></div></div>
+      <div class="campo-anamnese"><label for="anam-grupos">Quais grupos ou atividades?</label><textarea id="anam-grupos"></textarea></div>
+      <div class="campo-anamnese"><label for="anam-obs-psicologico">Anotações psicológicas e sociais</label><textarea id="anam-obs-psicologico"></textarea></div>
+    </div>
+
+    <div class="anamnese-bloco">
+      <h3>11. Limitações e Restrições</h3>
+      <div class="campo-anamnese"><label>Existe condição médica que limite ou impeça exercícios?</label><div class="opcoes-inline"><label><input type="radio" name="anam-condicao-limite-resposta" value="sim"> Sim</label><label><input type="radio" name="anam-condicao-limite-resposta" value="nao"> Não</label></div></div>
+      <div class="campo-anamnese"><label for="anam-condicao-limite">Qual condição?</label><textarea id="anam-condicao-limite"></textarea></div>
+      <div class="campo-anamnese"><label>Evita algum movimento por medo de lesão ou desconforto?</label><div class="opcoes-inline"><label><input type="radio" name="anam-medo-lesao-resposta" value="sim"> Sim</label><label><input type="radio" name="anam-medo-lesao-resposta" value="nao"> Não</label></div></div>
+      <div class="campo-anamnese"><label for="anam-medo-lesao">Qual movimento?</label><textarea id="anam-medo-lesao"></textarea></div>
+      <div class="campo-anamnese"><label>Possui recomendação médica para evitar atividades?</label><div class="opcoes-inline"><label><input type="radio" name="anam-recomendacao-resposta" value="sim"> Sim</label><label><input type="radio" name="anam-recomendacao-resposta" value="nao"> Não</label></div></div>
+      <div class="campo-anamnese"><label for="anam-recomendacao-medica">Qual recomendação?</label><textarea id="anam-recomendacao-medica"></textarea></div>
+      <div class="campo-anamnese"><label for="anam-obs-limitacoes">Anotações de limitações e restrições</label><textarea id="anam-obs-limitacoes"></textarea></div>
+    </div>
+
+    <div class="anamnese-bloco">
+      <h3>12. Expectativas e Preferências</h3>
+      <div class="campo-anamnese"><label>Exercícios de preferência</label><div class="opcoes-check"><label><input type="checkbox" name="anam-exercicios-opcoes" value="Caminhada"> Caminhada</label><label><input type="checkbox" name="anam-exercicios-opcoes" value="Musculação"> Musculação</label><label><input type="checkbox" name="anam-exercicios-opcoes" value="Treino funcional"> Treino funcional</label><label><input type="checkbox" name="anam-exercicios-opcoes" value="Alongamento"> Alongamento</label><label><input type="checkbox" name="anam-exercicios-opcoes" value="Dança"> Dança</label><label><input type="checkbox" name="anam-exercicios-opcoes" value="Atividades aquáticas"> Atividades aquáticas</label></div></div>
+      <div class="campo-anamnese"><label>Prefere exercícios</label><div class="opcoes-inline"><label><input type="radio" name="anam-preferencia-grupo" value="grupo"> Em grupo</label><label><input type="radio" name="anam-preferencia-grupo" value="individual"> Individuais</label><label><input type="radio" name="anam-preferencia-grupo" value="ambos"> Ambos</label></div></div>
+      <div class="campo-anamnese"><label for="anam-obs-preferencias">Anotações sobre expectativas e preferências</label><textarea id="anam-obs-preferencias"></textarea></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= AVANÇO / AFUNDO ================= -->
+<section class="card azul">
+  <div class="titulo">Ficha de Observação</div>
+  <div class="subtitulo">Agachamento <em>Overhead</em></div>
+  <p class="instrucao"><strong>Como aplicar:</strong> realizar 3 execuções, observando o movimento nos planos Sagital e Frontal.</p>
+  <div class="conteudo">
+    <table>
+      <thead>
+        <tr><th>Observação</th><th>Cadeia cinética</th><th>Movimentos observados</th><th class="centro" style="text-align:center">Sim</th></tr>
+      </thead>
+      <tbody id="tb-overhead"></tbody>
+    </table>
+    <div class="obs">
+      <label for="obs-overhead">Observações</label>
+      <textarea id="obs-overhead" placeholder="Anotações do profissional..."></textarea>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AGACHAMENTO AFUNDO ================= -->
+<section class="card azul">
+  <div class="titulo">Ficha de Observação</div>
+  <div class="subtitulo">Agachamento Afundo</div>
+  <p class="instrucao"><strong>Como aplicar:</strong> realizar 3 execuções, observando o movimento nos planos Sagital e Frontal.</p>
+  <div class="conteudo">
+    <table>
+      <thead>
+        <tr>
+          <th rowspan="2">Cadeia cinética</th>
+          <th rowspan="2">Movimentos Observados</th>
+          <th colspan="2" style="text-align:center">Frontal</th>
+          <th colspan="2" style="text-align:center">Sagital</th>
+          <th colspan="2" style="text-align:center">Transverso</th>
+        </tr>
+        <tr>
+          <th class="centro" style="text-align:center">D</th><th class="centro" style="text-align:center">E</th>
+          <th class="centro" style="text-align:center">D</th><th class="centro" style="text-align:center">E</th>
+          <th class="centro" style="text-align:center">D</th><th class="centro" style="text-align:center">E</th>
+        </tr>
+      </thead>
+      <tbody id="tb-agachamento-afundo"></tbody>
+    </table>
+    <div class="obs">
+      <label for="obs-agachamento-afundo">Observações</label>
+      <textarea id="obs-agachamento-afundo" placeholder="Anotações do profissional..."></textarea>
+    </div>
+  </div>
+</section>
+
+<section class="card azul">
+  <div class="titulo">Ficha de Observação</div>
+  <div class="subtitulo">Avanço / Afundo</div>
+  <p class="instrucao"><strong>Como aplicar:</strong> realizar 3 execuções, observando o movimento nos planos Sagital e Frontal.</p>
+  <div class="conteudo">
+    <table>
+      <thead>
+        <tr>
+          <th rowspan="2">Cadeia cinética</th>
+          <th rowspan="2">Movimentos Observados</th>
+          <th colspan="2" style="text-align:center">Frontal</th>
+          <th colspan="2" style="text-align:center">Sagital</th>
+          <th colspan="2" style="text-align:center">Transverso</th>
+        </tr>
+        <tr>
+          <th class="centro" style="text-align:center">D</th><th class="centro" style="text-align:center">E</th>
+          <th class="centro" style="text-align:center">D</th><th class="centro" style="text-align:center">E</th>
+          <th class="centro" style="text-align:center">D</th><th class="centro" style="text-align:center">E</th>
+        </tr>
+      </thead>
+      <tbody id="tb-avanco"></tbody>
+    </table>
+    <p class="legenda">F = Frontal &nbsp;•&nbsp; S = Sagital &nbsp;•&nbsp; T = Transverso</p>
+    <div class="obs">
+      <label for="obs-avanco">Observações</label>
+      <textarea id="obs-avanco" placeholder="Anotações do profissional..."></textarea>
+    </div>
+  </div>
+</section>
+
+<section class="card azul">
+  <div class="titulo">Ficha de Observação — Quatro Apoios "Gato Cruzado"</div>
+  <div class="subtitulo">Observação: SAGITAL</div>
+  <p class="instrucao"><strong>Como aplicar:</strong> manter 10 segundos em isometria, seguidos de mais 5 repetições dinâmicas.</p>
+  <div class="conteudo">
+    <table>
+      <thead>
+        <tr>
+          <th rowspan="2">Movimentos Observados</th>
+          <th colspan="2" style="text-align:center">Resultado</th>
+        </tr>
+        <tr><th style="text-align:center">D (Direito)</th><th style="text-align:center">E (Esquerdo)</th></tr>
+      </thead>
+      <tbody id="tb-gato-sagital"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card azul">
+  <div class="subtitulo" style="border-top:4px solid var(--cor-azul)">Observação: CORPO TODO</div>
+  <div class="conteudo">
+    <table>
+      <thead>
+        <tr>
+          <th rowspan="2">Movimentos Observados</th>
+          <th colspan="2" style="text-align:center">Resultado</th>
+        </tr>
+        <tr><th style="text-align:center">D (Direito)</th><th style="text-align:center">E (Esquerdo)</th></tr>
+      </thead>
+      <tbody id="tb-gato-corpo"></tbody>
+    </table>
+    <div class="obs">
+      <label for="obs-gato">Observações</label>
+      <textarea id="obs-gato" placeholder="Anotações do profissional..."></textarea>
+    </div>
+  </div>
+</section>
+
+<section class="card azul">
+  <div class="titulo">Extensão/Flexão dos Cotovelos</div>
+  <div class="subtitulo">Déficits de Movimento</div>
+  <p class="instrucao"><strong>Como aplicar:</strong> contar o máximo de repetições em 1 minuto.</p>
+  <div class="conteudo">
+    <p style="margin-bottom:10px"><strong>Execução:</strong>
+      <label style="margin-right:14px"><input type="radio" name="cotovelo-aux" value="sem"> Sagital sem auxílio</label>
+      <label><input type="radio" name="cotovelo-aux" value="com"> Sagital com auxílio</label>
+    </p>
+    <table>
+      <thead>
+        <tr><th>Cadeia cinética</th><th>Movimentos Observados</th><th class="centro" style="text-align:center">Sim</th></tr>
+      </thead>
+      <tbody id="tb-cotovelos"></tbody>
+    </table>
+    <p class="legenda">CQPLL = Complexo Quadril Pélvico Lombar + Cervical</p>
+    <div class="obs">
+      <label for="obs-cotovelos">Observações</label>
+      <textarea id="obs-cotovelos" placeholder="Anotações do profissional..."></textarea>
+    </div>
+  </div>
+</section>
+
+<section class="card azul">
+  <div class="titulo">ADM — Teste Flexão do Quadril (Alternado)</div>
+  <div class="subtitulo">Mobilidade e estabilidade — registrar o ângulo alcançado</div>
+  <div class="conteudo">
+    <div class="flex-tabela-img">
+      <table>
+        <thead><tr><th>Perna</th><th>Ângulo (°)</th><th>Classificação</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="grupo">D</td>
+            <td><input type="number" id="flexq-d" min="0" max="180" placeholder="ângulo"></td>
+            <td class="classificacao-auto" id="flexq-d-class">—</td>
+          </tr>
+          <tr>
+            <td class="grupo">E</td>
+            <td><input type="number" id="flexq-e" min="0" max="180" placeholder="ângulo"></td>
+            <td class="classificacao-auto" id="flexq-e-class">—</td>
+          </tr>
+        </tbody>
+      </table>
+      <table class="ref-tabela">
+        <caption>Referência de Classificação</caption>
+        <thead><tr><th>Ângulo</th><th>Zona</th><th>Classificação</th></tr></thead>
+        <tbody>
+          <tr><td>&lt;40</td><td>Muito abaixo da zona</td><td>Fraco – 1</td></tr>
+          <tr><td>40–59</td><td>Abaixo da zona</td><td>Regular – 2</td></tr>
+          <tr><td>60–79</td><td>Zona marginal</td><td>Bom – 3</td></tr>
+          <tr><td>80–110</td><td>Zona de bom condicionamento</td><td>Muito Bom – 4</td></tr>
+          <tr><td>&gt;110</td><td>Zona de alto desempenho</td><td>Excelente – 5</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Diagrama de ângulos para análise visual -->
+    <div style="margin-top:16px;max-width:560px;margin-left:auto;margin-right:auto">
+      <svg viewBox="0 0 420 320" width="100%" role="img" aria-label="Diagrama de ângulos da flexão do quadril">
+        <rect x="0" y="0" width="420" height="320" fill="#f3f7fb" stroke="#c9c9c9" rx="8"/>
+        <text x="210" y="26" text-anchor="middle" font-size="15" font-weight="bold" fill="#1c4a73">Referência de Ângulos — Flexão do Quadril</text>
+        <!-- solo -->
+        <line x1="20" y1="280" x2="400" y2="280" stroke="#555" stroke-width="3"/>
+        <!-- tronco deitado -->
+        <rect x="40" y="262" width="150" height="18" rx="8" fill="#444"/>
+        <circle cx="45" cy="271" r="12" fill="#444"/>
+        <!-- quadril (origem) -->
+        <circle cx="190" cy="271" r="6" fill="#2e6da4"/>
+        <!-- arcos coloridos por zona -->
+        <g stroke-width="6" fill="none" opacity="0.85">
+          <!-- 0-40 fraco -->
+          <path d="M 320 271 A 130 130 0 0 0 289.6 187.4" stroke="#c0392b"/>
+          <!-- 40-60 regular -->
+          <path d="M 289.6 187.4 A 130 130 0 0 0 255 158.4" stroke="#d9641e"/>
+          <!-- 60-80 bom -->
+          <path d="M 255 158.4 A 130 130 0 0 0 212.6 143"  stroke="#d9a41e"/>
+          <!-- 80-110 muito bom -->
+          <path d="M 212.6 143 A 130 130 0 0 0 145.5 148.7" stroke="#8ab520"/>
+          <!-- >110 excelente -->
+          <path d="M 145.5 148.7 A 130 130 0 0 0 98 187.4" stroke="#3a7d1e"/>
+        </g>
+        <!-- linhas de ângulo -->
+        <g stroke="#999" stroke-dasharray="5 4" stroke-width="1.5">
+          <line x1="190" y1="271" x2="320" y2="271"/>              <!-- 0° -->
+          <line x1="190" y1="271" x2="289.6" y2="187.4"/>          <!-- 40° -->
+          <line x1="190" y1="271" x2="255"   y2="158.4"/>          <!-- 60° -->
+          <line x1="190" y1="271" x2="212.6" y2="143"/>            <!-- 80° -->
+          <line x1="190" y1="271" x2="145.5" y2="148.7"/>          <!-- 110° -->
+        </g>
+        <!-- perna estendida no solo (referência) -->
+        <line x1="190" y1="271" x2="315" y2="271" stroke="#888" stroke-width="6" stroke-linecap="round"/>
+        <!-- perna elevada exemplo ~90° -->
+        <line x1="190" y1="271" x2="192.3" y2="141" stroke="#2e6da4" stroke-width="7" stroke-linecap="round"/>
+        <rect x="178" y="126" width="26" height="14" rx="4" fill="#1a1a2e"/>
+        <!-- rótulos -->
+        <g font-size="12" fill="#333">
+          <text x="328" y="275">0°</text>
+          <text x="295" y="184">40°</text>
+          <text x="259" y="153">60°</text>
+          <text x="214" y="136">80°</text>
+          <text x="118" y="146">110°</text>
+        </g>
+        <g font-size="11" font-weight="bold">
+          <text x="300" y="300" fill="#c0392b">&lt;40° FRACO</text>
+          <text x="40" y="300" fill="#3a7d1e">&gt;110° EXCELENTE</text>
+        </g>
+        <text x="210" y="316" text-anchor="middle" font-size="11" fill="#555">Quanto MAIOR o ângulo de elevação da perna, MELHOR a classificação</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="card azul">
+  <div class="titulo">CORE — Extensão do Quadril · Teste de Kendall</div>
+  <div class="subtitulo">Posição inicial: deitado — registrar o ângulo da perna ao descer</div>
+  <p class="instrucao"><strong>Como aplicar:</strong> encerrar o teste no momento em que a lombar da pessoa perder o contato com o chão. Os braços devem permanecer cruzados sobre o tórax durante toda a execução.</p>
+  <div class="conteudo">
+    <div class="flex-tabela-img">
+      <div>
+        <table>
+          <thead><tr><th>Perna</th><th>Ângulo (°)</th><th>Classificação</th><th>Classificação IMG</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="grupo">D</td>
+              <td><input type="number" id="kendall-d" min="0" max="90" step="0.1" placeholder="0–90"></td>
+              <td class="classificacao-auto" id="kendall-d-class">—</td>
+              <td class="classificacao-auto" id="kendall-d-img">—</td>
+            </tr>
+            <tr>
+              <td class="grupo">E</td>
+              <td><input type="number" id="kendall-e" min="0" max="90" step="0.1" placeholder="0–90"></td>
+              <td class="classificacao-auto" id="kendall-e-class">—</td>
+              <td class="classificacao-auto" id="kendall-e-img">—</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <table class="ref-tabela">
+          <caption>Referência de Classificação</caption>
+          <thead><tr><th>Ângulo</th><th>Kendall</th><th>Kendall – IMG</th></tr></thead>
+          <tbody>
+            <tr><td>0° – 14,9°</td><td>NORMAL</td><td>EXCELENTE – 5</td></tr>
+            <tr><td>15° – 29,9°</td><td>BOM +</td><td>MUITO BOM – 4</td></tr>
+            <tr><td>30° – 44,9°</td><td>BOM</td><td>BOM – 3</td></tr>
+            <tr><td>45° – 59,9°</td><td>BOM −</td><td>REGULAR – 2</td></tr>
+            <tr><td>60° – 74,9°</td><td>REGULAR +</td><td>FRACO – 1</td></tr>
+            <tr><td>75° – 90°</td><td>REGULAR −</td><td>MUITO FRACO – 0,5</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Diagrama de ângulos para análise visual -->
+      <div>
+        <svg viewBox="0 0 420 340" width="100%" role="img" aria-label="Diagrama de ângulos do Teste de Kendall">
+          <rect x="0" y="0" width="420" height="340" fill="#f3f7fb" stroke="#c9c9c9" rx="8"/>
+          <text x="210" y="26" text-anchor="middle" font-size="15" font-weight="bold" fill="#1c4a73">Referência de Ângulos — Kendall</text>
+          <!-- solo -->
+          <line x1="30" y1="290" x2="390" y2="290" stroke="#555" stroke-width="3"/>
+          <!-- tronco deitado -->
+          <rect x="40" y="272" width="150" height="18" rx="8" fill="#444"/>
+          <circle cx="45" cy="281" r="12" fill="#444"/>
+          <!-- quadril (origem) -->
+          <circle cx="190" cy="281" r="6" fill="#2e6da4"/>
+          <!-- arcos de referência -->
+          <g stroke-width="2" fill="none">
+            <path d="M 330 281 A 140 140 0 0 0 311.5 211" stroke="#3a7d1e"/>
+            <path d="M 311.5 211 A 140 140 0 0 0 261 173.7" stroke="#8ab520"/>
+            <path d="M 261 173.7 A 140 140 0 0 0 190 141" stroke="#d9a41e"/>
+            <path d="M 190 141 A 140 140 0 0 0 119 173.7" stroke="#d9641e"/>
+          </g>
+          <!-- linhas de ângulo -->
+          <g stroke="#999" stroke-dasharray="5 4" stroke-width="1.5">
+            <line x1="190" y1="281" x2="330" y2="281"/>              <!-- 0° -->
+            <line x1="190" y1="281" x2="325.2" y2="245"/>            <!-- 15° -->
+            <line x1="190" y1="281" x2="311.2" y2="211"/>            <!-- 30° -->
+            <line x1="190" y1="281" x2="289" y2="182"/>              <!-- 45° -->
+            <line x1="190" y1="281" x2="260" y2="159.8"/>            <!-- 60° -->
+            <line x1="190" y1="281" x2="226.2" y2="145.7"/>          <!-- 75° -->
+            <line x1="190" y1="281" x2="190" y2="141"/>              <!-- 90° -->
+          </g>
+          <!-- perna exemplo a 60° -->
+          <line x1="190" y1="281" x2="255" y2="168.4" stroke="#2e6da4" stroke-width="7" stroke-linecap="round"/>
+          <rect x="246" y="152" width="26" height="14" rx="4" fill="#1a1a2e" transform="rotate(-60 259 159)"/>
+          <!-- rótulos -->
+          <g font-size="12" fill="#333">
+            <text x="338" y="285">0°</text>
+            <text x="331" y="245">15°</text>
+            <text x="317" y="209">30°</text>
+            <text x="294" y="178">45°</text>
+            <text x="263" y="154">60°</text>
+            <text x="227" y="139">75°</text>
+            <text x="181" y="132">90°</text>
+          </g>
+          <g font-size="11" font-weight="bold">
+            <text x="332" y="308" fill="#3a7d1e">0–15° NORMAL</text>
+            <text x="40" y="308" fill="#d9641e">75–90° REGULAR −</text>
+          </g>
+          <text x="210" y="328" text-anchor="middle" font-size="11" fill="#555">Quanto MENOR o ângulo ao descer a perna, MELHOR a classificação</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="card azul">
+  <div class="titulo">CORE — Prancha Ventral</div>
+  <div class="subtitulo">Posição inicial: deitado — cronometrar até a alteração postural (perda da estabilidade)</div>
+  <p class="instrucao"><strong>Como aplicar:</strong> anotar o tempo máximo sustentado na posição.</p>
+  <div class="conteudo">
+    <div class="flex-tabela-img">
+      <div>
+        <table>
+          <thead><tr><th>Tempo (segundos)</th><th>Classificação</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><input type="number" id="prancha-seg" min="0" max="300" placeholder="segundos"></td>
+              <td class="classificacao-auto" id="prancha-class">—</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="obs">
+          <label for="obs-prancha">Observações (momento da alteração postural)</label>
+          <textarea id="obs-prancha" placeholder="Recomenda-se filmar o teste para facilitar a análise..."></textarea>
+        </div>
+      </div>
+      <table class="ref-tabela">
+        <caption>Referência de Classificação</caption>
+        <thead><tr><th>Resultado</th><th>Classificação</th></tr></thead>
+        <tbody>
+          <tr><td>Até 20"</td><td>FRACO</td></tr>
+          <tr><td>21" – 40"</td><td>REGULAR</td></tr>
+          <tr><td>41" – 60"</td><td>BOM</td></tr>
+          <tr><td>61" – 80"</td><td>MUITO BOM</td></tr>
+          <tr><td>81" – 120"</td><td>EXCELENTE</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="card azul">
+  <div class="titulo">ADM — Extensão do Quadril (Mobilidade)</div>
+  <div class="subtitulo">Encurtamentos observados</div>
+  <p class="instrucao"><strong>Como aplicar:</strong> posição inicial com os dois pés no chão.</p>
+  <div class="conteudo">
+    <table>
+      <thead>
+        <tr>
+          <th rowspan="2">Grupo Muscular</th>
+          <th colspan="2" style="text-align:center">Encurtamento observado</th>
+        </tr>
+        <tr><th style="text-align:center">D</th><th style="text-align:center">E</th></tr>
+      </thead>
+      <tbody id="tb-encurt-inf"></tbody>
+    </table>
+    <div class="obs">
+      <label for="obs-adm">Observações gerais — ADM</label>
+      <textarea id="obs-adm" placeholder="Anotações do profissional..."></textarea>
+    </div>
+  </div>
+</section>
+
+<section class="card azul">
+  <div class="titulo">ADM — Encurtamentos Observados (Cadeia Superior)</div>
+  <p class="instrucao"><strong>Como aplicar:</strong> posição inicial com os dois pés no chão.</p>
+  <div class="conteudo">
+    <table>
+      <thead>
+        <tr>
+          <th rowspan="2">Grupo Muscular</th>
+          <th colspan="2" style="text-align:center">Encurtamento observado</th>
+        </tr>
+        <tr><th style="text-align:center">D</th><th style="text-align:center">E</th></tr>
+      </thead>
+      <tbody id="tb-encurt-sup"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card azul">
+  <div class="titulo">ADM — Rotação Interna/Externa dos Ombros</div>
+  <div class="subtitulo">Distância entre as mãos atrás das costas</div>
+  <div class="conteudo">
+    <table>
+      <thead><tr><th>Ombro</th><th>Distância</th><th>Distância (cm)</th><th>Classificação</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="grupo">D</td>
+          <td>
+            <select id="ombro-d">
+              <option value="">Selecione...</option>
+              <option value="-1">Mãos não se encontram (−1)</option>
+              <option value="0">Mãos se tocam (0)</option>
+              <option value="1">Mãos se sobrepõem (+1)</option>
+            </select>
+          </td>
+          <td><input type="number" id="ombro-d-cm" step="0.5" placeholder="ex.: -5 ou +3"></td>
+          <td>
+            <select id="ombro-d-class">
+              <option value="">Selecione...</option>
+              <option value="ruim">Ruim</option>
+              <option value="regular">Regular</option>
+              <option value="excelente">Excelente</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td class="grupo">E</td>
+          <td>
+            <select id="ombro-e">
+              <option value="">Selecione...</option>
+              <option value="-1">Mãos não se encontram (−1)</option>
+              <option value="0">Mãos se tocam (0)</option>
+              <option value="1">Mãos se sobrepõem (+1)</option>
+            </select>
+          </td>
+          <td><input type="number" id="ombro-e-cm" step="0.5" placeholder="ex.: -5 ou +3"></td>
+          <td>
+            <select id="ombro-e-class">
+              <option value="">Selecione...</option>
+              <option value="ruim">Ruim</option>
+              <option value="regular">Regular</option>
+              <option value="excelente">Excelente</option>
+            </select>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="legenda">Distância em cm: valor <strong>negativo</strong> quando as mãos não se encontram, <strong>positivo</strong> quando se sobrepõem.</p>
+    <div class="obs">
+      <label for="obs-ombros">Observações</label>
+      <textarea id="obs-ombros" placeholder="Anotações do profissional..."></textarea>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ESTABILIDADE UNIPODAL (COMPLEMENTAR) ================= -->
+<section class="card azul">
+  <div class="titulo">Complementar — Estabilidade Unipodal</div>
+  <div class="subtitulo">Em pé, alternado — avaliar D e E</div>
+  <p class="instrucao"><strong>Como aplicar:</strong> apoio em um único pé, olhos abertos, mãos na cintura. Cronometrar até a perda de estabilidade (uso de apoio, toque do outro pé no chão ou queda do equilíbrio), até o limite de 30 segundos.</p>
+  <div class="conteudo">
+    <table>
+      <thead><tr><th>Medida</th><th class="centro" style="text-align:center">Direito</th><th class="centro" style="text-align:center">Esquerdo</th></tr></thead>
+      <tbody>
+        <tr><td>Tempo mantido (segundos)</td><td class="centro"><input type="number" id="unipodal-tempo-d" min="0" max="30" placeholder="seg"></td><td class="centro"><input type="number" id="unipodal-tempo-e" min="0" max="30" placeholder="seg"></td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:10px"><strong>Mantém a estabilidade sem apoio:</strong></p>
+    <table>
+      <tbody>
+        <tr><td>Direito</td><td class="centro"><div class="simnao"><input type="checkbox" name="unipodal-estavel-d" value="sim" class="chk-obs"></div></td></tr>
+        <tr><td>Esquerdo</td><td class="centro"><div class="simnao"><input type="checkbox" name="unipodal-estavel-e" value="sim" class="chk-obs"></div></td></tr>
+      </tbody>
+    </table>
+    <div class="obs">
+      <label for="obs-unipodal">Observações</label>
+      <textarea id="obs-unipodal" placeholder="Anotações do profissional..."></textarea>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FORÇA DE PREENSÃO MANUAL (COMPLEMENTAR) ================= -->
+<section class="card azul">
+  <div class="titulo">Complementar — Força de Preensão Manual</div>
+  <div class="subtitulo">Em pé, alternado — dinamômetro manual</div>
+  <p class="instrucao"><strong>Como aplicar:</strong> braço estendido ao lado do corpo, realizar a preensão máxima do dinamômetro. Registrar o valor de cada lado.</p>
+  <div class="conteudo">
+    <table>
+      <thead><tr><th>Medida</th><th class="centro" style="text-align:center">Direito</th><th class="centro" style="text-align:center">Esquerdo</th></tr></thead>
+      <tbody>
+        <tr><td>Força de preensão (kg)</td><td class="centro"><input type="number" step="0.1" id="preensao-d" placeholder="kg"></td><td class="centro"><input type="number" step="0.1" id="preensao-e" placeholder="kg"></td></tr>
+      </tbody>
+    </table>
+    <div class="obs">
+      <label for="obs-preensao">Observações</label>
+      <textarea id="obs-preensao" placeholder="Anotações do profissional..."></textarea>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DORSIFLEXÃO DO TORNOZELO (COMPLEMENTAR) ================= -->
+<section class="card azul">
+  <div class="titulo">Complementar — Dorsiflexão do Tornozelo</div>
+  <div class="subtitulo">Ajoelhado, alternado — avaliar D e E</div>
+  <p class="instrucao"><strong>Objetivo:</strong> avaliar a mobilidade de dorsiflexão do tornozelo, indicador de risco de entorse, alterações na mecânica da marcha e compensações no joelho e quadril.</p>
+  <p class="instrucao"><strong>Instrumentos:</strong> fita métrica (cortada com 20 cm), fita adesiva, régua (30 cm) e almofada para apoiar o joelho.</p>
+  <p class="instrucao"><strong>Posicionamento:</strong> o indivíduo fica descalço, em posição de passada, em pé ou ajoelhado, com o pé testado à frente, apontado para a parede a uma distância variável dela. O pé de trás fica afastado, dando estabilidade. O calcanhar do pé testado deve permanecer totalmente apoiado no chão, corpo ereto, mãos apoiadas na parede.</p>
+  <p class="instrucao"><strong>Execução:</strong> o indivíduo avança o joelho em direção à parede (recomendam-se 3 repetições de aquecimento/aprendizagem). O objetivo é tocar a parede com o joelho sem levantar o calcanhar. Se o calcanhar se levantar, reduz-se a distância; se o joelho tocar a parede sem levantar o calcanhar, a distância pode ser aumentada. O teste termina quando a pessoa não consegue mais tocar a parede sem elevar o calcanhar.</p>
+  <p class="instrucao"><strong>Medida:</strong> distância entre o hálux e a parede (cm) — valores típicos entre 10 e 12 cm; distâncias maiores indicam maior mobilidade. Realizar 3 tentativas e usar a média.</p>
+  <div class="conteudo">
+    <table>
+      <thead><tr><th>Tentativa</th><th class="centro" style="text-align:center">Direito (cm)</th><th class="centro" style="text-align:center">Esquerdo (cm)</th></tr></thead>
+      <tbody>
+        <tr><td>1ª tentativa</td><td class="centro"><input type="number" step="0.1" id="dorsi-t1-d" placeholder="cm"></td><td class="centro"><input type="number" step="0.1" id="dorsi-t1-e" placeholder="cm"></td></tr>
+        <tr><td>2ª tentativa</td><td class="centro"><input type="number" step="0.1" id="dorsi-t2-d" placeholder="cm"></td><td class="centro"><input type="number" step="0.1" id="dorsi-t2-e" placeholder="cm"></td></tr>
+        <tr><td>3ª tentativa</td><td class="centro"><input type="number" step="0.1" id="dorsi-t3-d" placeholder="cm"></td><td class="centro"><input type="number" step="0.1" id="dorsi-t3-e" placeholder="cm"></td></tr>
+        <tr><td><strong>Média</strong></td><td class="centro"><input type="number" step="0.1" id="dorsi-media-d" placeholder="cm"></td><td class="centro"><input type="number" step="0.1" id="dorsi-media-e" placeholder="cm"></td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:10px"><strong>Toca a parede sem levantar o calcanhar:</strong></p>
+    <table>
+      <tbody>
+        <tr><td>Direito</td><td class="centro"><div class="simnao"><input type="checkbox" name="dorsi-toca-d" value="sim" class="chk-obs"></div></td></tr>
+        <tr><td>Esquerdo</td><td class="centro"><div class="simnao"><input type="checkbox" name="dorsi-toca-e" value="sim" class="chk-obs"></div></td></tr>
+      </tbody>
+    </table>
+    <p class="legenda">Mobilidade reduzida está associada a maior risco de entorse de tornozelo, alterações na mecânica da marcha, compensações no joelho e quadril, maior risco de lesões esportivas e dificuldade em agachar, saltar e correr. Mobilidade adequada melhora o desempenho funcional, a absorção de impacto, a estabilidade dinâmica e a eficiência biomecânica.</p>
+    <div class="obs">
+      <label for="obs-dorsiflexao">Observações</label>
+      <textarea id="obs-dorsiflexao" placeholder="Anotações do profissional..."></textarea>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AÇÕES ================= -->
+<div class="acoes">
+  <button class="btn-salvar" id="btn-salvar">💾 Salvar Avaliação</button>
+  <button class="btn-pdf" onclick="verRelatorioAtual()">📄 Ver relatório / PDF</button>
+  <button class="btn-limpar" id="btn-limpar">🗑️ Nova Avaliação</button>
+</div>
+<p id="status-msg"></p>
+
+</div><!-- /container -->
+<div id="relatorio-view"></div>
+<div id="site-footer"></div>
+<script src="/assets/js/loader.js" defer></script>
+
+<script>
+/* ============================================================
+   FIREBASE — mesmo projeto do Ecossistema Espaço Saúde
+   ============================================================ */
+const firebaseConfig = {
+  apiKey: "AIzaSyAl2-ZsiA-CH516vPT0S_c-ep4lt-r8HmY",
+  authDomain: "siteespacosaude-a8f6c.firebaseapp.com",
+  projectId: "siteespacosaude-a8f6c",
+  storageBucket: "siteespacosaude-a8f6c.firebasestorage.app",
+  messagingSenderId: "957459647178",
+  appId: "1:957459647178:web:22d68c5875433dd6a88233",
+  measurementId: "G-R3HFTNQDPW"
+};
+if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+const dbFS = firebase.firestore();
+const COLECAO_MULTIFUNCIONAL = 'avaliacoes_multifuncionais';
+
+/* ============================================================
+   AVALIAÇÃO MULTIFUNCIONAL — Espaço Saúde
+   HTML/CSS/JS puro • backup automático em localStorage + Firestore
+   ============================================================ */
+
+const STORAGE_KEY = 'avaliacao_multifuncional_backup';
+const SESSION_KEY = 'espaco_saude_usuario_logado';
+
+function normalizarUsuarioFirestore(doc){
+  const d = doc.data ? doc.data() : doc;
+  let roles = [];
+  if(d.perfil && typeof d.perfil === 'object' && !Array.isArray(d.perfil)){
+    if(d.perfil.administrador === true) roles.push('adm');
+    if(d.perfil.profissional === true) roles.push('profissional');
+  }
+  if(!roles.length && Array.isArray(d.roles)) roles = d.roles;
+  if(!roles.length && typeof d.perfil === 'string') roles = [d.perfil];
+  if(!roles.length && d.profissional === true) roles.push('profissional');
+  return {id:doc.id || d.id || '', nome:d.nome || d.name || '', usuario:d.usuario || d.login || '', roles, ativo:d.ativo !== false};
+}
+function lerSessaoProfissional(){
+  for(const chave of [SESSION_KEY,'espaco_user','area_profissional_usuario','usuario_logado']){
+    try{ const v=JSON.parse(localStorage.getItem(chave)||'null'); if(v) return v; }catch(e){}
+  }
+  return null;
+}
+async function preencherSelectAvaliadores(valorPreferido=''){
+  const select=document.getElementById('aluno-avaliador');
+  if(!select) return;
+  const atual=valorPreferido || select.value || '';
+  try{
+    const snap=await dbFS.collection('usuarios').get();
+    const usuarios=snap.docs.map(normalizarUsuarioFirestore)
+      .filter(u=>u.ativo && u.nome && u.roles.includes('profissional'))
+      .sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));
+    if(!usuarios.length){ select.innerHTML='<option value="">Nenhum profissional cadastrado</option>'; return; }
+    const sessao=lerSessaoProfissional();
+    const logado=sessao ? usuarios.find(u=>u.id===sessao.id || u.usuario===sessao.usuario) : null;
+    select.innerHTML='<option value="">Selecione o avaliador</option>'+usuarios.map(u=>{
+      const sel=(atual && u.id===atual) || (!atual && logado && (u.id===logado.id || u.usuario===logado.usuario));
+      return `<option value="${u.id}" data-nome="${u.nome.replace(/"/g,'&quot;')}" data-usuario="${u.usuario}"${sel?' selected':''}>${u.nome}</option>`;
+    }).join('');
+  }catch(e){
+    console.warn('Não foi possível carregar avaliadores:',e);
+    select.innerHTML='<option value="">Não foi possível carregar avaliadores</option>';
+  }
+}
+function getAvaliadorSelecionado(){
+  const s=document.getElementById('aluno-avaliador');
+  if(!s || !s.value) return {id:'',nome:'',usuario:''};
+  const o=s.options[s.selectedIndex];
+  return {id:s.value,nome:o?.dataset.nome || o?.textContent.trim() || '',usuario:o?.dataset.usuario || ''};
+}
+
+/* ---------- Helpers para gerar células de seleção (checkbox único, sem texto) ---------- */
+// Selecionado = "apresenta o movimento"; não selecionado = "não apresenta".
+function celulaSimNao(nome){
+  return `<td class="centro"><div class="simnao">
+    <input type="checkbox" name="${nome}" value="sim" class="chk-obs">
+  </div></td>`;
+}
+function celulaSim(nome){
+  // Nas tabelas de Cotovelos e Agachamento Overhead o cabeçalho tem só a coluna "Sim"
+  // (checklist de observação). Checkbox único: marcado = apresenta, desmarcado = não apresenta.
+  return `<td class="centro"><div class="simnao">
+    <input type="checkbox" name="${nome}" value="sim" class="chk-obs">
+  </div></td>`;
+}
+// Gera as 6 células (Frontal D/E, Sagital D/E, Transverso D/E) para as tabelas
+// que trazem os três planos de movimento como colunas ao lado dos movimentos observados.
+function celulasPlanos(nome){
+  return ['frontal','sagital','transverso'].map(plano =>
+    celulaSimNao(`${nome}-${plano}-d`) + celulaSimNao(`${nome}-${plano}-e`)
+  ).join('');
+}
+
+/* ---------- AVANÇO/AFUNDO ---------- */
+const avancoLinhas = [
+  {grupo:'Pés', rs:2, mov:'Não alcança a área limite (S)', id:'av-pes-area'},
+  {mov:'Não mantém o alinhamento (F)', id:'av-pes-alin'},
+  {grupo:'Joelhos (S)', rs:3, mov:'Não toca no chão (S)', id:'av-joelho-chao'},
+  {mov:'Movimento para dentro (F)', id:'av-joelho-dentro'},
+  {mov:'Movimento para fora (F)', id:'av-joelho-fora'},
+  {grupo:'Complexo Quadril Pélvico Lombar — Tronco', rs:3, mov:'Flexão (F)', id:'av-tronco-flexao'},
+  {mov:'Flexão lateral (S)', id:'av-tronco-flexlat'},
+  {mov:'Rotação (T)', id:'av-tronco-rot'},
+  {grupo:'Corpo todo', rs:1, mov:'Desequilíbrio', id:'av-corpo-deseq'}
+];
+document.getElementById('tb-avanco').innerHTML = avancoLinhas.map(l=>{
+  const grupo = l.grupo ? `<td class="grupo" rowspan="${l.rs}">${l.grupo}</td>` : '';
+  return `<tr>${grupo}<td>${l.mov}</td>${celulasPlanos(l.id)}</tr>`;
+}).join('');
+
+/* ---------- AGACHAMENTO AFUNDO ---------- */
+// Mesma lógica de observação do Avanço/Afundo, aplicada ao Agachamento Afundo
+// (teste incluído a pedido da Fernanda, na sequência oficial de testes).
+const agachamentoAfundoLinhas = [
+  {grupo:'Pés', rs:2, mov:'Não alcança a área limite (S)', id:'aa-pes-area'},
+  {mov:'Não mantém o alinhamento (F)', id:'aa-pes-alin'},
+  {grupo:'Joelhos (S)', rs:3, mov:'Não toca no chão (S)', id:'aa-joelho-chao'},
+  {mov:'Movimento para dentro (F)', id:'aa-joelho-dentro'},
+  {mov:'Movimento para fora (F)', id:'aa-joelho-fora'},
+  {grupo:'Complexo Quadril Pélvico Lombar — Tronco', rs:3, mov:'Flexão (F)', id:'aa-tronco-flexao'},
+  {mov:'Flexão lateral (S)', id:'aa-tronco-flexlat'},
+  {mov:'Rotação (T)', id:'aa-tronco-rot'},
+  {grupo:'Corpo todo', rs:1, mov:'Desequilíbrio', id:'aa-corpo-deseq'}
+];
+document.getElementById('tb-agachamento-afundo').innerHTML = agachamentoAfundoLinhas.map(l=>{
+  const grupo = l.grupo ? `<td class="grupo" rowspan="${l.rs}">${l.grupo}</td>` : '';
+  return `<tr>${grupo}<td>${l.mov}</td>${celulasPlanos(l.id)}</tr>`;
+}).join('');
+
+/* ---------- COTOVELOS ---------- */
+const cotoveloLinhas = [
+  {mov:'Não mantém o alinhamento', id:'cot-alin'},
+  {mov:'Lombar (hiperextensão)', id:'cot-lombar-hiper'},
+  {mov:'Lombar (flexão)', id:'cot-lombar-flex'},
+  {mov:'Escápula (retração)', id:'cot-escapula'},
+  {mov:'Ombro (elevação)', id:'cot-ombro'},
+  {mov:'Cervical (hiperextensão)', id:'cot-cervical'}
+];
+document.getElementById('tb-cotovelos').innerHTML = cotoveloLinhas.map((l,i)=>{
+  const grupo = i===0 ? `<td class="grupo" rowspan="${cotoveloLinhas.length}"><strong>CQPLL</strong><br>Quadril<br>Pélvico<br>Lombar<br>Cervical</td>` : '';
+  return `<tr>${grupo}<td>${l.mov}</td>${celulaSim(l.id)}</tr>`;
+}).join('');
+
+/* ---------- AGACHAMENTO OVERHEAD ---------- */
+const overheadLinhas = [
+  {obs:'Frontal', obsRs:5, grupo:'Pés', rs:2, mov:'Rotação Externa', id:'oh-pes-rot'},
+  {mov:'Inversão / Eversão', id:'oh-pes-inv'},
+  {grupo:'Tornozelos', rs:1, mov:'Elevação do Calcanhar', id:'oh-torn'},
+  {grupo:'Joelhos', rs:2, mov:'Movimento para dentro', id:'oh-joelho-dentro'},
+  {mov:'Movimento para fora', id:'oh-joelho-fora'},
+  {obs:'Sagital', obsRs:5, grupo:'Complexo Quadril Pélvico Lombar', rs:4, mov:'Quadril — Coxa não paralela ao solo', id:'oh-quadril'},
+  {mov:'Tronco — extensão lombar excessiva (hiperlordose)', id:'oh-tronco-ext'},
+  {mov:'Tronco — flexão lombar excessiva (retroversão)', id:'oh-tronco-flexlomb'},
+  {mov:'Tronco — flexão excessiva', id:'oh-tronco-flex'},
+  {grupo:'Complexo do Ombro', rs:1, mov:'Braços caem para frente', id:'oh-bracos'}
+];
+document.getElementById('tb-overhead').innerHTML = overheadLinhas.map(l=>{
+  const obs = l.obs ? `<td class="grupo" rowspan="${l.obsRs}">${l.obs}</td>` : '';
+  const grupo = l.grupo ? `<td class="grupo" rowspan="${l.rs}">${l.grupo}</td>` : '';
+  return `<tr>${obs}${grupo}<td>${l.mov}</td>${celulaSim(l.id)}</tr>`;
+}).join('');
+
+/* ---------- GATO CRUZADO (SAGITAL + CORPO TODO) ---------- */
+const gatoMovs = [
+  ['Desequilíbrio Estático','deseq-est'],
+  ['Desequilíbrio Dinâmico','deseq-din'],
+  ['Rotação interna do ombro','rot-ombro'],
+  ['Rotação interna do quadril','rot-quadril'],
+  ['Não toca joelho/mão','toca'],
+  ['Membros desalinhados','desalinh']
+];
+function montaGato(tbodyId, prefixo){
+  document.getElementById(tbodyId).innerHTML = gatoMovs.map(([mov,id])=>
+    `<tr><td>${mov}</td>${celulaSimNao(prefixo+id+'-d')}${celulaSimNao(prefixo+id+'-e')}</tr>`
+  ).join('');
+}
+montaGato('tb-gato-sagital','gs-');
+montaGato('tb-gato-corpo','gc-');
+
+/* ---------- ENCURTAMENTOS ---------- */
+const encurtSup = [
+  ['Peitoral Menor','enc-peit-menor'],
+  ['Peitoral Maior — esternocostal/clavicular','enc-peit-ec'],
+  ['Peitoral Maior — abdominal','enc-peit-abd'],
+  ['Latíssimo do Dorso','enc-latissimo']
+];
+const encurtInf = [
+  ['Reto femoral','enc-reto'],
+  ['Iliopsoas','enc-ilio']
+];
+function montaEncurt(tbodyId, lista){
+  document.getElementById(tbodyId).innerHTML = lista.map(([g,id])=>
+    `<tr><td>${g}</td>${celulaSimNao(id+'-d')}${celulaSimNao(id+'-e')}</tr>`
+  ).join('');
+}
+montaEncurt('tb-encurt-sup', encurtSup);
+montaEncurt('tb-encurt-inf', encurtInf);
+
+/* ============================================================
+   CLASSIFICAÇÕES AUTOMÁTICAS
+   ============================================================ */
+
+// Kendall — classificação a partir do ângulo
+function classKendall(a){
+  if(a===''||isNaN(a)) return ['—','—'];
+  a = parseFloat(a);
+  if(a<0||a>90) return ['Ângulo inválido','—'];
+  if(a<15)  return ['NORMAL','EXCELENTE – 5'];
+  if(a<30)  return ['BOM +','MUITO BOM – 4'];
+  if(a<45)  return ['BOM','BOM – 3'];
+  if(a<60)  return ['BOM −','REGULAR – 2'];
+  if(a<75)  return ['REGULAR +','FRACO – 1'];
+  return ['REGULAR −','MUITO FRACO – 0,5'];
+}
+function ligaKendall(lado){
+  const inp = document.getElementById('kendall-'+lado);
+  inp.addEventListener('input', ()=>{
+    const [c,img] = classKendall(inp.value);
+    document.getElementById('kendall-'+lado+'-class').textContent = c;
+    document.getElementById('kendall-'+lado+'-img').textContent = img;
+    backupLocal();
+  });
+}
+ligaKendall('d'); ligaKendall('e');
+
+// Prancha ventral
+function classPrancha(s){
+  if(s===''||isNaN(s)) return '—';
+  s = parseFloat(s);
+  if(s<=20) return 'FRACO';
+  if(s<=40) return 'REGULAR';
+  if(s<=60) return 'BOM';
+  if(s<=80) return 'MUITO BOM';
+  return 'EXCELENTE';
+}
+document.getElementById('prancha-seg').addEventListener('input', e=>{
+  document.getElementById('prancha-class').textContent = classPrancha(e.target.value);
+  backupLocal();
+});
+
+// Flexão do quadril alternado
+function classFlexQ(a){
+  if(a===''||isNaN(a)) return '—';
+  a = parseFloat(a);
+  if(a<40) return 'Fraco – 1';
+  if(a<60) return 'Regular – 2';
+  if(a<80) return 'Bom – 3';
+  if(a<=110) return 'Muito Bom – 4';
+  return 'Excelente – 5';
+}
+['d','e'].forEach(lado=>{
+  document.getElementById('flexq-'+lado).addEventListener('input', e=>{
+    document.getElementById('flexq-'+lado+'-class').textContent = classFlexQ(e.target.value);
+    backupLocal();
+  });
+});
+
+function atualizarCamposOutras(){
+  const pares=[
+    ['anam-doencas-outras-check','campo-anam-doencas-outras'],
+    ['anam-familiar-outras-check','campo-anam-familiar-outras']
+  ];
+  pares.forEach(([checkId,campoId])=>{
+    const check=document.getElementById(checkId), campo=document.getElementById(campoId);
+    if(check&&campo) campo.classList.toggle('ativo',check.checked);
+  });
+}
+document.addEventListener('change',e=>{
+  if(e.target && (e.target.id==='anam-doencas-outras-check'||e.target.id==='anam-familiar-outras-check')) atualizarCamposOutras();
+});
+
+/* ============================================================
+   BACKUP LOCAL + SALVAR
+   ============================================================ */
+
+function coletaDados(){
+  const dados = {inputs:{}, radios:{}, checkboxes:{}, updatedAt: new Date().toISOString()};
+  document.querySelectorAll('input[type=text],input[type=number],input[type=date],textarea,select').forEach(el=>{
+    if(el.id) dados.inputs[el.id] = el.value;
+  });
+  document.querySelectorAll('input[type=radio]:checked').forEach(el=>{
+    dados.radios[el.name] = el.value;
+  });
+  document.querySelectorAll('input[type=checkbox]:checked').forEach(el=>{
+    if(!dados.checkboxes[el.name]) dados.checkboxes[el.name]=[];
+    dados.checkboxes[el.name].push(el.value);
+  });
+  return dados;
+}
+
+function restauraDados(dados){
+  if(!dados) return;
+  Object.entries(dados.inputs||{}).forEach(([id,v])=>{
+    const el = document.getElementById(id);
+    if(el){ el.value = v; el.dispatchEvent(new Event('input')); el.dispatchEvent(new Event('change')); }
+  });
+  Object.entries(dados.radios||{}).forEach(([name,v])=>{
+    const el = document.querySelector(`input[name="${name}"][value="${v}"]`);
+    if(el) el.checked = true;
+  });
+  Object.entries(dados.checkboxes||{}).forEach(([name,valores])=>{
+    (valores||[]).forEach(v=>{ const el=document.querySelector(`input[type=checkbox][name="${name}"][value="${v}"]`); if(el) el.checked=true; });
+  });
+  atualizarCamposOutras();
+}
+
+// O rascunho local é um só por navegador, sem dono. Quando a tela está ligada a
+// uma avaliação ou pessoa específica (editar, próxima avaliação), ele fica
+// desligado — senão os dados da última pessoa digitada voltavam na tela.
+function rascunhoAtivo(){
+  return !/[?&](id|edit|novo|aluno|base|localEdit)=/.test(location.search);
+}
+function backupLocal(){
+  if(!rascunhoAtivo()) return;
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(coletaDados())); }catch(e){}
+}
+
+// Ficha = "Dados do Aluno" + "Anamnese" (as duas primeiras seções). O resto são testes.
+function filtrarSomenteFicha(dados){
+  const secoes = Array.from(document.querySelectorAll('#formulario-view > section.card')).slice(0, 2);
+  const ids = new Set(), nomes = new Set();
+  secoes.forEach(s => s.querySelectorAll('input, textarea, select').forEach(el => {
+    if(el.id) ids.add(el.id);
+    if(el.name) nomes.add(el.name);
+  }));
+  // Data e avaliador são sempre os da avaliação atual.
+  ids.delete('aluno-data'); ids.delete('aluno-avaliador');
+  const filtra = (obj, permitidos) => Object.fromEntries(Object.entries(obj || {}).filter(([k]) => permitidos.has(k)));
+  return {inputs: filtra(dados.inputs, ids), radios: filtra(dados.radios, nomes), checkboxes: filtra(dados.checkboxes, nomes)};
+}
+
+// Próxima avaliação da mesma pessoa, aberta pela Área do Profissional
+// (?novo=1&aluno=Nome&base=ID): copia os dados do aluno e a anamnese da
+// avaliação anterior e deixa todos os testes em branco.
+async function carregarBaseNovaAvaliacao(q){
+  const campoData = document.getElementById('aluno-data');
+  if(campoData && !campoData.value){
+    const d = new Date(); campoData.value = new Date(d.getTime() - d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+  }
+  const baseId = q.get('base');
+  if(!baseId || (q.get('baseTipo') && q.get('baseTipo') !== 'Multifuncional')) return;
+  try{
+    const snap = await dbFS.collection(q.get('baseColecao') || COLECAO_MULTIFUNCIONAL).doc(baseId).get();
+    if(!snap.exists) return;
+    const anterior = snap.data();
+    restauraDados(filtrarSomenteFicha(anterior.respostas || anterior.dados || {}));
+    statusMsg.textContent = 'Nova avaliação: dados do aluno e anamnese copiados da avaliação anterior. Preencha os testes.';
+    statusMsg.className = 'ok';
+  }catch(e){ console.error('Não foi possível carregar a avaliação anterior.', e); }
+}
+
+// backup automático em qualquer alteração
+document.addEventListener('input', backupLocal);
+document.addEventListener('change', backupLocal);
+
+// restaurar ao abrir
+document.addEventListener('DOMContentLoaded', async ()=>{
+  const q = new URLSearchParams(location.search);
+  const localEdit = q.get('localEdit') === '1';
+
+  if(localEdit){
+    try{
+      const registro = JSON.parse(localStorage.getItem('avaliacao_multifuncional_edicao_local') || 'null');
+      if(registro){
+        await preencherSelectAvaliadores(registro.avaliadorId || registro.profissionalId || '');
+        restauraDados(registro.respostas || registro.dados || registro);
+        statusMsg.textContent = 'Backup local aberto para edição. Ao salvar, o sistema tentará sincronizar com o Firebase.';
+        statusMsg.className = 'ok';
+        return;
+      }
+    }catch(e){ console.error('Falha ao abrir backup local para edição.', e); }
+  }
+
+  await preencherSelectAvaliadores();
+  try{
+    const salvo = localStorage.getItem(STORAGE_KEY);
+    if(salvo && rascunhoAtivo()) restauraDados(JSON.parse(salvo));
+  }catch(e){}
+  if(q.get('novo') === '1' && !q.get('id') && !q.get('edit')) await carregarBaseNovaAvaliacao(q);
+  carregarRelatorioDaURL();
+});
+
+/* ============================================================
+   RELATÓRIO UNIFICADO
+   Primeira página: relatório profissional completo.
+   Página seguinte: impressão integral da ficha preenchida.
+   ============================================================ */
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function dataBR(v){if(!v)return '—'; const [a,m,d]=String(v).split('-'); return d&&m&&a?`${d}/${m}/${a}`:v;}
+function criarFichaSomenteLeitura(){
+  const origem=document.getElementById('formulario-view');
+  const clone=origem.cloneNode(true);
+  clone.removeAttribute('id'); clone.classList.add('ficha-impressao');
+  clone.querySelectorAll('.acoes,#status-msg').forEach(e=>e.remove());
+  clone.querySelectorAll('input,textarea,select').forEach(el=>{
+    let texto='—';
+    if(el.type==='radio' || el.type==='checkbox'){
+      const span=document.createElement('span');
+      span.textContent=el.checked?'☑':'☐';
+      el.replaceWith(span); return;
+    }
+    if(el.tagName==='SELECT') texto=el.options[el.selectedIndex]?.textContent?.trim() || '—';
+    else texto=el.value?.trim() || '—';
+    const span=document.createElement(el.tagName==='TEXTAREA'?'div':'span');
+    span.className='valor-relatorio'; span.textContent=texto;
+    el.replaceWith(span);
+  });
+  return clone.innerHTML;
+}
+function analisarAvaliacao(dados){
+  const inputs=dados.inputs||{};
+  const checkboxes=dados.checkboxes||{};
+  // Cada checkbox marcado (valor 'sim') representa um marcador de movimento observado.
+  const marcados = Object.keys(checkboxes).filter(k=>(checkboxes[k]||[]).includes('sim'));
+  const alteracoes = marcados.length;
+  // Assimetria: o marcador foi observado só de um lado (D ou E), não dos dois.
+  const lados = {};
+  marcados.forEach(k=>{
+    if(k.endsWith('-d')){ const b=k.slice(0,-2); lados[b]=lados[b]||{}; lados[b].d=true; }
+    else if(k.endsWith('-e')){ const b=k.slice(0,-2); lados[b]=lados[b]||{}; lados[b].e=true; }
+  });
+  const assimetrias = Object.entries(lados).filter(([,s])=>!(s.d&&s.e)).map(([b])=>b);
+  const pontos=[];
+  if(alteracoes) pontos.push(`Foram identificados ${alteracoes} marcadores de movimento que merecem atenção na prescrição.`);
+  if(assimetrias.length) pontos.push(`Há ${assimetrias.length} diferença(s) entre lado direito e esquerdo; priorizar controle, simetria e progressão individualizada.`);
+  const kd=parseFloat(inputs['kendall-d']), ke=parseFloat(inputs['kendall-e']);
+  if((!isNaN(kd)&&kd>=45)||(!isNaN(ke)&&ke>=45)) pontos.push('O teste de Kendall sugere necessidade de trabalho específico de controle do core e mobilidade do quadril.');
+  const prancha=parseFloat(inputs['prancha-seg']);
+  if(!isNaN(prancha)&&prancha<=40) pontos.push('A resistência do core na prancha ventral está em faixa fraca/regular e deve evoluir gradualmente.');
+  if(!pontos.length) pontos.push('Não foram registrados marcadores relevantes de compensação; manter acompanhamento e progressão conforme tolerância.');
+  return {alteracoes,assimetrias,pontos};
+}
+function valorCampo(id, padrao='—'){
+  const el=document.getElementById(id);
+  if(!el) return padrao;
+  if(el.tagName==='SELECT') return el.options[el.selectedIndex]?.textContent?.trim() || padrao;
+  return el.value?.trim() || padrao;
+}
+function valorRadio(nome, padrao='—'){
+  const el=document.querySelector(`input[name="${nome}"]:checked`);
+  if(!el) return padrao;
+  const rotulo=el.closest('label')?.textContent?.trim();
+  return rotulo || el.value || padrao;
+}
+function valoresCheck(nome){
+  const vals=[...document.querySelectorAll(`input[name="${nome}"]:checked`)].map(el=>el.closest('label')?.textContent?.trim()||el.value);
+  return vals.length?vals.join(', '):'Nenhuma opção selecionada';
+}
+/* ============================================================
+   RELATÓRIO — ordem padronizada com a Avaliação Longev:
+     1) Análise: nome da pessoa, análise da avaliação, resumo, avaliação final e pontos de atenção
+     2) Resumo dos testes físicos
+     3) Ficha preenchida completa (identificação, histórico médico, familiar, ...)
+   ============================================================ */
+/* Os montadores do relatório (análise, resumo dos testes e ficha) foram
+   movidos para /assets/js/relatorio-espaco-saude.js, compartilhado com a
+   Avaliação Longev e a Área do Profissional. */
+
+/* O formato do relatório vive em /assets/js/relatorio-espaco-saude.js —
+   o mesmo usado pela Avaliação Longev e pela Área do Profissional. Aqui só
+   montamos o "documento" no formato em que ele é salvo no Firestore. */
+function documentoAvaliacao(dados,meta={}){
+  return {
+    tipo:'Multifuncional',
+    nome: meta.nome || meta.aluno || (dados.inputs||{})['aluno-nome'] || '',
+    aluno: meta.aluno || meta.nome || '',
+    dataAvaliacao: meta.dataAvaliacao || (dados.inputs||{})['aluno-data'] || '',
+    avaliador: meta.avaliador || meta.profissionalNome || '',
+    profissionalNome: meta.profissionalNome || meta.avaliador || '',
+    respostas: dados
+  };
+}
+function montarRelatorio(dados,meta={}){
+  if(typeof ESRelatorio === 'undefined'){
+    console.error('relatorio-espaco-saude.js não carregou.');
+    return '<p>Não foi possível montar o relatório: o componente de relatório não carregou. Recarregue a página.</p>';
+  }
+  ESRelatorio.aplicarEstilo();
+  const acoes = '<button onclick="imprimirRelatorioMulti()">Imprimir / Salvar em PDF</button>'
+    + '<button class="es-sec" onclick="baixarPDFRelatorioMulti()">Baixar PDF</button>'
+    + '<button class="es-sec" onclick="voltarFormulario()">Voltar à ficha</button>';
+  return ESRelatorio.montar(documentoAvaliacao(dados,meta), {tipo:'Multifuncional', acoes: acoes});
+}
+/* Guarda o último documento exibido, para os botões de imprimir/baixar. */
+let documentoRelatorioAtual = null;
+function imprimirRelatorioMulti(){
+  if(!documentoRelatorioAtual){ window.print(); return; }
+  ESRelatorio.imprimir(documentoRelatorioAtual);
+}
+async function baixarPDFRelatorioMulti(){
+  if(!documentoRelatorioAtual) return;
+  await ESRelatorio.baixarPDF(documentoRelatorioAtual);
+}
+function exibirRelatorio(dados,meta={}){
+  documentoRelatorioAtual = documentoAvaliacao(dados,meta);
+  document.getElementById('relatorio-view').innerHTML=montarRelatorio(dados,meta);
+  document.getElementById('relatorio-view').style.display='block';
+  document.getElementById('formulario-view').style.display='none';
+  document.getElementById('formulario-view').classList.add('relatorio-ativo');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function verRelatorioAtual(){
+  const nome = document.getElementById('aluno-nome').value.trim();
+  const sel = (typeof getAvaliadorSelecionado === 'function') ? getAvaliadorSelecionado() : {nome:''};
+  exibirRelatorio(coletaDados(), {
+    nome: nome,
+    aluno: nome,
+    dataAvaliacao: document.getElementById('aluno-data').value || '',
+    avaliador: sel.nome || '',
+    profissionalNome: sel.nome || ''
+  });
+}
+function voltarFormulario(){
+  document.getElementById('relatorio-view').style.display='none';
+  document.getElementById('formulario-view').style.display='block';
+  document.getElementById('formulario-view').classList.remove('relatorio-ativo');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+async function carregarRelatorioDaURL(){
+  const q=new URLSearchParams(location.search);
+  const id=q.get('id')||q.get('edit')||q.get('avaliacao')||q.get('relatorio');
+  if(!id || id==='1' || id==='true') return;
+  try{
+    const snap=await dbFS.collection(q.get('colecao')||COLECAO_MULTIFUNCIONAL).doc(id).get();
+    if(!snap.exists) throw new Error('Avaliação não encontrada');
+    const a={id:snap.id,...snap.data()};
+    await preencherSelectAvaliadores(a.avaliadorId||a.profissionalId||'');
+    restauraDados(a.respostas||a.dados||{});
+    exibirRelatorio(a.respostas||a.dados||{},a);
+  }catch(e){console.error(e); statusMsg.textContent='Não foi possível abrir o relatório salvo.'; statusMsg.className='erro';}
+}
+
+/* ---------- Botão Salvar ---------- */
+const btnSalvar = document.getElementById('btn-salvar');
+const statusMsg = document.getElementById('status-msg');
+
+btnSalvar.addEventListener('click', async ()=>{
+  const nome = document.getElementById('aluno-nome').value.trim();
+  if(!nome){
+    statusMsg.textContent = 'Informe o nome do aluno antes de salvar.';
+    statusMsg.className = 'erro';
+    document.getElementById('aluno-nome').focus();
+    return;
+  }
+  const avaliadorSel = getAvaliadorSelecionado();
+  if(!avaliadorSel.id){
+    statusMsg.textContent = 'Selecione o avaliador antes de salvar.'; statusMsg.className='erro';
+    document.getElementById('aluno-avaliador').focus(); return;
+  }
+  btnSalvar.disabled = true;
+  btnSalvar.textContent = 'Salvando…';
+  statusMsg.textContent = '';
+
+  // Backup local imediato (padrão do fluxo do ecossistema)
+  const dados = coletaDados();
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(dados)); }catch(e){}
+
+  const htmlRelatorioUnificado = montarRelatorio(dados,{nome,aluno:nome,dataAvaliacao:document.getElementById('aluno-data').value || '',avaliador:avaliadorSel.nome,profissionalNome:avaliadorSel.nome});
+
+  const payload = {
+    nome: nome,
+    aluno: nome,
+    dataAvaliacao: document.getElementById('aluno-data').value || '',
+    avaliador: avaliadorSel.nome,
+    avaliadorId: avaliadorSel.id,
+    profissionalNome: avaliadorSel.nome,
+    profissionalId: avaliadorSel.id,
+    profissionalUsuario: avaliadorSel.usuario,
+    tipo: 'Multifuncional',
+    status: 'salva',
+    respostas: dados,
+    relatorioHTML: htmlRelatorioUnificado,
+    relatorioHTMLImpressao: htmlRelatorioUnificado,
+    relatorioVersao: 4,
+    updatedAt: new Date().toISOString()
+  };
+
+  try{
+    // Atualiza o documento existente quando a avaliação foi aberta pelo painel.
+    // Caso seja um backup local ou uma avaliação nova, cria um documento no Firestore.
+    const qSalvar = new URLSearchParams(location.search);
+    const idExistente = qSalvar.get('id') || qSalvar.get('edit');
+    const colecaoExistente = qSalvar.get('colecao') || COLECAO_MULTIFUNCIONAL;
+    let docRef;
+
+    if(idExistente && qSalvar.get('localEdit') !== '1'){
+      docRef = dbFS.collection(colecaoExistente).doc(idExistente);
+      await docRef.set({
+        ...payload,
+        relatorioVersao: 4,
+        atualizadoEm: firebase.firestore.FieldValue.serverTimestamp()
+      }, {merge:true});
+    }else{
+      docRef = await dbFS.collection(COLECAO_MULTIFUNCIONAL).add({
+        ...payload,
+        relatorioVersao: 4,
+        criadoEm: firebase.firestore.FieldValue.serverTimestamp(),
+        atualizadoEm: firebase.firestore.FieldValue.serverTimestamp()
+      });
+    }
+
+    payload.id = docRef.id;
+    payload.relatorioUrl = `${location.origin}${location.pathname}?id=${docRef.id}&colecao=${COLECAO_MULTIFUNCIONAL}`;
+
+    // A partir daqui esta tela passa a editar a avaliação salva: salvar de novo
+    // atualiza o mesmo documento (não cria uma cópia) e recarregar reabre o que foi salvo.
+    if(window.history && window.history.replaceState){
+      window.history.replaceState({}, document.title, `${location.pathname}?id=${encodeURIComponent(docRef.id)}&colecao=${encodeURIComponent(idExistente && qSalvar.get('localEdit') !== '1' ? colecaoExistente : COLECAO_MULTIFUNCIONAL)}`);
+    }
+    try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
+
+    // Após sincronizar, remove o registro local correspondente para evitar duplicidade no painel.
+    try{
+      const registroLocal = JSON.parse(localStorage.getItem('avaliacao_multifuncional_edicao_local') || 'null');
+      const hist = JSON.parse(localStorage.getItem('avaliacoes_multifuncionais') || '[]');
+      const nomeNorm = String(payload.nome || '').trim().toLowerCase();
+      const dataNorm = String(payload.dataAvaliacao || '');
+      const novaLista = hist.filter(x => {
+        if(registroLocal && String(x.id || '') === String(registroLocal.id || '')) return false;
+        const mesmoNome = String(x.nome || x.aluno || '').trim().toLowerCase() === nomeNorm;
+        const mesmaData = String(x.dataAvaliacao || x.data || '') === dataNorm;
+        return !(mesmoNome && mesmaData && (x._apenasLocal || String(x.id || '').startsWith('local_')));
+      });
+      localStorage.setItem('avaliacoes_multifuncionais', JSON.stringify(novaLista));
+      localStorage.removeItem('avaliacao_multifuncional_edicao_local');
+    }catch(e){}
+
+    statusMsg.textContent = '✅ Avaliação salva com sucesso!';
+    statusMsg.className = 'ok';
+    btnSalvar.textContent = 'Salvo!';
+    setTimeout(()=>{ btnSalvar.disabled=false; btnSalvar.textContent='💾 Salvar Avaliação'; exibirRelatorio(dados,payload); }, 700);
+  }catch(e){
+    console.error(e);
+    // Mesmo se o Firestore falhar, mantém o backup local para não perder o preenchimento
+    try{
+      const hist = JSON.parse(localStorage.getItem('avaliacoes_multifuncionais')||'[]');
+      hist.push({...payload, id: 'local_'+Date.now(), _apenasLocal:true});
+      localStorage.setItem('avaliacoes_multifuncionais', JSON.stringify(hist));
+    }catch(e2){}
+    statusMsg.textContent = '⚠️ Não foi possível salvar no servidor. Um backup local foi mantido — tente novamente com internet.';
+    statusMsg.className = 'erro';
+    btnSalvar.disabled = false;
+    btnSalvar.textContent = '💾 Salvar Avaliação';
+  }
+});
+
+/* ---------- Botão Nova Avaliação ---------- */
+document.getElementById('btn-limpar').addEventListener('click', ()=>{
+  if(!confirm('Limpar todos os campos e iniciar uma nova avaliação?')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  // Desliga a tela da avaliação anterior: o próximo "Salvar" cria uma avaliação nova.
+  if(window.history && window.history.replaceState) window.history.replaceState({}, document.title, location.pathname);
+  document.querySelectorAll('input[type=text],input[type=number],input[type=date],textarea').forEach(el=>el.value='');
+  document.querySelectorAll('select').forEach(el=>el.selectedIndex=0);
+  preencherSelectAvaliadores();
+  document.querySelectorAll('input[type=radio],input[type=checkbox]').forEach(el=>el.checked=false);
+  atualizarCamposOutras();
+  document.querySelectorAll('.classificacao-auto').forEach(el=>el.textContent='—');
+  statusMsg.textContent='';
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+// Nova avaliação periódica aberta pela Área do Profissional (?aluno=Nome):
+// preenche o nome da pessoa depois que o rascunho local for restaurado.
+window.addEventListener('load', () => setTimeout(() => {
+  const q = new URLSearchParams(location.search);
+  const aluno = q.get('aluno');
+  const campo = document.getElementById('aluno-nome');
+  if (!aluno || q.get('id') || q.get('edit') || !campo) return;
+  campo.value = aluno;
+  campo.dispatchEvent(new Event('input', {bubbles:true}));
+  campo.dispatchEvent(new Event('change', {bubbles:true}));
+}, 300));
+</script>
+</body>
+</html>

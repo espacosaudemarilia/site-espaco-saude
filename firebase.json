@@ -1,10 +1,76 @@
 {
   "hosting": {
-    "public": ".",
+    "public": "pages",
     "ignore": [
       "firebase.json",
       "**/.*",
-      "**/node_modules/**"
+      "**/node_modules/**",
+      "**/*.bak"
+    ],
+    "redirects": [
+      {
+        "source": "/imersao-longev",
+        "destination": "/",
+        "type": 302
+      },
+      {
+        "source": "/imersao-longev/",
+        "destination": "/",
+        "type": 302
+      },
+      {
+        "source": "/imersao-longev/index.html",
+        "destination": "/",
+        "type": 302
+      },
+      {
+        "source": "/capacitacao-longev{,/**}",
+        "destination": "/longev/capacitacao/",
+        "type": 301
+      },
+      {
+        "source": "/software-longev{,/**}",
+        "destination": "/longev/sistema/",
+        "type": 301
+      }
+    ],
+    "headers": [
+      {
+        "source": "**/*.@(woff2|woff|ttf|otf|eot)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=31536000, immutable"
+          }
+        ]
+      },
+      {
+        "source": "**/*.@(webp|avif|jpg|jpeg|png|gif|svg|ico)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=2592000"
+          }
+        ]
+      },
+      {
+        "source": "**/*.@(css|js)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=604800"
+          }
+        ]
+      },
+      {
+        "source": "**/*.html",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=0, must-revalidate"
+          }
+        ]
+      }
     ]
   }
 }
