@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Programa de Treino LONGEV 60+ · Espaço Saúde</title>
+<meta name="description" content="Programa de Treino LONGEV 60+ do Estúdio Funcional Espaço Saúde: o guia do dia com aquecimento da coluna, respiração, treino, caminhada leve e relaxamento, acompanhado pela nossa equipe."/>
+<meta name="robots" content="noindex"/>
+<meta name="theme-color" content="#0f2a44"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-title" content="LONGEV 60+"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/assets/css/menu.css"/>
+<link rel="stylesheet" href="treino.css"/>
+</head>
+<body>
+<div id="site-header"></div>
+
+<div class="app" id="app">
+  <!-- Carregando -->
+  <div class="loading" id="loading" hidden><span class="spin"></span><p>Carregando…</p></div>
+
+  <!-- ===================== ENTRADA ===================== -->
+  <section class="view view--login" id="view-login" hidden>
+    <div class="login">
+      <div class="login__brand">
+        <img src="/revistas/9-edicao/assets/logo-longev-white.webp" alt="LONGEV" width="160" height="56"/>
+        <p class="login__kicker">Estúdio Funcional Espaço Saúde</p>
+        <h1>Programa de Treino<br/><span>LONGEV 60+</span></h1>
+        <p class="login__lead">Seu guia do dia: coluna ao acordar, respiração, treino, caminhada leve e relaxamento para a noite. Com a nossa equipe sempre por perto.</p>
+      </div>
+      <div class="login__card">
+        <div class="seg" role="tablist" aria-label="Tipo de acesso">
+          <button type="button" role="tab" class="seg__btn is-on" data-login-tab="aluno" aria-selected="true">Sou aluno</button>
+          <button type="button" role="tab" class="seg__btn" data-login-tab="prof" aria-selected="false">Sou profissional</button>
+        </div>
+        <form id="form-login" autocomplete="on" novalidate>
+          <p class="login__hint" id="login-hint">Use o usuário e a senha que o seu professor entregou.</p>
+          <label for="login-usuario">Usuário</label>
+          <input class="field field--big" id="login-usuario" name="usuario" autocomplete="username" autocapitalize="none" spellcheck="false" required/>
+          <label for="login-senha">Senha</label>
+          <div class="pass">
+            <input class="field field--big" id="login-senha" name="senha" type="password" autocomplete="current-password" required/>
+            <button type="button" class="pass__eye" data-toggle-pass="login-senha" aria-label="Mostrar senha">Mostrar</button>
+          </div>
+          <p class="erro" id="login-erro" role="alert" hidden></p>
+          <button class="btn btn--primary btn--block btn--big" type="submit">Entrar</button>
+          <p class="login__help" id="login-help">Esqueceu a senha? Fale com o seu professor ou com a gente no <a href="https://wa.me/5514998112025" target="_blank" rel="noopener">WhatsApp</a>.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ALUNO ===================== -->
+  <section class="view view--aluno" id="view-aluno" hidden>
+    <header class="top">
+      <div>
+        <p class="top__kicker">Programa de Treino LONGEV 60+</p>
+        <h1 class="top__title">Olá, <span id="al-nome"></span>!</h1>
+        <p class="top__date" id="al-data"></p>
+      </div>
+      <div class="top__actions">
+        <button type="button" class="btn btn--ghost" data-al-tab="conta">Minha conta</button>
+        <button type="button" class="btn btn--ghost" data-sair>Sair</button>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Seções">
+      <button type="button" class="tabs__btn is-on" data-al-tab="hoje">Guia do dia</button>
+      <button type="button" class="tabs__btn" data-al-tab="avaliacao">Minha avaliação</button>
+      <button type="button" class="tabs__btn" data-al-tab="mensagens">Fale com a gente <b class="badge" id="al-badge" hidden></b></button>
+    </nav>
+
+    <!-- Guia do dia -->
+    <div class="panel" data-al-panel="hoje">
+      <div class="days" id="al-dias" role="tablist" aria-label="Dia da semana"></div>
+      <div class="progress-card" id="al-progresso"></div>
+      <div id="al-guia"></div>
+      <div class="side-grid">
+        <section class="card agua" id="al-agua"></section>
+        <section class="card dica" id="al-dica"></section>
+      </div>
+      <p class="safety">Faça cada exercício no seu ritmo. Se sentir dor, tontura, falta de ar ou mal-estar, pare e avise a nossa equipe.</p>
+    </div>
+
+    <!-- Avaliação -->
+    <div class="panel" data-al-panel="avaliacao" hidden>
+      <div id="al-avaliacao"></div>
+    </div>
+
+    <!-- Mensagens -->
+    <div class="panel" data-al-panel="mensagens" hidden>
+      <section class="card chat">
+        <h2 class="card__title">Fale com a gente</h2>
+        <p class="muted">Deixe sua dúvida ou conte como foi o treino. A equipe do Espaço Saúde responde por aqui.</p>
+        <div class="chat__list" id="al-chat"></div>
+        <form class="chat__form" id="al-chat-form">
+          <label class="sr" for="al-chat-texto">Sua mensagem</label>
+          <textarea class="field" id="al-chat-texto" rows="3" maxlength="1500" placeholder="Escreva aqui a sua mensagem" required></textarea>
+          <button class="btn btn--primary btn--big" type="submit">Enviar mensagem</button>
+        </form>
+      </section>
+    </div>
+
+    <!-- Conta -->
+    <div class="panel" data-al-panel="conta" hidden>
+      <section class="card narrow">
+        <h2 class="card__title">Trocar minha senha</h2>
+        <form id="al-senha-form" novalidate>
+          <label for="al-senha-atual">Senha atual</label>
+          <input class="field field--big" id="al-senha-atual" type="password" autocomplete="current-password" required/>
+          <label for="al-senha-nova">Nova senha (pelo menos 4 caracteres)</label>
+          <input class="field field--big" id="al-senha-nova" type="password" autocomplete="new-password" minlength="4" required/>
+          <p class="erro" id="al-senha-erro" role="alert" hidden></p>
+          <p class="ok" id="al-senha-ok" hidden>Senha trocada.</p>
+          <button class="btn btn--primary btn--big" type="submit">Salvar nova senha</button>
+        </form>
+      </section>
+    </div>
+  </section>
+
+  <!-- ===================== PROFISSIONAL ===================== -->
+  <section class="view view--prof" id="view-prof" hidden>
+    <header class="top top--prof">
+      <div>
+        <p class="top__kicker">Programa de Treino LONGEV 60+ · Painel da equipe</p>
+        <h1 class="top__title" id="pf-nome"></h1>
+        <p class="top__date" id="pf-perfil"></p>
+      </div>
+      <div class="top__actions">
+        <a class="btn btn--ghost" href="/area-profissional/">Área do Profissional</a>
+        <button type="button" class="btn btn--ghost" data-sair>Sair</button>
+      </div>
+    </header>
+    <nav class="tabs" aria-label="Seções do painel">
+      <button type="button" class="tabs__btn is-on" data-pf-tab="alunos">Alunos</button>
+      <button type="button" class="tabs__btn" data-pf-tab="mensagens">Mensagens <b class="badge" id="pf-badge" hidden></b></button>
+      <button type="button" class="tabs__btn" data-pf-tab="biblioteca">Biblioteca de exercícios</button>
+      <button type="button" class="tabs__btn" data-pf-tab="dicas">Dicas</button>
+    </nav>
+
+    <!-- Lista de alunos -->
+    <div class="panel" data-pf-panel="alunos">
+      <div class="toolbar">
+        <input class="field" id="pf-busca" type="search" placeholder="Buscar aluno pelo nome" aria-label="Buscar aluno"/>
+        <select class="field field--auto" id="pf-filtro" aria-label="Filtrar alunos">
+          <option value="meus">Meus alunos</option>
+          <option value="todos">Todos os alunos</option>
+        </select>
+        <button type="button" class="btn btn--primary" id="pf-novo-aluno">+ Novo aluno</button>
+      </div>
+      <div class="list" id="pf-alunos"></div>
+    </div>
+
+    <!-- Aluno selecionado -->
+    <div class="panel" data-pf-panel="aluno" hidden>
+      <button type="button" class="link-back" id="pf-voltar">← Voltar para os alunos</button>
+      <div class="aluno-head" id="pf-aluno-head"></div>
+      <nav class="subtabs" aria-label="Seções do aluno">
+        <button type="button" class="subtabs__btn is-on" data-pa-tab="plano">Plano semanal</button>
+        <button type="button" class="subtabs__btn" data-pa-tab="avaliacao">Avaliação</button>
+        <button type="button" class="subtabs__btn" data-pa-tab="mensagens">Mensagens</button>
+        <button type="button" class="subtabs__btn" data-pa-tab="acesso">Dados e acesso</button>
+      </nav>
+      <div data-pa-panel="plano"><div id="pf-plano"></div></div>
+      <div data-pa-panel="avaliacao" hidden><div id="pf-avaliacao"></div></div>
+      <div data-pa-panel="mensagens" hidden>
+        <section class="card chat">
+          <div class="chat__list" id="pf-chat"></div>
+          <form class="chat__form" id="pf-chat-form">
+            <label class="sr" for="pf-chat-texto">Resposta</label>
+            <textarea class="field" id="pf-chat-texto" rows="3" maxlength="1500" placeholder="Escreva a resposta para o aluno" required></textarea>
+            <button class="btn btn--primary" type="submit">Enviar resposta</button>
+          </form>
+        </section>
+      </div>
+      <div data-pa-panel="acesso" hidden><div id="pf-acesso"></div></div>
+    </div>
+
+    <!-- Caixa de mensagens -->
+    <div class="panel" data-pf-panel="mensagens" hidden>
+      <div class="list" id="pf-inbox"></div>
+    </div>
+
+    <!-- Biblioteca -->
+    <div class="panel" data-pf-panel="biblioteca" hidden>
+      <div class="toolbar">
+        <select class="field field--auto" id="bib-filtro" aria-label="Filtrar por parte do dia"></select>
+        <button type="button" class="btn btn--primary" id="bib-novo">+ Novo exercício</button>
+        <button type="button" class="btn btn--ghost" id="bib-seed" hidden>Criar a biblioteca inicial</button>
+      </div>
+      <p class="muted">Monte aqui o portfólio de exercícios adaptados. Cada exercício pode ter o vídeo (YouTube ou Google Drive) e a orientação. Depois é só escolher na hora de montar o plano do aluno.</p>
+      <div class="list" id="bib-lista"></div>
+    </div>
+
+    <!-- Dicas -->
+    <div class="panel" data-pf-panel="dicas" hidden>
+      <div class="toolbar">
+        <button type="button" class="btn btn--primary" id="dica-nova">+ Nova dica</button>
+        <button type="button" class="btn btn--ghost" id="dica-seed" hidden>Criar as dicas iniciais</button>
+      </div>
+      <p class="muted">As dicas aparecem para os alunos no guia do dia, uma de cada vez, trocando todos os dias.</p>
+      <div class="list" id="dica-lista"></div>
+    </div>
+  </section>
+</div>
+
+<!-- Janela genérica -->
+<div class="modal" id="modal" hidden>
+  <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+    <button type="button" class="modal__close" data-fechar aria-label="Fechar">×</button>
+    <h2 id="modal-titulo"></h2>
+    <div id="modal-corpo"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script src="/assets/js/loader.js" defer></script>
+<script src="treino.js"></script>
+</body>
+</html>
