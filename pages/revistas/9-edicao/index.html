@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="no-js">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Revista Espaço Saúde - 9ª Edição (Jan, Fev 2027)</title>
+<meta content="Revista Espaço Saúde, edição 009 (janeiro e fevereiro de 2027): boas-vindas, artigos de Fernanda Gimenes e do Prof. Dr. Mauro Guiselini, checklist de autonomia e a agenda 2027." name="description"/>
+<meta content="Revista Espaço Saúde · Edição 009" property="og:title"/>
+<meta content="2027 não começa no calendário. Começa em você. Avaliação, prevenção de quedas, autonomia e a agenda do ano." property="og:description"/>
+<meta content="https://www.espacosaudemarilia.com.br/revistas/9-edicao/assets/capa-equipe-1100.jpg" property="og:image"/>
+<meta content="website" property="og:type"/>
+<meta content="#1b1045" name="theme-color"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<script>document.documentElement.classList.remove('no-js')</script>
+<style>
+:root{
+  --ink:#1b1045; --ink2:#2a1a66; --violet:#7b2ff7; --violet2:#a46bff; --sun:#ff6f3c; --gold:#ffc145;
+  --paper:#ffffff; --lilac:#f4efff; --text:#3b355a; --muted:#6c6787; --line:rgba(27,16,69,.12);
+  --grad:linear-gradient(110deg,var(--sun),var(--gold));
+  --grad2:linear-gradient(120deg,var(--violet),#c04cfd 55%,var(--sun));
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:78px}
+body{margin:0;background:var(--paper);color:var(--text);font:16px/1.7 'Poppins',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,h4{font-family:'Montserrat',sans-serif;color:var(--ink);margin:0;letter-spacing:-.03em}
+::selection{background:var(--sun);color:#fff}
+.wrap{width:min(1240px,calc(100% - 40px));margin-inline:auto}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;margin:0 0 14px;font:700 12px/1 'Poppins',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--violet)}
+.eyebrow::before{content:'';width:28px;height:3px;border-radius:3px;background:var(--grad)}
+.on-dark .eyebrow{color:var(--gold)}
+.title-xl{font-size:clamp(38px,5.4vw,70px);font-weight:900;line-height:1}
+.lead{font-size:clamp(16px,1.4vw,18px);color:var(--muted);max-width:56ch}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:14px 24px;border-radius:999px;border:0;font:800 13px/1.2 'Montserrat',sans-serif;letter-spacing:.04em;text-decoration:none;cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s}
+.btn::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn:hover::after{transform:translateX(120%)}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn--sun{background:var(--grad);color:var(--ink);box-shadow:0 14px 30px rgba(255,111,60,.32)}
+.btn--ink{background:var(--ink);color:#fff;box-shadow:0 14px 30px rgba(27,16,69,.25)}
+.btn--line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.on-dark .btn--line{color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
+.btn .arr{transition:transform .25s var(--ease)}
+.btn:hover .arr{transform:translateX(4px)}
+
+/* Animação de entrada ao rolar */
+[data-reveal]{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+[data-reveal="left"]{transform:translateX(-46px)}
+[data-reveal="right"]{transform:translateX(46px)}
+[data-reveal="zoom"]{transform:scale(.92)}
+[data-reveal].is-in{opacity:1;transform:none}
+.no-js [data-reveal]{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}[data-reveal]{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* Barra de navegação */
+.mag-nav{position:sticky;top:0;z-index:60;background:rgba(27,16,69,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff}
+.mag-nav__inner{display:flex;align-items:center;gap:18px;width:min(1240px,calc(100% - 28px));margin-inline:auto;min-height:62px}
+.mag-nav__back{flex:none;font:700 12px 'Poppins';letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:rgba(255,255,255,.75)}
+.mag-nav__back:hover{color:#fff}
+.mag-nav__edition{flex:none;font:600 12px 'Poppins';color:var(--gold)}
+.mag-nav__menu{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none;padding:8px 0}
+.mag-nav__menu::-webkit-scrollbar{display:none}
+.mag-nav__menu a{flex:none;padding:8px 14px;border-radius:999px;font:700 12.5px 'Montserrat';text-decoration:none;color:rgba(255,255,255,.82);transition:background .25s,color .25s}
+.mag-nav__menu a:hover{background:rgba(255,255,255,.1);color:#fff}
+.mag-nav__menu a.is-current{background:var(--grad);color:var(--ink)}
+.mag-nav__progress{position:absolute;left:0;bottom:0;height:3px;width:100%;transform-origin:left;transform:scaleX(var(--p,0));background:var(--grad)}
+@media (max-width:820px){.mag-nav__edition{display:none}.mag-nav__inner{gap:10px}}
+
+/* Capa: foto grande com degradê */
+.cover{position:relative;background:var(--ink);color:#fff;isolation:isolate}
+.cover__media{position:relative;height:min(calc(100svh - 62px - 150px),66.6vw);min-height:440px;overflow:hidden}
+.cover__img{position:absolute;inset:-3% 0 auto 0;width:100%;height:106%;object-fit:cover;object-position:50% 12%;transform:translateY(var(--py,0px)) scale(1.02);animation:coverzoom 2.4s var(--ease) both}
+@keyframes coverzoom{from{transform:scale(1.12);filter:saturate(.7) brightness(.85)}to{transform:translateY(var(--py,0px)) scale(1.02);filter:none}}
+.cover__shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,16,69,.55) 0%,rgba(27,16,69,0) 16%,rgba(27,16,69,0) 66%,rgba(27,16,69,.6) 84%,var(--ink) 100%)}
+.cover__side{display:grid;gap:18px;justify-items:end}
+.cover__logos{display:flex;align-items:center;gap:18px}
+.cover__logos img{height:50px;width:auto}
+.cover__logos img+img{height:40px}
+@keyframes fadein{to{opacity:1}}
+@keyframes spin-in{from{transform:rotate(-120deg) scale(.6)}}
+.cover__body{position:relative;overflow:hidden;margin-top:-96px;padding-bottom:clamp(36px,5vw,64px)}
+.cover__orb{position:absolute;z-index:-1;border-radius:50%;filter:blur(70px);opacity:.6;animation:orb 16s ease-in-out infinite alternate}
+.cover__orb--a{width:40vw;height:40vw;left:-14vw;bottom:-20vw;background:radial-gradient(circle,#7b2ff7,transparent 65%)}
+.cover__orb--b{width:36vw;height:36vw;right:-12vw;bottom:-18vw;background:radial-gradient(circle,#ff6f3c,transparent 62%);animation-duration:19s}
+@keyframes orb{to{transform:translate(5vw,-3vw) scale(1.1)}}
+.cover__grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:end}
+.cover__kicker{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;font:700 13px 'Poppins';letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+.cover__issue{padding:6px 14px;border-radius:999px;background:var(--grad);color:var(--ink);letter-spacing:.1em}
+.cover h1{margin:12px 0 0;color:#fff;font-size:clamp(44px,6.6vw,96px);font-weight:900;line-height:.92;letter-spacing:-.055em;text-shadow:0 6px 30px rgba(0,0,0,.35)}
+.cover h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.cover__headline{margin:clamp(16px,2vw,24px) 0 0;font:800 clamp(21px,2.4vw,32px)/1.15 'Montserrat';color:#fff;letter-spacing:-.02em}
+.cover__headline .w{display:inline-block;opacity:0;transform:translateY(.6em);animation:word .8s var(--ease) forwards;animation-delay:calc(.5s + var(--i) * .09s)}
+@keyframes word{to{opacity:1;transform:none}}
+.cover__sub{margin:12px 0 0;color:rgba(255,255,255,.75);max-width:52ch}
+.cover__chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.cover__chips a{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);font:600 13px 'Poppins';text-decoration:none;transition:background .25s,transform .25s var(--ease)}
+.cover__chips a:hover{background:rgba(255,255,255,.16);transform:translateY(-2px)}
+.cover__chips b{color:var(--gold);font-family:'Montserrat'}
+.cover__feature{display:block;width:300px;padding:20px 22px;border-radius:22px;background:#fff;color:var(--ink);text-decoration:none;box-shadow:0 26px 60px rgba(0,0,0,.35);transition:box-shadow .3s,transform .3s var(--ease)}
+.cover__feature:hover{box-shadow:0 30px 70px rgba(255,111,60,.45);transform:translateY(-4px)}
+.cover__feature small{display:block;font:700 11px 'Poppins';letter-spacing:.14em;text-transform:uppercase;color:var(--sun)}
+.cover__feature .d{display:flex;align-items:baseline;gap:8px;margin:6px 0 2px;color:var(--ink);font:900 46px/1 'Montserrat';letter-spacing:-.04em}
+.cover__feature .d em{font:800 15px 'Montserrat';font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--violet)}
+.cover__feature strong{display:block;font:800 16px/1.25 'Montserrat'}
+.cover__feature>span:last-child{display:block;margin-top:6px;font-size:13px;line-height:1.5;color:var(--muted)}
+@media (max-width:900px){
+ .cover__media{height:auto;min-height:0;aspect-ratio:3/2}
+ .cover__img{inset:0;height:100%;object-position:50% 50%}
+ .cover__shade{background:linear-gradient(180deg,rgba(27,16,69,.45) 0%,rgba(27,16,69,0) 18%,rgba(27,16,69,0) 64%,rgba(27,16,69,.7) 86%,var(--ink) 100%)}
+ .cover__side{justify-items:start}
+ .cover__logos img{height:38px}.cover__logos img+img{height:30px}
+ .cover__body{margin-top:-44px}
+ .cover__grid{grid-template-columns:1fr}
+ .cover__feature{width:auto}
+}
+
+/* Faixa em movimento */
+.ticker{overflow:hidden;background:var(--grad);color:var(--ink);padding:14px 0}
+.ticker__track{display:flex;width:max-content;animation:tick 32s linear infinite}
+.ticker span{flex:none;padding-right:36px;font:900 clamp(16px,2vw,22px)/1 'Montserrat';letter-spacing:.02em;text-transform:uppercase;white-space:nowrap}
+.ticker span::after{content:'✦';margin-left:36px;color:var(--violet)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+section{position:relative}
+.band{padding:clamp(70px,9vw,120px) 0}
+.band--lilac{background:var(--lilac)}
+.band--ink{background:var(--ink);color:rgba(255,255,255,.85)}
+.band--ink h2,.band--ink h3{color:#fff}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:24px 48px;align-items:end;margin-bottom:clamp(30px,4vw,52px)}
+.head p{margin:0;color:var(--muted)}
+.band--ink .head p{color:rgba(255,255,255,.7)}
+@media (max-width:820px){.head{grid-template-columns:1fr}}
+
+/* Índice */
+.index-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;list-style:none;margin:0;padding:0}
+.index-grid a{position:relative;display:flex;flex-direction:column;gap:10px;height:100%;padding:26px 24px 24px;border-radius:24px;background:#fff;border:1px solid var(--line);text-decoration:none;overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s}
+.index-grid a::before{content:'';position:absolute;inset:0;background:var(--grad2);opacity:0;transition:opacity .35s}
+.index-grid a>*{position:relative}
+.index-grid a:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(123,47,247,.22);border-color:transparent}
+.index-grid a:hover::before{opacity:1}
+.index-grid .n{font:900 52px/1 'Montserrat';letter-spacing:-.05em;background:var(--grad2);-webkit-background-clip:text;background-clip:text;color:transparent;transition:color .35s}
+.index-grid strong{font:800 18px/1.25 'Montserrat';color:var(--ink);transition:color .35s}
+.index-grid small{font-size:14px;line-height:1.55;color:var(--muted);transition:color .35s}
+.index-grid .go{margin-top:auto;font:800 12px 'Montserrat';letter-spacing:.1em;text-transform:uppercase;color:var(--violet);transition:color .35s,transform .35s var(--ease)}
+.index-grid a:hover .n,.index-grid a:hover strong,.index-grid a:hover small,.index-grid a:hover .go{color:#fff;-webkit-text-fill-color:#fff}
+.index-grid a:hover .go{transform:translateX(6px)}
+@media (max-width:900px){.index-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.index-grid{grid-template-columns:1fr}.index-grid a{flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:16px}.index-grid .n{font-size:38px}.index-grid .txt{flex:1 1 200px}.index-grid .go{display:none}}
+.index-grid .txt{display:flex;flex-direction:column;gap:6px}
+
+/* Boas-vindas */
+.welcome{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(36px,6vw,90px);align-items:start}
+.welcome__media{position:sticky;top:96px}
+.welcome__arch{position:relative;aspect-ratio:4/5;border-radius:999px 999px 30px 30px;overflow:hidden;background:var(--lilac)}
+.welcome__arch img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transform:scale(1.08) translateY(var(--py,0px));transition:transform .2s linear}
+.welcome__badge{position:absolute;right:-18px;top:18%;display:grid;place-items:center;width:120px;height:120px;border-radius:50%;background:var(--grad);color:var(--ink);text-align:center;font:900 15px/1.1 'Montserrat';box-shadow:0 18px 40px rgba(255,111,60,.35);animation:spin-slow 18s linear infinite}
+.welcome__badge span{animation:spin-slow 18s linear infinite reverse}
+@keyframes spin-slow{to{transform:rotate(360deg)}}
+.welcome__cap{margin-top:16px;font-size:14px;color:var(--muted)}
+.welcome__cap strong{display:block;font:800 17px 'Montserrat';color:var(--ink)}
+.welcome__text p{margin:0 0 1.1em}
+.welcome__text .opening{font:700 clamp(20px,2.2vw,26px)/1.4 'Montserrat';color:var(--ink);letter-spacing:-.01em}
+.welcome__text .opening{padding-left:22px;border-left:5px solid;border-image:var(--grad2) 1}
+.signature{margin-top:30px;padding-top:22px;border-top:2px solid var(--line)}
+.signature b{display:block;font:800 19px 'Montserrat';color:var(--ink)}
+.signature span{font-size:14px;color:var(--muted)}
+@media (max-width:900px){.welcome{grid-template-columns:1fr}.welcome__media{position:relative;top:0;max-width:380px}.welcome__badge{right:-6px}}
+
+/* Artigos */
+.articles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.article-card{scroll-margin-top:80px;border-radius:30px;background:#fff;border:1px solid var(--line);overflow:hidden;transition:box-shadow .4s var(--ease),transform .4s var(--ease)}
+.article-card:hover{box-shadow:0 30px 60px rgba(27,16,69,.14)}
+.article-card.is-open{grid-column:1/-1}
+.article-preview{display:flex;flex-direction:column;height:100%}
+.article-card.is-open .article-preview{display:none}
+.article-preview__media{position:relative;aspect-ratio:16/11;overflow:hidden;background:var(--ink)}
+.article-preview__media img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;transition:transform 1.2s var(--ease)}
+.article-card:hover .article-preview__media img{transform:scale(1.06)}
+.article-preview__tag{position:absolute;left:18px;top:18px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.94);font:800 11px 'Montserrat';letter-spacing:.08em;text-transform:uppercase;color:var(--violet)}
+.article-preview__body{display:flex;flex-direction:column;gap:12px;flex:1;padding:28px clamp(22px,3vw,34px) 32px}
+.article-preview__title{font-size:clamp(24px,2.5vw,32px);font-weight:900;line-height:1.08}
+.article-preview__subtitle{margin:0;color:var(--muted)}
+.article-preview__author{margin:0;font:700 13px 'Poppins';color:var(--sun)}
+.article-preview__body .btn{align-self:flex-start;margin-top:auto}
+.article-reader{display:none}
+.article-card.is-open .article-reader{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);animation:open .7s var(--ease)}
+@keyframes open{from{opacity:0;transform:translateY(24px)}}
+.article-reader__media{background:var(--ink);padding:clamp(24px,3vw,40px)}
+.article-reader__sticky{position:sticky;top:96px}
+.article-reader__sticky img{width:100%;border-radius:20px;aspect-ratio:4/5;object-fit:cover;object-position:50% 15%}
+.article-reader__sticky p{margin:14px 0 0;font-size:13px;color:rgba(255,255,255,.7)}
+.article-reader__content{padding:clamp(28px,4vw,60px)}
+.article-reader__eyebrow{margin:0 0 10px;font:700 12px 'Poppins';letter-spacing:.14em;text-transform:uppercase;color:var(--violet)}
+.article-reader__title{font-size:clamp(30px,3.6vw,48px);font-weight:900;line-height:1.02}
+.article-reader__subtitle{margin:14px 0 6px;font:600 18px/1.5 'Poppins';color:var(--muted)}
+.article-reader__author{margin:0 0 26px;font:700 13px 'Poppins';color:var(--sun)}
+.article-reader__text{max-width:68ch}
+.article-reader__text p{margin:0 0 1.1em}
+.article-reader__text h4{margin:1.8em 0 .6em;font-size:clamp(21px,2vw,26px);font-weight:900;color:var(--ink)}
+.article-reader__text h4::before{content:'';display:block;width:42px;height:4px;margin-bottom:12px;border-radius:4px;background:var(--grad)}
+.article-reader__quote{margin:30px 0;padding:28px 30px;border-radius:24px;background:var(--ink);color:#fff;font:800 clamp(20px,2.2vw,28px)/1.3 'Montserrat';letter-spacing:-.01em}
+.article-reader__quote cite{display:block;margin-top:12px;font:700 12px 'Poppins';font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.article-lead{font-size:1.08em;font-style:italic;color:var(--ink)}
+.article-signature{margin:30px 0 22px;padding-top:20px;border-top:2px solid var(--line);font-size:14px;color:var(--muted)}
+.article-signature strong{display:block;font:800 18px 'Montserrat';color:var(--ink)}
+.takeaways{margin:30px 0;padding:26px 28px;border-radius:24px;background:var(--lilac)}
+.takeaways p{margin:0 0 12px!important;font:800 13px 'Montserrat';letter-spacing:.12em;text-transform:uppercase;color:var(--violet)}
+.takeaways ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.takeaways li{position:relative;padding-left:30px}
+.takeaways li::before{content:'✓';position:absolute;left:0;top:1px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--grad);color:var(--ink);font:900 11px 'Montserrat'}
+.article-video{margin:30px 0}
+.article-video p{margin:0 0 12px!important;font:800 16px 'Montserrat';color:var(--ink)}
+.article-video__frame{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:var(--ink);box-shadow:0 22px 50px rgba(27,16,69,.25)}
+.article-video__frame iframe,.yt-play{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt-play{padding:0;cursor:pointer;background:var(--ink)}
+.yt-play img{width:100%;height:100%;object-fit:cover;opacity:.85;transition:transform .6s var(--ease),opacity .3s}
+.yt-play img.is-fallback{object-position:center 38%}
+.yt-play:hover img{transform:scale(1.04);opacity:1}
+.yt-play__btn{position:absolute;left:50%;top:50%;width:78px;height:78px;transform:translate(-50%,-50%);border-radius:50%;background:var(--grad);display:grid;place-items:center;box-shadow:0 0 0 0 rgba(255,111,60,.6);animation:pulse 2.2s infinite}
+.yt-play__btn svg{width:30px;height:30px;margin-left:4px;fill:var(--ink)}
+@keyframes pulse{70%{box-shadow:0 0 0 22px rgba(255,111,60,0)}100%{box-shadow:0 0 0 0 rgba(255,111,60,0)}}
+.cta-box{margin:30px 0;padding:28px;border-radius:24px;background:var(--grad2);color:#fff}
+.cta-box p{margin:0 0 .8em}
+.cta-box__title{font:900 clamp(21px,2.2vw,28px)/1.2 'Montserrat';color:#fff}
+.cta-box__note{font-size:13px;opacity:.85;margin-bottom:0!important}
+.cta-box .btn--sun{box-shadow:none}
+.cta-box .btn--line{color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
+@media (max-width:900px){.articles{grid-template-columns:1fr}.article-card.is-open .article-reader{grid-template-columns:1fr}.article-reader__sticky{position:relative;top:0;max-width:320px}}
+
+/* Checklist */
+.check{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.65fr);gap:clamp(24px,4vw,48px);align-items:start}
+.check__list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.check__item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 18px;align-items:center;padding:18px 20px;border-radius:20px;background:#fff;border:2px solid transparent;transition:border-color .3s,transform .3s var(--ease),box-shadow .3s}
+.check__item:hover{transform:translateX(4px);box-shadow:0 14px 30px rgba(27,16,69,.08)}
+.check__item[data-answer="sim"]{border-color:var(--violet)}
+.check__item[data-answer="nao"]{border-color:var(--sun)}
+.check__cap{display:block;font:700 11px 'Poppins';letter-spacing:.12em;text-transform:uppercase;color:var(--violet)}
+.check__item p{margin:4px 0 0;font:600 15.5px/1.5 'Poppins';color:var(--ink)}
+.check__answers{display:flex;gap:8px}
+.check__answers button{min-width:76px;min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:#fff;font:800 12.5px 'Montserrat';color:var(--ink);cursor:pointer;transition:background .25s,color .25s,border-color .25s,transform .2s}
+.check__answers button:active{transform:scale(.94)}
+.check__answers button[aria-pressed="true"][data-v="sim"]{background:var(--violet);border-color:var(--violet);color:#fff}
+.check__answers button[aria-pressed="true"][data-v="nao"]{background:var(--sun);border-color:var(--sun);color:#fff}
+.check__panel{position:sticky;top:96px;padding:30px 26px;border-radius:28px;background:var(--ink);color:rgba(255,255,255,.82);text-align:center}
+.ring{position:relative;width:170px;height:170px;margin:0 auto 18px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:14}
+.ring .bg{stroke:rgba(255,255,255,.12)}
+.ring .fg{stroke:url(#ringGrad);stroke-linecap:round;stroke-dasharray:440;stroke-dashoffset:440;transition:stroke-dashoffset .8s var(--ease)}
+.ring__num{position:absolute;inset:0;display:grid;place-content:center;font:900 44px/1 'Montserrat';color:#fff}
+.ring__num small{font:600 13px 'Poppins';color:rgba(255,255,255,.65)}
+.check__counts{display:flex;justify-content:center;gap:18px;margin:0 0 6px;font:700 14px 'Poppins'}
+.check__counts .s{color:var(--violet2)}.check__counts .n{color:var(--sun)}
+.check__msg{margin:16px 0 0;font-size:14.5px;line-height:1.65;color:#fff;text-align:left;animation:open .5s var(--ease)}
+.check__msg[hidden]{display:none}
+.check__panel .btn{width:100%;margin-top:18px}
+.check__reset{margin-top:12px;background:none;border:0;color:rgba(255,255,255,.7);font:600 13px 'Poppins';text-decoration:underline;cursor:pointer}
+.check__note{margin:14px 0 0;font-size:12.5px;color:rgba(255,255,255,.55)}
+@media (max-width:900px){.check{grid-template-columns:1fr}.check__panel{position:relative;top:0}}
+@media (max-width:560px){.check__item{grid-template-columns:1fr}.check__answers button{flex:1}}
+
+/* Agenda */
+.always{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:34px}
+.always div{padding:20px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);transition:background .3s,transform .3s var(--ease)}
+.always div:hover{background:rgba(255,255,255,.1);transform:translateY(-4px)}
+.always i{display:block;font:900 12px 'Montserrat';font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.always strong{display:block;font:800 16px/1.3 'Montserrat';color:#fff}
+.always span{display:block;margin-top:6px;font-size:13.5px;line-height:1.5;color:rgba(255,255,255,.7)}
+@media (max-width:900px){.always{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.always{grid-template-columns:1fr}}
+.months-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
+.months-bar p{margin:0;font:700 13px 'Poppins';color:rgba(255,255,255,.7)}
+.months-nav{display:flex;gap:8px}
+.months-nav button{width:48px;height:48px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:800 18px 'Montserrat';cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.months-nav button:hover{background:#fff;color:var(--ink);border-color:#fff}
+.months{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 4px 22px;scrollbar-width:thin;scrollbar-color:var(--sun) transparent}
+.month{flex:0 0 clamp(250px,28%,320px);scroll-snap-align:start;position:relative;padding:24px 22px;border-radius:26px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);transition:transform .35s var(--ease),background .35s}
+.month:hover{transform:translateY(-6px);background:rgba(255,255,255,.1)}
+.month.is-now{background:#fff;color:var(--ink);border-color:#fff;box-shadow:0 26px 50px rgba(0,0,0,.3)}
+.month__n{font:900 64px/.9 'Montserrat';letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.35)}
+.month.is-now .month__n{-webkit-text-stroke:0;background:var(--grad2);-webkit-background-clip:text;background-clip:text}
+.month h3{margin-top:6px;font-size:24px;font-weight:900}
+.month.is-now h3{color:var(--ink)}
+.month__theme{margin:4px 0 14px;font:600 13.5px/1.45 'Poppins';color:var(--gold)}
+.month.is-now .month__theme{color:var(--violet)}
+.month ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.month li{font-size:14px;line-height:1.5}
+.month li b{display:block;font:700 11px 'Poppins';letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.month.is-now li{color:var(--text)}
+.month.is-now li b{color:var(--sun)}
+.month__tag{position:absolute;right:18px;top:18px;padding:5px 10px;border-radius:999px;background:var(--grad);font:800 10px 'Montserrat';letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+
+/* Serviços do Estúdio: cartões que crescem com foto */
+.svc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;list-style:none;margin:0;padding:0}
+.svc{position:relative}
+.svc__card{position:relative;display:flex;flex-direction:column;gap:10px;width:100%;height:100%;min-height:210px;padding:26px 24px 24px;border-radius:24px;background:#fff;border:1px solid var(--line);text-align:left;font:inherit;color:inherit;cursor:pointer;overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s}
+.svc__card::before{content:'';position:absolute;inset:0;background:var(--grad2);opacity:0;transition:opacity .35s}
+.svc__card>*{position:relative}
+.svc__card .n{font:900 52px/1 'Montserrat';letter-spacing:-.05em;background:var(--grad2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.svc__card .txt{display:flex;flex-direction:column;gap:6px}
+.svc__card strong{font:800 19px/1.25 'Montserrat';color:var(--ink);transition:color .35s}
+.svc__card small{font-size:14px;line-height:1.55;color:var(--muted);transition:color .35s}
+.svc__card .go{margin-top:auto;font:800 12px 'Montserrat';letter-spacing:.1em;text-transform:uppercase;color:var(--violet);transition:color .35s,transform .35s var(--ease)}
+.svc--more .svc__card{background:var(--ink);border-color:var(--ink)}
+.svc--more .svc__card strong{color:#fff;letter-spacing:.02em}
+.svc--more .svc__card small{color:rgba(255,255,255,.7)}
+.svc--more .svc__card .n{background:var(--grad);-webkit-background-clip:text;background-clip:text}
+.svc--more .svc__card .go{color:var(--gold)}
+.svc__pop{--tx:-50%;--s:.72;position:absolute;z-index:20;top:-12px;left:50%;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:26px;align-items:end;width:min(205%,800px);padding:22px 26px 22px 22px;border-radius:28px;background:#fff;box-shadow:0 40px 90px rgba(27,16,69,.35);opacity:0;visibility:hidden;pointer-events:none;transform:translateX(var(--tx)) scale(var(--s));transform-origin:center top;transition:opacity .35s var(--ease),transform .45s var(--ease),visibility 0s .45s}
+.svc:nth-child(n+4) .svc__pop{top:auto;bottom:-12px;transform-origin:center bottom}
+.svc:nth-child(3n+1) .svc__pop{--tx:0;left:-12px}
+.svc:nth-child(3n) .svc__pop{--tx:0;left:auto;right:-12px}
+.svc:nth-child(3n+1):nth-child(-n+3) .svc__pop{transform-origin:left top}
+.svc:nth-child(3n):nth-child(-n+3) .svc__pop{transform-origin:right top}
+.svc:nth-child(3n+1):nth-child(n+4) .svc__pop{transform-origin:left bottom}
+.svc:nth-child(3n):nth-child(n+4) .svc__pop{transform-origin:right bottom}
+/* Foto com a pessoa saindo da moldura */
+.svc__stage{position:relative;width:100%;margin-top:-70px}
+.svc__frame{position:absolute;left:0;right:0;bottom:0;top:calc(var(--t,0) * 100%);border-radius:22px;overflow:hidden;background:var(--ink);box-shadow:0 18px 40px rgba(27,16,69,.25)}
+.svc__frame img{position:absolute;left:0;width:100%;height:calc(100% / (1 - var(--t,0)));top:calc(-100% * var(--t,0) / (1 - var(--t,0)));object-fit:cover;transform:scale(1.06);transition:transform 1.2s var(--ease)}
+.svc__cut{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 12px 16px rgba(27,16,69,.28));opacity:0;transform:translateY(18px) scale(.97);transform-origin:center bottom;transition:opacity .5s .15s var(--ease),transform .7s .15s var(--ease)}
+.svc__stage:not(.has-cut){margin-top:0}
+.svc__info{padding:4px 0 6px}
+.svc__info h3{font-size:24px;font-weight:900}
+.svc__info p{margin:8px 0 16px;font-size:15px;line-height:1.6;color:var(--text)}
+.svc.is-open .svc__pop{--s:1;opacity:1;visibility:visible;pointer-events:auto;transition:opacity .35s var(--ease),transform .45s var(--ease),visibility 0s}
+.svc.is-open .svc__frame img{transform:scale(1)}
+.svc.is-open .svc__cut{opacity:1;transform:none}
+.svc.is-open{z-index:20}
+@media (hover:hover) and (min-width:901px){
+ .svc:hover{z-index:20}
+ .svc:hover .svc__pop{--s:1;opacity:1;visibility:visible;pointer-events:auto;transition:opacity .35s var(--ease),transform .45s var(--ease),visibility 0s}
+ .svc:hover .svc__frame img{transform:scale(1)}
+ .svc:hover .svc__cut{opacity:1;transform:none}
+ .svc--more .svc__card:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(27,16,69,.3)}
+}
+.svc--more .svc__card[aria-expanded="true"]{box-shadow:0 0 0 3px var(--gold)}
+/* Lista "E tem mais" */
+.svc-more{margin-top:22px;padding:28px clamp(20px,3vw,34px);border-radius:28px;background:var(--ink);color:rgba(255,255,255,.85);animation:open .55s var(--ease)}
+.svc-more[hidden]{display:none}
+.svc-more__head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}
+.svc-more__head h3{color:#fff;font-size:clamp(22px,2.4vw,30px);font-weight:900}
+.svc-more__close{width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:400 26px/1 'Montserrat';cursor:pointer;transition:background .25s,color .25s}
+.svc-more__close:hover{background:#fff;color:var(--ink)}
+.svc-more__list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;align-items:start}
+.svc-more__list li{opacity:0;transform:translateY(14px);animation:item .5s var(--ease) forwards;animation-delay:calc(var(--k,0) * 60ms)}
+@keyframes item{to{opacity:1;transform:none}}
+.svc-more__list details{border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);transition:background .25s}
+.svc-more__list details[open]{background:rgba(255,255,255,.1)}
+.svc-more__list summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:12px 18px;cursor:pointer;list-style:none;font:800 16px 'Montserrat';color:#fff}
+.svc-more__list summary::-webkit-details-marker{display:none}
+.svc-more__list summary i{font-style:normal;font-size:22px;color:var(--gold);transition:transform .3s var(--ease)}
+.svc-more__list details[open] summary i{transform:rotate(45deg)}
+.svc-more__list details>div{padding:0 18px 18px}
+.svc-more__list p{margin:0 0 14px;font-size:14.5px;line-height:1.6}
+.services__note{margin:18px 0 0;font-size:13.5px;color:var(--muted)}
+@media (max-width:900px){
+ .svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .svc.is-open{grid-column:1/-1}
+ .svc__card{height:auto}
+ .svc.is-open .svc__card{min-height:0}
+ .svc__pop,.svc:nth-child(3n+1) .svc__pop,.svc:nth-child(3n) .svc__pop{position:static;width:auto;margin-top:70px;padding:20px;grid-template-columns:1fr;gap:18px;transform:none;display:none;opacity:1;visibility:visible;box-shadow:0 20px 50px rgba(27,16,69,.18)}
+ .svc__stage{max-width:340px;margin:-70px auto 0}
+ .svc__cut{opacity:1;transform:none}
+ .svc.is-open .svc__pop,.svc.is-open:nth-child(3n+1) .svc__pop,.svc.is-open:nth-child(3n) .svc__pop{display:block;transform:none;animation:open .5s var(--ease)}
+ .svc-more__list{grid-template-columns:1fr}
+}
+@media (max-width:560px){.svc-grid{grid-template-columns:1fr}.svc__card{min-height:0;flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:16px}.svc__card .n{font-size:38px}.svc__card .txt{flex:1 1 200px}.svc__card .go{display:none}}
+
+/* Escolinha */
+.school{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,4vw,60px);align-items:center}
+.school__art{border-radius:28px;overflow:hidden;box-shadow:0 30px 60px rgba(27,16,69,.25);transform:rotate(-2deg);transition:transform .6s var(--ease)}
+.school__art:hover{transform:rotate(0) scale(1.02)}
+.school__sub{margin:12px 0 18px;font:800 clamp(18px,1.8vw,22px)/1.35 'Montserrat';color:var(--violet)}
+.school p{margin:0 0 1em}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.facts span{padding:8px 14px;border-radius:999px;background:#fff;font:700 13px 'Poppins';color:var(--ink)}
+@media (max-width:900px){.school{grid-template-columns:1fr}}
+
+/* Parceiros */
+.partners{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+.partners div{flex:0 1 calc((100% - 48px)/4)}
+.partners div{display:grid;place-items:center;aspect-ratio:1;padding:18px;border-radius:22px;background:#fff;border:1px solid var(--line);transition:transform .35s var(--ease),box-shadow .35s}
+.partners div:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 20px 40px rgba(27,16,69,.12)}
+.partners img{max-height:120px;max-width:78%;width:auto;object-fit:contain;filter:grayscale(1);opacity:.75;transition:filter .35s,opacity .35s}
+.partners div:hover img{filter:none;opacity:1}
+@media (max-width:620px){.partners div{flex-basis:calc((100% - 16px)/2)}}
+
+/* Rodapé */
+.foot{background:var(--ink);color:rgba(255,255,255,.6);padding:46px 0;text-align:center;font-size:14px}
+.foot img{height:64px;width:auto;margin:0 auto 16px;opacity:.9}
+.foot p{margin:4px 0}
+.to-top{position:fixed;right:18px;bottom:18px;z-index:50;width:50px;height:50px;border-radius:50%;border:0;background:var(--grad);color:var(--ink);font:900 20px 'Montserrat';box-shadow:0 14px 30px rgba(255,111,60,.4);cursor:pointer;opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .3s,transform .3s var(--ease)}
+.to-top.is-on{opacity:1;transform:none;pointer-events:auto}
+
+/* Faixas suaves de parceiros entre as seções */
+.pstrip{position:relative;display:flex;align-items:center;gap:22px;padding:16px 0;background:#fff;border-block:1px solid rgba(27,16,69,.06);overflow:hidden}
+.pstrip--lilac{background:linear-gradient(180deg,#fff,var(--lilac))}
+.pstrip__label{flex:none;position:relative;z-index:2;padding:0 18px 0 max(20px,calc((100vw - 1240px)/2));font:600 10.5px/1.3 'Poppins';letter-spacing:.14em;text-transform:uppercase;color:rgba(27,16,69,.45)}
+.pstrip__viewport{flex:1;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.pstrip__track{display:flex;align-items:center;width:max-content;animation:pstrip 70s linear infinite}
+.pstrip--rev .pstrip__track{animation-direction:reverse}
+.pstrip:hover .pstrip__track,.pstrip:focus-within .pstrip__track{animation-play-state:paused}
+@keyframes pstrip{to{transform:translateX(-50%)}}
+.pstrip__item{flex:none;display:flex;align-items:center;justify-content:center;height:52px;padding:0 34px;text-decoration:none}
+.pstrip__item img{height:40px;width:auto;max-width:140px;object-fit:contain;filter:grayscale(1);opacity:.5;transition:filter .4s,opacity .4s,transform .4s var(--ease)}
+.pstrip__item:hover img,.pstrip__item:focus-visible img{filter:none;opacity:1;transform:scale(1.08)}
+@media (max-width:620px){.pstrip__label{display:none}.pstrip__item{padding:0 20px}.pstrip__item img{height:34px}}
+@media (prefers-reduced-motion:reduce){.pstrip__viewport{overflow-x:auto}}
+.partners a{display:grid;place-items:center;width:100%;height:100%;text-decoration:none}
+
+/* Retrospectiva 2026: linha do tempo sinuosa */
+@keyframes ring{from{transform:scale(.85);opacity:1}to{transform:scale(1.35);opacity:0}}
+/* Janela do evento */
+.retro-modal{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px;background:rgba(15,8,40,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:fadein .3s forwards}
+.retro-modal[hidden]{display:none}
+.retro-modal__box{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);width:min(1000px,100%);max-height:calc(100svh - 40px);border-radius:28px;overflow:hidden;background:#fff;box-shadow:0 40px 100px rgba(0,0,0,.45);animation:pop .5s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.96)}}
+.retro-modal__gal{position:relative;background:var(--ink);min-height:320px}
+.retro-modal__track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.retro-modal__track::-webkit-scrollbar{display:none}
+.retro-modal__track figure{flex:0 0 100%;margin:0;scroll-snap-align:start;display:grid;place-items:center;min-width:0}
+.retro-modal__track img{width:100%;height:100%;max-height:calc(100svh - 40px);object-fit:contain}
+.retro-modal__empty{display:grid;place-items:center;height:100%;min-height:320px;padding:30px;text-align:center;background:var(--grad2);color:#fff;font:800 18px 'Montserrat'}
+.retro-modal__arrows{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:10px}
+.retro-modal__arrows button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--ink);font:900 18px 'Montserrat';cursor:pointer}
+.retro-modal__arrows span{align-self:center;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.45);color:#fff;font:700 12px 'Poppins'}
+.retro-modal__body{display:flex;flex-direction:column;gap:12px;padding:clamp(24px,3vw,40px);overflow-y:auto}
+.retro-modal__month{align-self:flex-start;padding:6px 14px;border-radius:999px;background:var(--grad);font:800 12px 'Montserrat';letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.retro-modal__body h3{font-size:clamp(26px,3vw,36px);font-weight:900;line-height:1.05}
+.retro-modal__body p{margin:0;color:var(--text)}
+.retro-modal__nav{display:flex;gap:10px;margin-top:auto;padding-top:14px}
+.retro-modal__nav button{flex:1;min-height:46px;border-radius:999px;border:2px solid var(--line);background:#fff;font:800 12.5px 'Montserrat';color:var(--ink);cursor:pointer;transition:border-color .25s,background .25s}
+.retro-modal__nav button:hover:not(:disabled){border-color:var(--violet)}
+.retro-modal__nav button:disabled{opacity:.35;cursor:default}
+.retro-modal__close{position:absolute;right:14px;top:14px;z-index:2;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:var(--ink);font:400 28px/1 'Montserrat';cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+@media (max-width:800px){
+ .retro-modal{padding:0;place-items:end center}
+ .retro-modal__box{grid-template-columns:1fr;max-height:92svh;border-radius:26px 26px 0 0;overflow-y:auto}
+ .retro-modal__gal{min-height:0}
+ .retro-modal__track img{max-height:52svh}
+}
+.retro-modal__arrows[hidden]{display:none}
+
+@keyframes down{50%{transform:translateY(4px)}}
+.reader-portrait{aspect-ratio:4/5!important;object-position:50% 15%!important}
+.reader-ebook{margin-top:14px;aspect-ratio:3/4!important;object-position:50% 0!important}
+
+
+/* Retrospectiva 2026: linha do tempo horizontal que anda com a rolagem */
+.retro{position:relative;background:linear-gradient(180deg,#fff 0%,var(--lilac) 100%)}
+.retro__pin{position:relative}
+.retro__stage{display:flex;flex-direction:column;padding:clamp(48px,7vw,90px) 0 clamp(30px,4vw,50px)}
+.retro__head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,4vw,60px);align-items:end}
+.retro__aside p{margin:0;color:var(--muted);max-width:52ch;font-size:15px}
+.retro__progress{position:relative;height:6px;margin-top:18px;border-radius:999px;background:rgba(27,16,69,.08);overflow:hidden}
+.retro__progress span{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(var(--rp,0));background:var(--grad2);border-radius:inherit}
+.retro__viewport{position:relative;margin-top:clamp(10px,2vw,24px);overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--violet) transparent}
+.retro__track{position:relative;height:var(--th,520px)}
+.retro__svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.retro__base{fill:none;stroke:rgba(27,16,69,.09);stroke-width:10;stroke-linecap:round}
+.retro__line{fill:none;stroke:url(#retroGrad);stroke-width:6;stroke-linecap:round;marker-end:none}
+.retro__track.is-done .retro__line{marker-end:url(#retroArrow)}
+.retro__pts{position:absolute;inset:0;list-style:none;margin:0;padding:0}
+.retro__pt{position:absolute;width:0;height:0}
+.retro__hit{position:absolute;left:0;top:0;width:0;height:0;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer}
+.retro__hit:focus-visible{outline:none}
+.retro__hit:focus-visible .retro__card{outline:3px solid var(--violet);outline-offset:3px}
+/* Bolinha */
+.retro__dot{position:absolute;left:0;top:0;display:grid;place-items:center;width:var(--dot,62px);height:var(--dot,62px);border-radius:50%;border:4px solid #fff;background:var(--grad2);color:#fff;font:900 12px/1 'Montserrat';letter-spacing:.05em;text-transform:uppercase;box-shadow:0 12px 30px rgba(123,47,247,.35);transform:translate(-50%,-50%) scale(.4);opacity:0;transition:transform .6s var(--ease),opacity .4s,box-shadow .3s}
+.retro__dot::after{content:'';position:absolute;inset:-9px;border-radius:50%;border:2px solid rgba(123,47,247,.35);animation:ring 2.6s ease-out infinite}
+.retro__dot img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;opacity:.34;transition:opacity .3s}
+.retro__dot>span{position:relative;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+.retro__pt.is-in .retro__dot{transform:translate(-50%,-50%) scale(1);opacity:1}
+.retro__hit:hover .retro__dot{transform:translate(-50%,-50%) scale(1.1);box-shadow:0 18px 40px rgba(255,111,60,.45)}
+.retro__hit:hover .retro__dot img{opacity:.6}
+/* Caixa de destaque: sempre do lado de fora da curva */
+.retro__card{position:absolute;left:0;display:flex;flex-direction:column;gap:6px;width:var(--cw,236px);padding:18px 18px 16px;border-radius:20px;background:#fff;border:1px solid var(--line);box-shadow:0 18px 44px rgba(27,16,69,.12);text-align:left;opacity:0;transition:opacity .55s .1s var(--ease),transform .55s .1s var(--ease),box-shadow .3s,border-color .3s}
+.retro__card::before{content:'';position:absolute;left:0;right:0;height:5px;background:var(--grad2)}
+.retro__card::after{content:'';position:absolute;left:50%;width:2px;height:var(--stem,22px);transform:translateX(-50%);background:repeating-linear-gradient(180deg,var(--violet) 0 4px,transparent 4px 8px)}
+.retro__pt[data-side="up"] .retro__card{bottom:calc(var(--dot,62px) / 2 + var(--stem,22px));transform:translate(-50%,16px)}
+.retro__pt[data-side="up"] .retro__card::before{top:0;border-radius:20px 20px 0 0}
+.retro__pt[data-side="up"] .retro__card::after{top:100%}
+.retro__pt[data-side="down"] .retro__card{top:calc(var(--dot,62px) / 2 + var(--stem,22px));transform:translate(-50%,-16px)}
+.retro__pt[data-side="down"] .retro__card::before{bottom:0;border-radius:0 0 20px 20px}
+.retro__pt[data-side="down"] .retro__card::after{bottom:100%}
+.retro__pt.is-in .retro__card{opacity:1;transform:translate(-50%,0)}
+.retro__hit:hover .retro__card{border-color:rgba(123,47,247,.35);box-shadow:0 24px 54px rgba(123,47,247,.22)}
+.retro__num{position:absolute;right:14px;top:10px;font:900 30px/1 'Montserrat';font-style:normal;color:rgba(123,47,247,.1)}
+.retro__pt[data-side="down"] .retro__num{top:auto;bottom:14px}
+.retro__chip{align-self:flex-start;padding:4px 11px;border-radius:999px;background:var(--lilac);color:var(--violet);font:700 10.5px 'Poppins';letter-spacing:.12em;text-transform:uppercase}
+.retro__card strong{font:900 16.5px/1.18 'Montserrat';color:var(--ink);padding-right:28px}
+.retro__more{margin-top:2px;font:700 12.5px 'Poppins';color:var(--sun)}
+.retro__more i{display:inline-block;font-style:normal;transition:transform .25s var(--ease)}
+.retro__hit:hover .retro__more i{transform:translateX(4px)}
+.retro__end{position:absolute;display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;background:var(--ink);color:#fff;font:900 15px 'Montserrat';white-space:nowrap;text-decoration:none;transform:translate(0,-50%);opacity:.35;transition:opacity .5s,background .3s}
+.retro__end.is-in{opacity:1}
+.retro__end:hover{background:var(--violet)}
+.retro__end span{display:inline-block;animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(4px)}}
+/* Com JS: a seção fica presa e a rolagem vertical move a linha na horizontal */
+.retro--pinned .retro__stage{position:sticky;top:62px;height:calc(100svh - 62px);min-height:520px;padding:clamp(22px,3.5vh,44px) 0 clamp(14px,2.5vh,28px);overflow:hidden}
+.retro--pinned .retro__viewport{flex:1;overflow:hidden}
+.retro--pinned .retro__track{height:100%;will-change:transform}
+@media (max-width:800px){
+ .retro__head{grid-template-columns:1fr;gap:10px}
+ .retro__aside p{font-size:14px}
+ .retro__card{padding:14px 14px 12px;gap:4px}
+ .retro__card strong{font-size:14.5px}
+ .retro__num{font-size:24px}
+ .retro__dot{font-size:10.5px;border-width:3px}
+}
+@media (prefers-reduced-motion:reduce){.retro__dot,.retro__card{transition:none}.retro__dot::after{animation:none}}
+.retro--pinned .retro__head .title-xl{font-size:clamp(30px,3.6vw,50px)}
+.retro--pinned .retro__head .eyebrow{margin-bottom:6px}
+
+</style>
+</head>
+<body>
+<nav aria-label="Menu da Revista Espaço Saúde" class="mag-nav">
+<div class="mag-nav__inner">
+<a class="mag-nav__back" href="https://www.espacosaudemarilia.com.br/revistas/#edicoes">← Edições</a>
+<span class="mag-nav__edition">Edição 009 · Jan–Fev 2027</span>
+<div aria-label="Pontos da revista" class="mag-nav__menu">
+<a href="#capa">Capa</a><a href="#indice">Índice</a><a href="#boas-vindas">Boas-vindas</a><a href="#artigos">Artigos</a><a href="#checklist">Checklist</a><a href="#retrospectiva">Retrospectiva</a><a href="#agenda">Agenda 2027</a><a href="#no-estudio">Estúdio</a><a href="#escolinha">Escolinha</a><a href="#parceiros">Parceiros</a>
+</div>
+</div>
+<span aria-hidden="true" class="mag-nav__progress"></span>
+</nav>
+
+<header class="cover" id="capa">
+<div class="cover__media">
+<picture><source sizes="100vw" srcset="assets/capa-equipe-1100.webp 1100w, assets/capa-equipe.webp 1940w" type="image/webp"/><img alt="Equipe do Espaço Saúde e do LONGEV reunida em frente ao painel do estúdio" class="cover__img" data-parallax="0.12" fetchpriority="high" height="1294" sizes="100vw" src="assets/capa-equipe.jpg" srcset="assets/capa-equipe-1100.jpg 1100w, assets/capa-equipe.jpg 1940w" width="1940"/></picture>
+<span aria-hidden="true" class="cover__shade"></span>
+</div>
+<div class="cover__body">
+<span aria-hidden="true" class="cover__orb cover__orb--a"></span>
+<span aria-hidden="true" class="cover__orb cover__orb--b"></span>
+<div class="wrap cover__grid">
+<div>
+<p class="cover__kicker" data-reveal><span class="cover__issue">Edição 009</span><span>Bimestral · Janeiro e Fevereiro 2027</span></p>
+<h1 data-reveal style="--d:.1s">Revista <span>Espaço Saúde</span></h1>
+<h2 class="cover__headline"><span class="w" style="--i:0">2027</span> <span class="w" style="--i:1">não</span> <span class="w" style="--i:2">começa</span> <span class="w" style="--i:3">no</span> <span class="w" style="--i:4">calendário.</span> <span class="w" style="--i:5">Começa</span> <span class="w" style="--i:6">em</span> <span class="w" style="--i:7">você.</span></h2>
+<p class="cover__sub" data-reveal style="--d:.9s">Avaliação, prevenção de quedas, autonomia e a agenda do ano no Espaço Saúde.</p>
+</div>
+<div class="cover__side">
+<div class="cover__logos" data-reveal style="--d:.3s"><img alt="Espaço Saúde" src="assets/logo-espaco-saude-white-recorte.webp"/><img alt="Longev" src="assets/logo-longev-white.webp"/></div>
+<a aria-label="Destaque: aula gratuita para profissionais em 9 de janeiro" class="cover__feature" data-reveal="zoom" href="#agenda" style="--d:.5s">
+<small>Destaque da edição · Aula gratuita</small>
+<span class="d">09 <em>janeiro</em></span>
+<strong>Mitos e Verdades na Prevenção de Quedas</strong>
+<span>Para profissionais, sábado às 15h.</span>
+</a>
+</div>
+</div>
+<div aria-label="Destaques desta edição" class="wrap cover__chips" data-reveal style="--d:1.05s">
+<a href="#artigo-fernanda"><b>01</b> Artigo · Fernanda Gimenes</a>
+<a href="#artigo-mauro"><b>02</b> Artigo · Prof. Dr. Mauro Guiselini</a>
+<a href="#checklist"><b>03</b> Checklist de autonomia</a>
+<a href="#agenda"><b>04</b> Agenda 2027</a>
+</div>
+</div>
+</header>
+
+<div aria-hidden="true" class="ticker"><div class="ticker__track"><span>2027 começa em você</span><span>Longevidade</span><span>Autonomia</span><span>Movimento</span><span>Avaliar antes de prescrever</span><span>Cair não é fatalidade da idade</span><span>2027 começa em você</span><span>Longevidade</span><span>Autonomia</span><span>Movimento</span><span>Avaliar antes de prescrever</span><span>Cair não é fatalidade da idade</span></div></div>
+
+<main>
+<section aria-labelledby="indice-titulo" class="band" id="indice">
+<div class="wrap">
+<div class="head">
+<div data-reveal><p class="eyebrow">Índice</p><h2 class="title-xl" id="indice-titulo">Nesta edição</h2></div>
+<p data-reveal style="--d:.1s">Toque em um tema para ir direto ao conteúdo. O menu no topo acompanha você durante a leitura.</p>
+</div>
+<ol class="index-grid"><li data-reveal style="--d:0.00s"><a href="#boas-vindas"><span class="n">01</span><span class="txt"><strong>Boas-vindas</strong><small>Fernanda Gimenes abre o ano e convida você a dar o primeiro passo.</small></span><span class="go">Ler →</span></a></li><li data-reveal style="--d:0.08s"><a href="#artigo-fernanda"><span class="n">02</span><span class="txt"><strong>2027 não começa no calendário. Começa em você.</strong><small>Artigo de Fernanda Gimenes: avaliar antes de prescrever.</small></span><span class="go">Ler →</span></a></li><li data-reveal style="--d:0.16s"><a href="#artigo-mauro"><span class="n">03</span><span class="txt"><strong>Cair não é fatalidade da idade</strong><small>Artigo do Prof. Dr. Mauro Guiselini sobre prevenção de quedas e autonomia, com vídeo.</small></span><span class="go">Ler →</span></a></li><li data-reveal style="--d:0.00s"><a href="#checklist"><span class="n">04</span><span class="txt"><strong>Checklist de autonomia</strong><small>Marque suas respostas e veja por onde começar.</small></span><span class="go">Ler →</span></a></li><li data-reveal style="--d:0.08s"><a href="#retrospectiva"><span class="n">05</span><span class="txt"><strong>Retrospectiva 2026</strong><small>Caminhadas, revistas, festas, feira e confraternização: o ano do Espaço Saúde mês a mês.</small></span><span class="go">Ler →</span></a></li><li data-reveal style="--d:0.16s"><a href="#agenda"><span class="n">06</span><span class="txt"><strong>Agenda 2027</strong><small>O que acontece todo mês e os temas de janeiro a dezembro.</small></span><span class="go">Ler →</span></a></li><li data-reveal style="--d:0.00s"><a href="#no-estudio"><span class="n">07</span><span class="txt"><strong>Tudo que você encontra no Estúdio</strong><small>Treinamento, Pilates, terapias, cuidados corporais e estética.</small></span><span class="go">Ler →</span></a></li><li data-reveal style="--d:0.08s"><a href="#escolinha"><span class="n">08</span><span class="txt"><strong>Escolinha de Futebol</strong><small>Turmas para 2027, para meninos e meninas a partir de 5 anos.</small></span><span class="go">Ler →</span></a></li><li data-reveal style="--d:0.16s"><a href="#parceiros"><span class="n">09</span><span class="txt"><strong>Parceiros desta edição</strong><small>Quem caminha com a gente.</small></span><span class="go">Ler →</span></a></li></ol>
+</div>
+</section>
+
+<aside aria-label="Parceiros desta edição" class="pstrip pstrip--lilac"><span class="pstrip__label">Parceiros<br/>desta edição</span><div class="pstrip__viewport"><div class="pstrip__track"><span class="pstrip__item"><img alt="Marco Mariano" decoding="async" loading="lazy" src="assets/parceiros/marco-mariano-faixa.webp"/></span><a class="pstrip__item" href="https://www.instagram.com/onlifeutimovel/" rel="noopener" target="_blank" aria-label="Onlife no Instagram"><img alt="Onlife" decoding="async" loading="lazy" src="assets/parceiros/onlife-faixa.webp"/></a><span class="pstrip__item"><img alt="Sapiens" decoding="async" loading="lazy" src="assets/parceiros/sapiens-faixa.webp"/></span><span class="pstrip__item"><img alt="CMD" decoding="async" loading="lazy" src="assets/parceiros/cmd-faixa.webp"/></span><a class="pstrip__item" href="https://www.instagram.com/yumikidsmarilia/" rel="noopener" target="_blank" aria-label="Yumi Kids no Instagram"><img alt="Yumi Kids" decoding="async" loading="lazy" src="assets/parceiros/yumi-kids-faixa.webp"/></a><a class="pstrip__item" href="https://www.instagram.com/institutovidamarilia/" rel="noopener" target="_blank" aria-label="Instituto Vida no Instagram"><img alt="Instituto Vida" decoding="async" loading="lazy" src="assets/parceiros/instituto-vida-faixa.webp"/></a><a class="pstrip__item" href="https://www.instagram.com/paulorochafisio/" rel="noopener" target="_blank" aria-label="Dr. Paulo Rocha no Instagram"><img alt="Dr. Paulo Rocha" decoding="async" loading="lazy" src="assets/parceiros/dr-paulo-rocha-faixa.webp"/></a><span class="pstrip__item" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/marco-mariano-faixa.webp"/></span><a class="pstrip__item" href="https://www.instagram.com/onlifeutimovel/" rel="noopener" target="_blank" aria-label="Onlife no Instagram" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/onlife-faixa.webp"/></a><span class="pstrip__item" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/sapiens-faixa.webp"/></span><span class="pstrip__item" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/cmd-faixa.webp"/></span><a class="pstrip__item" href="https://www.instagram.com/yumikidsmarilia/" rel="noopener" target="_blank" aria-label="Yumi Kids no Instagram" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/yumi-kids-faixa.webp"/></a><a class="pstrip__item" href="https://www.instagram.com/institutovidamarilia/" rel="noopener" target="_blank" aria-label="Instituto Vida no Instagram" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/instituto-vida-faixa.webp"/></a><a class="pstrip__item" href="https://www.instagram.com/paulorochafisio/" rel="noopener" target="_blank" aria-label="Dr. Paulo Rocha no Instagram" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/dr-paulo-rocha-faixa.webp"/></a><span class="pstrip__item" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/marco-mariano-faixa.webp"/></span><a class="pstrip__item" href="https://www.instagram.com/onlifeutimovel/" rel="noopener" target="_blank" aria-label="Onlife no Instagram" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/onlife-faixa.webp"/></a><span class="pstrip__item" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/sapiens-faixa.webp"/></span><span class="pstrip__item" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/cmd-faixa.webp"/></span><a class="pstrip__item" href="https://www.instagram.com/yumikidsmarilia/" rel="noopener" target="_blank" aria-label="Yumi Kids no Instagram" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/yumi-kids-faixa.webp"/></a><a class="pstrip__item" href="https://www.instagram.com/institutovidamarilia/" rel="noopener" target="_blank" aria-label="Instituto Vida no Instagram" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/instituto-vida-faixa.webp"/></a><a class="pstrip__item" href="https://www.instagram.com/paulorochafisio/" rel="noopener" target="_blank" aria-label="Dr. Paulo Rocha no Instagram" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/dr-paulo-rocha-faixa.webp"/></a><span class="pstrip__item" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/marco-mariano-faixa.webp"/></span><a class="pstrip__item" href="https://www.instagram.com/onlifeutimovel/" rel="noopener" target="_blank" aria-label="Onlife no Instagram" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/onlife-faixa.webp"/></a><span class="pstrip__item" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/sapiens-faixa.webp"/></span><span class="pstrip__item" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/cmd-faixa.webp"/></span><a class="pstrip__item" href="https://www.instagram.com/yumikidsmarilia/" rel="noopener" target="_blank" aria-label="Yumi Kids no Instagram" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/yumi-kids-faixa.webp"/></a><a class="pstrip__item" href="https://www.instagram.com/institutovidamarilia/" rel="noopener" target="_blank" aria-label="Instituto Vida no Instagram" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/instituto-vida-faixa.webp"/></a><a class="pstrip__item" href="https://www.instagram.com/paulorochafisio/" rel="noopener" target="_blank" aria-label="Dr. Paulo Rocha no Instagram" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/dr-paulo-rocha-faixa.webp"/></a></div></div></aside>
+<section aria-labelledby="boas-vindas-titulo" class="band band--lilac" id="boas-vindas">
+<div class="wrap welcome">
+<div class="welcome__media" data-reveal="left">
+<div class="welcome__arch"><picture><source srcset="assets/fernanda-boas-vindas.webp" type="image/webp"/><img alt="Fernanda Gimenes, gestora do Estúdio Funcional Espaço Saúde" data-parallax="-0.06" loading="lazy" src="assets/fernanda-boas-vindas.jpg"/></picture></div>
+<span aria-hidden="true" class="welcome__badge"><span>Feliz<br/>2027!</span></span>
+<p class="welcome__cap"><strong>Fernanda Gimenes</strong>Gestora do Estúdio Funcional Espaço Saúde</p>
+</div>
+<div data-reveal="right">
+<p class="eyebrow">Boas-vindas</p>
+<h2 class="title-xl" id="boas-vindas-titulo" style="margin-bottom:28px">Boas-vindas a 2027</h2>
+<div class="welcome__text">
+<p class="opening">Um novo ano, novas possibilidades e o mesmo propósito: promover saúde, movimento e qualidade de vida.</p>
+<p>É com muita alegria que damos as boas-vindas a 2027!</p>
+<p>Todo início de ano nos convida a renovar planos, estabelecer metas e imaginar novas conquistas. Mas, entre tantas promessas, existe uma decisão que merece estar no topo da nossa lista: cuidar da nossa saúde.</p>
+<p>E é justamente esse o convite que queremos fazer a você nesta primeira edição do ano.</p>
+<p>Encerramos 2026 com o coração cheio de gratidão. Vivemos momentos especiais, construímos novas parcerias, fortalecemos vínculos e celebramos algo que acreditamos profundamente: saúde também se constrói por meio das relações, do acolhimento e da convivência.</p>
+<p>A nossa Feira Integrativa foi uma demonstração muito bonita disso. Ver nosso estúdio cheio, famílias participando, profissionais compartilhando conhecimento e pessoas se movimentando juntas reforçou a certeza de que estamos construindo algo que vai além do exercício físico.</p>
+<p>O Espaço Saúde nasceu com o propósito de olhar para as pessoas de maneira integral. Aqui, cada aluno tem sua história, suas necessidades, seus objetivos e seu tempo. Acreditamos que ninguém deve ser tratado como número, porque cada pessoa é a principal estrela da sua própria jornada.</p>
+<p>Em 2027, seguimos avançando nesse propósito. Fortalecemos nosso trabalho com o LONGEV, ampliamos o olhar sobre a longevidade, a avaliação multifuncional e a autonomia, além de investir na capacitação contínua dos profissionais que compartilham dessa missão.</p>
+<p>Queremos continuar sendo um espaço de movimento, conhecimento, cuidado e pertencimento. Um ambiente em que diferentes áreas profissionais se integram para oferecer uma experiência de saúde mais completa e humanizada.</p>
+<p>Que este novo ano seja de escolhas conscientes, de mais movimento, de encontros significativos e de muitas conquistas.</p>
+<p>Não espere o momento perfeito para começar. Não espere uma segunda-feira, o próximo mês ou o próximo ano. A melhor hora de cuidar de você é aquela em que você decide dar o primeiro passo.</p>
+<p>Feliz 2027! Que seja um ano de saúde, autonomia, movimento e vida em abundância!</p>
+<p>Conte conosco nessa jornada.</p>
+
+<div class="signature"><b>Com carinho, Fernanda Gimenes</b><span>Gestora do Estúdio Funcional Espaço Saúde</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="artigos-titulo" class="band" id="artigos">
+<div class="wrap">
+<div class="head">
+<div data-reveal><p class="eyebrow">Colunas &amp; Artigos</p><h2 class="title-xl" id="artigos-titulo">Ideias para cuidar melhor.</h2></div>
+<p data-reveal style="--d:.1s">Abra cada artigo para ler o conteúdo completo. Ao abrir um novo texto, o anterior volta ao modo resumido.</p>
+</div>
+<div class="articles">
+<article class="article-card" data-article-card="fernanda" data-reveal id="artigo-fernanda">
+<div class="article-preview">
+<div class="article-preview__media"><picture><source srcset="assets/fernanda-artigo.webp" type="image/webp"/><img alt="Fernanda Gimenes no Espaço Saúde" loading="lazy" src="assets/fernanda-artigo.jpg"/></picture><span class="article-preview__tag">Avaliação · Longevidade</span></div>
+<div class="article-preview__body">
+<h3 class="article-preview__title">2027 não começa no calendário. Começa em você.</h3>
+<p class="article-preview__subtitle">Antes de começar a treinar, precisamos saber como você está. A avaliação é o primeiro passo para construir saúde, autonomia e longevidade.</p>
+<p class="article-preview__author">Fernanda Gimenes · Gestora do Estúdio Funcional Espaço Saúde</p>
+<button aria-expanded="false" class="btn btn--ink" data-open-article="fernanda" type="button">Ler artigo <span aria-hidden="true" class="arr">→</span></button>
+</div>
+</div>
+<div aria-hidden="true" class="article-reader">
+<aside class="article-reader__media"><div class="article-reader__sticky"><picture><source srcset="assets/fernanda-artigo.webp" type="image/webp"/><img alt="Fernanda Gimenes no Espaço Saúde" loading="lazy" src="assets/fernanda-artigo.jpg"/></picture><p>Fernanda Gimenes · Gestora do Estúdio Funcional Espaço Saúde</p></div></aside>
+<div class="article-reader__content">
+<p class="article-reader__eyebrow">Avaliação · Longevidade</p>
+<h3 class="article-reader__title">2027 não começa no calendário. Começa em você.</h3>
+<p class="article-reader__subtitle">Antes de começar a treinar, precisamos saber como você está. A avaliação é o primeiro passo para construir saúde, autonomia e longevidade.</p>
+<p class="article-reader__author">Por Fernanda Gimenes · Gestora do Estúdio Funcional Espaço Saúde</p>
+<div class="article-reader__text">
+<p>Todo início de ano traz novas promessas. Queremos nos movimentar mais, melhorar nossa saúde, ganhar disposição e conquistar mais qualidade de vida. Mas existe uma pergunta que deveria vir antes de qualquer meta: você sabe como está sua capacidade física e funcional hoje?</p>
+<p>No Espaço Saúde, acreditamos que cuidar da saúde começa pelo conhecimento. Não podemos prescrever o mesmo treinamento para pessoas que possuem histórias, condições físicas, limitações e objetivos diferentes.</p>
+<p>É por isso que defendemos uma etapa fundamental: avaliar antes de prescrever.</p>
+<blockquote class="article-reader__quote">“Avaliar antes de prescrever.”</blockquote>
+<p>A avaliação física e funcional não deve ser vista apenas como uma medição ou um procedimento inicial. Ela é uma ferramenta que nos permite compreender como o corpo responde, identificar potencialidades, reconhecer limitações e estabelecer caminhos mais seguros e eficientes para o desenvolvimento de cada pessoa.</p>
+<h4>O que precisamos avaliar?</h4>
+<p>Quando falamos em longevidade, não estamos falando apenas de viver mais anos, mas de preservar a capacidade de viver bem.</p>
+<p>Força muscular, equilíbrio, mobilidade, velocidade da marcha, resistência e capacidade cardiorrespiratória são componentes essenciais para nossa independência.</p>
+<p>Pense em situações simples do cotidiano: levantar de uma cadeira, subir escadas, caminhar com segurança, carregar compras ou manter o equilíbrio ao mudar de direção. Essas atividades dependem de capacidades físicas que podem e devem ser acompanhadas.</p>
+<p>No protocolo LONGEV 60+, utilizamos uma avaliação multifuncional que reúne diferentes testes reconhecidos, como o SPPB (Short Physical Performance Battery) e o Senior Fitness Test, além de avaliações complementares de mobilidade, preensão manual e capacidade cardiorrespiratória.</p>
+<p>Tudo começa com uma boa anamnese e aferição da pressão arterial. Conhecer o histórico de saúde, medicamentos, dores, quedas e objetivos é indispensável para uma avaliação responsável.</p>
+<p>Cada resultado oferece informações importantes para orientar as próximas decisões.</p>
+<h4>Da avaliação à prescrição: o caminho para a autonomia</h4>
+<p>O grande diferencial não está apenas em realizar os testes, mas em saber interpretar seus resultados e transformá-los em estratégias de treinamento.</p>
+<p>Se identificamos uma dificuldade de equilíbrio, podemos direcionar o trabalho para essa capacidade. Se observamos redução de força, a prescrição precisa contemplar o fortalecimento adequado. Se a mobilidade está comprometida, precisamos desenvolver estratégias específicas para melhorar essa condição.</p>
+<p>É assim que o LONGEV conecta avaliação, prescrição e reavaliação.</p>
+<p>Acompanhamos a evolução, comparamos resultados e ajustamos o planejamento de acordo com as necessidades de cada pessoa.</p>
+<p>A ciência reforça essa importância. A Organização Mundial da Saúde recomenda a prática regular de atividade física, incluindo exercícios de fortalecimento muscular e atividades que desenvolvam o equilíbrio para pessoas idosas. Essas práticas contribuem para a saúde e para a manutenção da capacidade funcional.</p>
+<p>E esse cuidado não precisa começar aos 60 anos. Quanto antes compreendermos nossas capacidades e investirmos nelas, mais oportunidades teremos de construir uma vida ativa e independente.</p>
+<h4>Seu melhor projeto para 2027 é cuidar de você!</h4>
+<p>No Espaço Saúde, nosso compromisso é olhar para cada pessoa de maneira individualizada, com conhecimento, acolhimento e acompanhamento.</p>
+<p>Acreditamos que o exercício precisa ter propósito, que a avaliação precisa orientar as decisões e que cada conquista funcional representa uma vitória na vida de alguém.</p>
+<p>Neste novo ano, meu convite é que você não comece apenas fazendo promessas. Comece conhecendo seu corpo, suas capacidades e aquilo que pode melhorar.</p>
+<p>Porque longevidade não é somente chegar aos 80, 90 ou 100 anos. É chegar lá com o máximo de autonomia, independência e qualidade de vida possível.</p>
+<p><strong>2027 começa em movimento. Mas o primeiro passo é saber de onde você está partindo!</strong></p>
+<div class="article-signature"><strong>Fernanda Gimenes</strong>Gestora do Estúdio Funcional Espaço Saúde</div>
+<button class="btn btn--line" data-close-article="fernanda" type="button">Fechar artigo ↑</button>
+</div>
+</div>
+</div>
+</article>
+<article class="article-card" data-article-card="mauro" data-reveal id="artigo-mauro" style="--d:.12s">
+<div class="article-preview">
+<div class="article-preview__media"><picture><source srcset="assets/mauro-guiselini.webp" type="image/webp"/><img alt="Prof. Dr. Mauro Guiselini" loading="lazy" src="assets/mauro-guiselini.jpg" style="object-position:50% 18%"/></picture><span class="article-preview__tag">Prevenção de quedas · LONGEV 60+</span></div>
+<div class="article-preview__body">
+<h3 class="article-preview__title">Cair não é fatalidade da idade</h3>
+<p class="article-preview__subtitle">Avaliar para prevenir, treinar para preservar a autonomia.</p>
+<p class="article-preview__author">Prof. Dr. Mauro Guiselini</p>
+<button aria-expanded="false" class="btn btn--ink" data-open-article="mauro" type="button">Ler artigo <span aria-hidden="true" class="arr">→</span></button>
+</div>
+</div>
+<div aria-hidden="true" class="article-reader">
+<aside class="article-reader__media"><div class="article-reader__sticky"><picture><source srcset="assets/mauro-guiselini.webp" type="image/webp"/><img alt="Prof. Dr. Mauro Guiselini" class="reader-portrait" loading="lazy" src="assets/mauro-guiselini.jpg"/></picture><picture><source srcset="assets/mauro-ebook-quedas.webp" type="image/webp"/><img alt="Capa do material Cair não é fatalidade da idade, do Prof. Dr. Mauro Guiselini" loading="lazy" class="reader-ebook" src="assets/mauro-ebook-quedas.jpg"/></picture><p>Prof. Dr. Mauro Guiselini · Pedagogo do Movimento · Idealizador do Programa LONGEV</p></div></aside>
+<div class="article-reader__content">
+<p class="article-reader__eyebrow">Prevenção de quedas · LONGEV 60+</p>
+<h3 class="article-reader__title">Cair não é fatalidade da idade</h3>
+<p class="article-reader__subtitle">Avaliar para prevenir, treinar para preservar a autonomia.</p>
+<p class="article-reader__author">Prof. Dr. Mauro Guiselini</p>
+<div class="article-reader__text">
+<p class="article-lead">Este material foi preparado para que você entenda que cair não é fatalidade da idade. Com avaliação e treino feitos com propósito, é possível preservar força, equilíbrio e, principalmente, a sua autonomia.</p>
+<p>Você já ouviu que cair faz parte de envelhecer? Não faz. O envelhecimento traz transformações naturais ao organismo, mas perder força, equilíbrio e independência não deve ser considerado um caminho inevitável. As quedas representam um importante desafio para a saúde da população idosa, porém podem ser prevenidas por meio de estratégias adequadas de avaliação e treinamento físico.</p>
+<p>Ao final desta leitura, você vai entender por que avaliar vem antes de prescrever, quais capacidades merecem atenção na prevenção de quedas, como a Avaliação Multifuncional LONGEV 60+ orienta o treino e de que forma a progressão pode ser feita com segurança.</p>
+<p>A questão fundamental é compreender que a prevenção começa antes da escolha dos exercícios: começa com a avaliação da capacidade funcional de cada pessoa.</p>
+<h4>Avaliar antes de prescrever</h4>
+<p>Não existe uma prescrição de treinamento verdadeiramente individualizada sem conhecer as condições funcionais do aluno. Cada pessoa apresenta características, necessidades e níveis de capacidade diferentes. Por isso, identificar essas condições é essencial para estabelecer objetivos, selecionar exercícios e determinar uma progressão segura e eficiente.</p>
+<p>Na prevenção de quedas, algumas capacidades merecem atenção especial: equilíbrio e estabilidade, força e resistência muscular, potência, velocidade da marcha, coordenação motora e mobilidade.</p>
+<p>Essas capacidades sustentam gestos que parecem simples, mas que decidem a independência no dia a dia: levantar-se de uma cadeira, subir escadas, caminhar, mudar de direção e superar obstáculos.</p>
+<h4>Por onde começar? O protocolo LONGEV 60+</h4>
+<p>O Protocolo Avaliação Multifuncional LONGEV 60+ foi estruturado para avaliar a capacidade funcional da pessoa idosa, identificando aspectos que precisam ser desenvolvidos e oferecendo subsídios para uma prescrição mais adequada.</p>
+<p>A partir dos resultados, o profissional consegue direcionar o treinamento de acordo com as necessidades individuais, evitando programas generalizados e respeitando a condição de cada aluno.</p>
+<h4>Treinar para a vida real</h4>
+<p>Um programa eficiente de prevenção de quedas deve integrar diferentes componentes do condicionamento físico.</p>
+<p>O treinamento de equilíbrio, associado ao desenvolvimento da força e da potência muscular, tem papel fundamental. Exercícios aeróbicos, atividades de coordenação motora e mobilidade complementam essa abordagem.</p>
+<p>A progressão deve ser sistemática, respeitando a capacidade de cada pessoa. Inicialmente, devem ser priorizadas situações que permitam controle e segurança dos movimentos, avançando gradualmente conforme a evolução funcional.</p>
+<p>O objetivo não é simplesmente executar exercícios, mas desenvolver capacidades que permitam ao idoso responder melhor às situações do cotidiano.</p>
+<blockquote class="article-reader__quote">“Cair não é fatalidade da idade.”<cite>Prof. Dr. Mauro Guiselini</cite></blockquote>
+<h4>Longevidade é autonomia</h4>
+<p>Prevenir quedas significa muito mais do que evitar acidentes. Significa preservar a confiança para caminhar, a segurança para realizar tarefas diárias e a liberdade para continuar participando ativamente da vida.</p>
+<p>A avaliação funcional, portanto, precisa ocupar um lugar central nos programas de exercícios destinados à população idosa.</p>
+<p>Pessoas com a mesma idade podem apresentar condições físicas completamente diferentes. Por isso, precisamos deixar de olhar apenas para a idade cronológica e compreender a capacidade funcional de cada indivíduo.</p>
+<p>Cair não é fatalidade da idade. Avaliar corretamente e prescrever exercícios com propósito são caminhos fundamentais para promover um envelhecimento mais ativo, saudável e independente.</p>
+<div class="takeaways">
+<p>Para guardar</p>
+<ul>
+<li>Cair não é fatalidade da idade.</li>
+<li>Avaliar vem antes de prescrever.</li>
+<li>Um bom programa integra equilíbrio, força, potência, coordenação motora e mobilidade.</li>
+<li>A progressão deve ser gradual e segura.</li>
+<li>O objetivo final é preservar a autonomia e a independência.</li>
+</ul>
+</div>
+<div class="article-video">
+<p>Assista ao vídeo do Prof. Mauro sobre este artigo</p>
+<div class="article-video__frame" data-yt="uHlgMlCfqS8" data-yt-title="Cair não é fatalidade da idade · Prof. Dr. Mauro Guiselini"></div>
+</div>
+<div class="cta-box">
+<p class="cta-box__title">Chegou a hora de dar o primeiro passo.</p>
+<p>Agende com o seu professor a Avaliação Multifuncional LONGEV 60+ e descubra, com base na sua capacidade funcional, como treinar com segurança para manter a sua autonomia.</p>
+<div class="actions">
+<a class="btn btn--sun" data-wa-avaliacao="" href="#" rel="noopener" target="_blank">Agendar minha avaliação</a>
+<a class="btn btn--line" href="#checklist">Fazer o checklist de autonomia</a>
+</div>
+<p class="cta-box__note">Agendamentos com os professores do Estúdio Funcional Espaço Saúde.</p>
+</div>
+<div class="article-signature"><strong>Prof. Dr. Mauro Guiselini</strong>Pedagogo do Movimento · Referência em Longevidade Ativa<br/>Idealizador do Programa LONGEV</div>
+<button class="btn btn--line" data-close-article="mauro" type="button">Fechar artigo ↑</button>
+</div>
+</div>
+</div>
+</article>
+</div>
+</div>
+</section>
+
+<aside aria-label="Parceiros desta edição" class="pstrip pstrip--lilac pstrip--rev"><span class="pstrip__label">Parceiros<br/>desta edição</span><div class="pstrip__viewport"><div class="pstrip__track"><span class="pstrip__item"><img alt="Marco Mariano" decoding="async" loading="lazy" src="assets/parceiros/marco-mariano-faixa.webp"/></span><a class="pstrip__item" href="https://www.instagram.com/onlifeutimovel/" rel="noopener" target="_blank" aria-label="Onlife no Instagram"><img alt="Onlife" decoding="async" loading="lazy" src="assets/parceiros/onlife-faixa.webp"/></a><span class="pstrip__item"><img alt="Sapiens" decoding="async" loading="lazy" src="assets/parceiros/sapiens-faixa.webp"/></span><span class="pstrip__item"><img alt="CMD" decoding="async" loading="lazy" src="assets/parceiros/cmd-faixa.webp"/></span><a class="pstrip__item" href="https://www.instagram.com/yumikidsmarilia/" rel="noopener" target="_blank" aria-label="Yumi Kids no Instagram"><img alt="Yumi Kids" decoding="async" loading="lazy" src="assets/parceiros/yumi-kids-faixa.webp"/></a><a class="pstrip__item" href="https://www.instagram.com/institutovidamarilia/" rel="noopener" target="_blank" aria-label="Instituto Vida no Instagram"><img alt="Instituto Vida" decoding="async" loading="lazy" src="assets/parceiros/instituto-vida-faixa.webp"/></a><a class="pstrip__item" href="https://www.instagram.com/paulorochafisio/" rel="noopener" target="_blank" aria-label="Dr. Paulo Rocha no Instagram"><img alt="Dr. Paulo Rocha" decoding="async" loading="lazy" src="assets/parceiros/dr-paulo-rocha-faixa.webp"/></a><span class="pstrip__item" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/marco-mariano-faixa.webp"/></span><a class="pstrip__item" href="https://www.instagram.com/onlifeutimovel/" rel="noopener" target="_blank" aria-label="Onlife no Instagram" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/onlife-faixa.webp"/></a><span class="pstrip__item" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/sapiens-faixa.webp"/></span><span class="pstrip__item" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/cmd-faixa.webp"/></span><a class="pstrip__item" href="https://www.instagram.com/yumikidsmarilia/" rel="noopener" target="_blank" aria-label="Yumi Kids no Instagram" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/yumi-kids-faixa.webp"/></a><a class="pstrip__item" href="https://www.instagram.com/institutovidamarilia/" rel="noopener" target="_blank" aria-label="Instituto Vida no Instagram" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/instituto-vida-faixa.webp"/></a><a class="pstrip__item" href="https://www.instagram.com/paulorochafisio/" rel="noopener" target="_blank" aria-label="Dr. Paulo Rocha no Instagram" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/dr-paulo-rocha-faixa.webp"/></a><span class="pstrip__item" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/marco-mariano-faixa.webp"/></span><a class="pstrip__item" href="https://www.instagram.com/onlifeutimovel/" rel="noopener" target="_blank" aria-label="Onlife no Instagram" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/onlife-faixa.webp"/></a><span class="pstrip__item" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/sapiens-faixa.webp"/></span><span class="pstrip__item" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/cmd-faixa.webp"/></span><a class="pstrip__item" href="https://www.instagram.com/yumikidsmarilia/" rel="noopener" target="_blank" aria-label="Yumi Kids no Instagram" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/yumi-kids-faixa.webp"/></a><a class="pstrip__item" href="https://www.instagram.com/institutovidamarilia/" rel="noopener" target="_blank" aria-label="Instituto Vida no Instagram" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/instituto-vida-faixa.webp"/></a><a class="pstrip__item" href="https://www.instagram.com/paulorochafisio/" rel="noopener" target="_blank" aria-label="Dr. Paulo Rocha no Instagram" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/dr-paulo-rocha-faixa.webp"/></a><span class="pstrip__item" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/marco-mariano-faixa.webp"/></span><a class="pstrip__item" href="https://www.instagram.com/onlifeutimovel/" rel="noopener" target="_blank" aria-label="Onlife no Instagram" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/onlife-faixa.webp"/></a><span class="pstrip__item" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/sapiens-faixa.webp"/></span><span class="pstrip__item" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/cmd-faixa.webp"/></span><a class="pstrip__item" href="https://www.instagram.com/yumikidsmarilia/" rel="noopener" target="_blank" aria-label="Yumi Kids no Instagram" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/yumi-kids-faixa.webp"/></a><a class="pstrip__item" href="https://www.instagram.com/institutovidamarilia/" rel="noopener" target="_blank" aria-label="Instituto Vida no Instagram" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/instituto-vida-faixa.webp"/></a><a class="pstrip__item" href="https://www.instagram.com/paulorochafisio/" rel="noopener" target="_blank" aria-label="Dr. Paulo Rocha no Instagram" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/dr-paulo-rocha-faixa.webp"/></a></div></div></aside>
+<section aria-labelledby="checklist-titulo" class="band band--lilac" id="checklist">
+<div class="wrap">
+<div class="head">
+<div data-reveal><p class="eyebrow">Prof. Dr. Mauro Guiselini · Para fazer em casa</p><h2 class="title-xl" id="checklist-titulo">Checklist de autonomia</h2></div>
+<p data-reveal style="--d:.1s">Reserve alguns minutos para olhar para o seu dia a dia. Leia cada pergunta e marque a resposta que melhor representa a sua situação hoje.</p>
+</div>
+<div class="check">
+<ol class="check__list" data-checklist=""><li class="check__item" data-reveal style="--d:0.00s"><div><span class="check__cap">01 · Equilíbrio e estabilidade</span><p>Consigo ficar em pé sem me apoiar enquanto me visto ou calço os sapatos?</p></div><div class="check__answers"><button type="button" data-v="sim">Sim</button><button type="button" data-v="nao">Às vezes/Não</button></div></li><li class="check__item" data-reveal style="--d:0.06s"><div><span class="check__cap">02 · Equilíbrio e estabilidade</span><p>Consigo me virar ou mudar de direção sem sentir instabilidade?</p></div><div class="check__answers"><button type="button" data-v="sim">Sim</button><button type="button" data-v="nao">Às vezes/Não</button></div></li><li class="check__item" data-reveal style="--d:0.12s"><div><span class="check__cap">03 · Força e resistência muscular</span><p>Consigo me levantar de uma cadeira sem usar as mãos para me apoiar?</p></div><div class="check__answers"><button type="button" data-v="sim">Sim</button><button type="button" data-v="nao">Às vezes/Não</button></div></li><li class="check__item" data-reveal style="--d:0.18s"><div><span class="check__cap">04 · Força e resistência muscular</span><p>Consigo subir escadas sem precisar parar para descansar?</p></div><div class="check__answers"><button type="button" data-v="sim">Sim</button><button type="button" data-v="nao">Às vezes/Não</button></div></li><li class="check__item" data-reveal style="--d:0.24s"><div><span class="check__cap">05 · Potência</span><p>Consigo reagir rápido quando preciso, por exemplo ao tropeçar, atravessar uma rua ou desviar de um obstáculo?</p></div><div class="check__answers"><button type="button" data-v="sim">Sim</button><button type="button" data-v="nao">Às vezes/Não</button></div></li><li class="check__item" data-reveal style="--d:0.00s"><div><span class="check__cap">06 · Velocidade da marcha</span><p>Consigo caminhar em ritmo confortável e acompanhar outras pessoas da minha idade?</p></div><div class="check__answers"><button type="button" data-v="sim">Sim</button><button type="button" data-v="nao">Às vezes/Não</button></div></li><li class="check__item" data-reveal style="--d:0.06s"><div><span class="check__cap">07 · Coordenação motora e mobilidade</span><p>Consigo agachar, alcançar objetos no alto e me movimentar pela casa com facilidade?</p></div><div class="check__answers"><button type="button" data-v="sim">Sim</button><button type="button" data-v="nao">Às vezes/Não</button></div></li><li class="check__item" data-reveal style="--d:0.12s"><div><span class="check__cap">08 · Confiança</span><p>Sinto segurança para caminhar, inclusive fora de casa?</p></div><div class="check__answers"><button type="button" data-v="sim">Sim</button><button type="button" data-v="nao">Às vezes/Não</button></div></li><li class="check__item" data-reveal style="--d:0.18s"><div><span class="check__cap">09 · Confiança</span><p>Consigo sair de casa e fazer minhas tarefas diárias sem receio de cair?</p></div><div class="check__answers"><button type="button" data-v="sim">Sim</button><button type="button" data-v="nao">Às vezes/Não</button></div></li><li class="check__item" data-reveal style="--d:0.24s"><div><span class="check__cap">10 · Confiança</span><p>Passei os últimos meses sem quedas ou quase quedas?</p></div><div class="check__answers"><button type="button" data-v="sim">Sim</button><button type="button" data-v="nao">Às vezes/Não</button></div></li></ol>
+<aside aria-live="polite" class="check__panel" data-reveal="right">
+<div class="ring"><svg aria-hidden="true" viewBox="0 0 160 160"><defs><linearGradient id="ringGrad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#7b2ff7"/><stop offset="1" stop-color="#ff6f3c"/></linearGradient></defs><circle class="bg" cx="80" cy="80" r="70"/><circle class="fg" cx="80" cy="80" r="70" data-ring=""/></svg><span class="ring__num"><span data-count-done="">0</span><small>de 10 respondidas</small></span></div>
+<p class="check__counts"><span class="s"><span data-count-sim="">0</span> Sim</span><span class="n"><span data-count-nao="">0</span> Às vezes/Não</span></p>
+<p class="check__msg" data-checklist-msg="" hidden="">Se você marcou "Às vezes/Não" em alguns itens, isso não é motivo de preocupação, e sim um ponto de partida. Converse com o seu professor sobre a Avaliação Multifuncional LONGEV 60+ para saber exatamente por onde começar.</p>
+<a class="btn btn--sun" data-wa-avaliacao="" href="#" rel="noopener" target="_blank">Agendar a Avaliação LONGEV 60+</a>
+<button class="check__reset" data-checklist-reset="" type="button">Limpar respostas</button>
+<p class="check__note">Este checklist não substitui avaliação profissional.</p>
+</aside>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="retro-titulo" class="retro" id="retrospectiva">
+<div class="retro__pin" data-retro-pin="">
+<div class="retro__stage">
+<div class="wrap retro__head">
+<div class="retro__heading" data-reveal="left">
+<p class="eyebrow">Espaço Saúde · o ano que passou</p>
+<h2 class="title-xl" id="retro-titulo">Retrospectiva 2026</h2>
+</div>
+<div class="retro__aside" data-reveal="right">
+<p>Caminhadas, revistas, festas, imersões, feira e confraternização: um ano inteiro de movimento. Role a página para percorrer a linha e toque em cada momento para ver as fotos.</p>
+<div aria-hidden="true" class="retro__progress"><span data-retro-bar=""></span></div>
+</div>
+</div>
+<div class="retro__viewport" data-retro-viewport="">
+<div class="retro__track" data-retro="">
+<svg aria-hidden="true" class="retro__svg"><defs><linearGradient gradientUnits="userSpaceOnUse" id="retroGrad" x1="0" x2="1" y1="0" y2="0" data-retro-grad=""><stop offset="0" stop-color="#7b2ff7"/><stop offset=".55" stop-color="#c04cfd"/><stop offset="1" stop-color="#ff6f3c"/></linearGradient><marker id="retroArrow" markerHeight="16" markerUnits="userSpaceOnUse" markerWidth="16" orient="auto" refX="3" refY="3.5" viewBox="0 0 7 7"><path d="M0 0 7 3.5 0 7z" fill="#ff6f3c"/></marker></defs><path class="retro__base" data-retro-base=""/><path class="retro__line" data-retro-line=""/></svg>
+<ol class="retro__pts"><li class="retro__pt" data-i="0" data-side="up"><button aria-haspopup="dialog" class="retro__hit" data-retro-open="0" type="button"><span aria-hidden="true" class="retro__dot"><img alt="" loading="lazy" src="assets/retro/revista-ed4.webp"/><span>Fev</span></span><span class="retro__card"><em aria-hidden="true" class="retro__num">01</em><span class="retro__chip">Fevereiro 2026</span><strong>Revista Espaço Saúde · Edição 004</strong><span class="retro__more">Ver 1 foto <i aria-hidden="true">→</i></span></span></button></li><li class="retro__pt" data-i="1" data-side="down"><button aria-haspopup="dialog" class="retro__hit" data-retro-open="1" type="button"><span aria-hidden="true" class="retro__dot"><img alt="" loading="lazy" src="assets/retro/caminhada-1.webp"/><span>Mar</span></span><span class="retro__card"><em aria-hidden="true" class="retro__num">02</em><span class="retro__chip">Março 2026</span><strong>1ª Caminhada Espaço Saúde</strong><span class="retro__more">Ver 1 foto <i aria-hidden="true">→</i></span></span></button></li><li class="retro__pt" data-i="2" data-side="up"><button aria-haspopup="dialog" class="retro__hit" data-retro-open="2" type="button"><span aria-hidden="true" class="retro__dot"><img alt="" loading="lazy" src="assets/retro/revista-ed5.webp"/><span>Abr</span></span><span class="retro__card"><em aria-hidden="true" class="retro__num">03</em><span class="retro__chip">Abril 2026</span><strong>Revista Espaço Saúde · Edição 005</strong><span class="retro__more">Ver 1 foto <i aria-hidden="true">→</i></span></span></button></li><li class="retro__pt" data-i="3" data-side="down"><button aria-haspopup="dialog" class="retro__hit" data-retro-open="3" type="button"><span aria-hidden="true" class="retro__dot"><img alt="" loading="lazy" src="assets/retro/rota-28.webp"/><span>Mai</span></span><span class="retro__card"><em aria-hidden="true" class="retro__num">04</em><span class="retro__chip">Maio 2026</span><strong>Rota 28</strong><span class="retro__more">Ver 1 foto <i aria-hidden="true">→</i></span></span></button></li><li class="retro__pt" data-i="4" data-side="up"><button aria-haspopup="dialog" class="retro__hit" data-retro-open="4" type="button"><span aria-hidden="true" class="retro__dot"><img alt="" loading="lazy" src="assets/retro/revista-ed6.webp"/><span>Jun</span></span><span class="retro__card"><em aria-hidden="true" class="retro__num">05</em><span class="retro__chip">Junho 2026</span><strong>Revista Espaço Saúde · Edição 006</strong><span class="retro__more">Ver 1 foto <i aria-hidden="true">→</i></span></span></button></li><li class="retro__pt" data-i="5" data-side="down"><button aria-haspopup="dialog" class="retro__hit" data-retro-open="5" type="button"><span aria-hidden="true" class="retro__dot"><img alt="" loading="lazy" src="assets/retro/caminhada-2.webp"/><span>Jun</span></span><span class="retro__card"><em aria-hidden="true" class="retro__num">06</em><span class="retro__chip">Junho 2026</span><strong>2ª Caminhada Espaço Saúde</strong><span class="retro__more">Ver 1 foto <i aria-hidden="true">→</i></span></span></button></li><li class="retro__pt" data-i="6" data-side="up"><button aria-haspopup="dialog" class="retro__hit" data-retro-open="6" type="button"><span aria-hidden="true" class="retro__dot"><img alt="" loading="lazy" src="assets/retro/festa-julina.webp"/><span>Jul</span></span><span class="retro__card"><em aria-hidden="true" class="retro__num">07</em><span class="retro__chip">Julho 2026</span><strong>Festa Julina Espaço Saúde</strong><span class="retro__more">Ver 1 foto <i aria-hidden="true">→</i></span></span></button></li><li class="retro__pt" data-i="7" data-side="down"><button aria-haspopup="dialog" class="retro__hit" data-retro-open="7" type="button"><span aria-hidden="true" class="retro__dot"><img alt="" loading="lazy" src="assets/retro/imersao-longev.webp"/><span>Set</span></span><span class="retro__card"><em aria-hidden="true" class="retro__num">08</em><span class="retro__chip">Setembro 2026</span><strong>Imersão LONGEV com o Prof. Dr. Mauro Guiselini</strong><span class="retro__more">Ver 1 foto <i aria-hidden="true">→</i></span></span></button></li><li class="retro__pt" data-i="8" data-side="up"><button aria-haspopup="dialog" class="retro__hit" data-retro-open="8" type="button"><span aria-hidden="true" class="retro__dot"><img alt="" loading="lazy" src="assets/retro/caminhada-3.webp"/><span>Set</span></span><span class="retro__card"><em aria-hidden="true" class="retro__num">09</em><span class="retro__chip">Setembro 2026</span><strong>3ª Caminhada Espaço Saúde</strong><span class="retro__more">Ver 1 foto <i aria-hidden="true">→</i></span></span></button></li><li class="retro__pt" data-i="9" data-side="down"><button aria-haspopup="dialog" class="retro__hit" data-retro-open="9" type="button"><span aria-hidden="true" class="retro__dot"><img alt="" loading="lazy" src="assets/retro/virada-longevidade.webp"/><span>Nov</span></span><span class="retro__card"><em aria-hidden="true" class="retro__num">10</em><span class="retro__chip">Novembro 2026</span><strong>Virada da Longevidade</strong><span class="retro__more">Ver 1 foto <i aria-hidden="true">→</i></span></span></button></li><li class="retro__pt" data-i="10" data-side="up"><button aria-haspopup="dialog" class="retro__hit" data-retro-open="10" type="button"><span aria-hidden="true" class="retro__dot"><img alt="" loading="lazy" src="assets/retro/sipat-instituto-vida.webp"/><span>Nov</span></span><span class="retro__card"><em aria-hidden="true" class="retro__num">11</em><span class="retro__chip">Novembro 2026</span><strong>SIPAT Instituto Vida</strong><span class="retro__more">Ver 1 foto <i aria-hidden="true">→</i></span></span></button></li><li class="retro__pt" data-i="11" data-side="down"><button aria-haspopup="dialog" class="retro__hit" data-retro-open="11" type="button"><span aria-hidden="true" class="retro__dot"><img alt="" loading="lazy" src="assets/retro/caminhada-4.webp"/><span>Dez</span></span><span class="retro__card"><em aria-hidden="true" class="retro__num">12</em><span class="retro__chip">Dezembro 2026</span><strong>4ª Caminhada Espaço Saúde</strong><span class="retro__more">Ver 1 foto <i aria-hidden="true">→</i></span></span></button></li><li class="retro__pt" data-i="12" data-side="up"><button aria-haspopup="dialog" class="retro__hit" data-retro-open="12" type="button"><span aria-hidden="true" class="retro__dot"><img alt="" loading="lazy" src="assets/retro/feira-1.webp"/><span>Dez</span></span><span class="retro__card"><em aria-hidden="true" class="retro__num">13</em><span class="retro__chip">Dezembro 2026</span><strong>Feira Espaço Saúde</strong><span class="retro__more">Ver 7 fotos <i aria-hidden="true">→</i></span></span></button></li><li class="retro__pt" data-i="13" data-side="down"><button aria-haspopup="dialog" class="retro__hit" data-retro-open="13" type="button"><span aria-hidden="true" class="retro__dot"><img alt="" loading="lazy" src="assets/retro/confraternizacao-1.webp"/><span>Dez</span></span><span class="retro__card"><em aria-hidden="true" class="retro__num">14</em><span class="retro__chip">Dezembro 2026</span><strong>Confraternização Espaço Saúde</strong><span class="retro__more">Ver 10 fotos <i aria-hidden="true">→</i></span></span></button></li></ol>
+<a class="retro__end" data-retro-end="" href="#agenda">Calendário 2027 <span aria-hidden="true">→</span></a>
+</div>
+</div>
+</div>
+</div>
+<div aria-labelledby="retro-modal-titulo" aria-modal="true" class="retro-modal" data-retro-modal="" hidden="" role="dialog">
+<div class="retro-modal__box">
+<button aria-label="Fechar" class="retro-modal__close" data-retro-close="" type="button">×</button>
+<div class="retro-modal__gal"><div class="retro-modal__track" data-retro-track=""></div><div class="retro-modal__arrows" data-retro-arrows=""><button aria-label="Foto anterior" data-retro-prevph="" type="button">←</button><span data-retro-count=""></span><button aria-label="Próxima foto" data-retro-nextph="" type="button">→</button></div></div>
+<div class="retro-modal__body">
+<span class="retro-modal__month" data-retro-month=""></span>
+<h3 id="retro-modal-titulo" data-retro-title=""></h3>
+<p data-retro-text=""></p>
+<div class="retro-modal__nav"><button data-retro-prev="" type="button">← Evento anterior</button><button data-retro-next="" type="button">Próximo evento →</button></div>
+</div>
+</div>
+</div>
+<script id="retro-data" type="application/json">[{"m": "Fevereiro", "ab": "Fev", "t": "Revista Espaço Saúde · Edição 004", "d": "A edição de fevereiro abriu o ano com o tema “2026: o ano da força, da autonomia e da saúde”.", "f": ["revista-ed4"]}, {"m": "Março", "ab": "Mar", "t": "1ª Caminhada Espaço Saúde", "d": "No dia 15 de março, alunos e equipe se reuniram para a primeira Caminhada Espaço Saúde.", "f": ["caminhada-1"]}, {"m": "Abril", "ab": "Abr", "t": "Revista Espaço Saúde · Edição 005", "d": "“Sua saúde começa pelo movimento”: a capa da edição de abril trouxe o grupo da 1ª Caminhada.", "f": ["revista-ed5"]}, {"m": "Maio", "ab": "Mai", "t": "Rota 28", "d": "28 dias de mudanças, muito mais que emagrecimento: uma jornada de transformação. Sozinha você faz. Junto, você continua.", "f": ["rota-28"]}, {"m": "Junho", "ab": "Jun", "t": "Revista Espaço Saúde · Edição 006", "d": "O Prof. Dr. Mauro Guiselini estreou como colunista oficial da revista, falando sobre exercício e saúde cardiorrespiratória.", "f": ["revista-ed6"]}, {"m": "Junho", "ab": "Jun", "t": "2ª Caminhada Espaço Saúde", "d": "Em 21 de junho, a turma voltou às ruas para a segunda Caminhada Espaço Saúde.", "f": ["caminhada-2"]}, {"m": "Julho", "ab": "Jul", "t": "Festa Julina Espaço Saúde", "d": "100 pessoas, uma família: a Festa Julina reuniu alunos, famílias e equipe numa noite de muita alegria.", "f": ["festa-julina"]}, {"m": "Setembro", "ab": "Set", "t": "Imersão LONGEV com o Prof. Dr. Mauro Guiselini", "d": "Em setembro, mês de lançamento do LONGEV, a equipe viveu uma imersão no método ao lado do Prof. Dr. Mauro Guiselini.", "f": ["imersao-longev"]}, {"m": "Setembro", "ab": "Set", "t": "3ª Caminhada Espaço Saúde", "d": "A terceira Caminhada Espaço Saúde reuniu mais uma vez alunos e famílias em movimento.", "f": ["caminhada-3"]}, {"m": "Novembro", "ab": "Nov", "t": "Virada da Longevidade", "d": "O Espaço Saúde e o LONGEV estiveram na Virada da Longevidade: pensar, sentir e agir, porque o futuro da longevidade começa agora.", "f": ["virada-longevidade"]}, {"m": "Novembro", "ab": "Nov", "t": "SIPAT Instituto Vida", "d": "O Espaço Saúde e o LONGEV levaram saúde, movimento e bem-estar para a SIPAT do Instituto Vida.", "f": ["sipat-instituto-vida"]}, {"m": "Dezembro", "ab": "Dez", "t": "4ª Caminhada Espaço Saúde", "d": "A quarta Caminhada Espaço Saúde fechou o ano de caminhadas com a camiseta do LONGEV.", "f": ["caminhada-4"]}, {"m": "Dezembro", "ab": "Dez", "t": "Feira Espaço Saúde", "d": "“Ver nosso estúdio cheio, famílias participando, profissionais compartilhando conhecimento e pessoas se movimentando juntas reforçou a certeza de que estamos construindo algo que vai além do exercício físico.” Queijos artesanais, doces, mel, hortaliças, arte e parceiros reunidos.", "f": ["feira-1", "feira-2", "feira-3", "feira-4", "feira-5", "feira-6", "feira-7"]}, {"m": "Dezembro", "ab": "Dez", "t": "Confraternização Espaço Saúde", "d": "Depois da Feira, alunos e equipe se reuniram para a confraternização de fim de ano. Uma noite de mesa cheia, conversa boa e muita gratidão por tudo o que vivemos juntos em 2026.", "f": ["confraternizacao-1", "confraternizacao-2", "confraternizacao-3", "confraternizacao-4", "confraternizacao-5", "confraternizacao-6", "confraternizacao-7", "confraternizacao-8", "confraternizacao-9", "confraternizacao-10"]}]</script>
+</section>
+
+<section aria-labelledby="agenda-titulo" class="band band--ink on-dark" id="agenda">
+<div class="wrap">
+<div class="head">
+<div data-reveal><p class="eyebrow">Calendário Espaço Saúde / LONGEV</p><h2 class="title-xl" id="agenda-titulo">Agenda 2027</h2></div>
+<p data-reveal style="--d:.1s">Longevidade, autonomia, independência, prevenção e manutenção de saúde. Os temas principais de cada mês. A programação completa de cada mês é divulgada ao longo do ano.</p>
+</div>
+<div class="always">
+<div data-reveal><i>Toda segunda · 16h30</i><strong>Feira Integrativa Saudável</strong><span>Feira Orgânica</span></div>
+<div data-reveal style="--d:.08s"><i>Toda quinta</i><strong>Live Espaço Saúde Longev</strong><span>Orientação e conversa sobre longevidade</span></div>
+<div data-reveal style="--d:.16s"><i>Quinzenal</i><strong>Terapia Comunitária Integrativa</strong><span>Alternando manhã e noite</span></div>
+<div data-reveal style="--d:.24s"><i>Bimestral</i><strong>Revista Espaço Saúde</strong><span>Nova edição nos meses ímpares</span></div>
+</div>
+<div class="months-bar"><p>Arraste para o lado ou use as setas para ver todos os meses.</p><div class="months-nav"><button aria-label="Meses anteriores" data-months-prev="" type="button">←</button><button aria-label="Próximos meses" data-months-next="" type="button">→</button></div></div>
+<div class="months" data-months="" tabindex="0" aria-label="Meses de 2027"><article class="month is-now"><span class=month__tag>Nesta edição</span><span class="month__n" aria-hidden="true">01</span><h3>Janeiro</h3><p class="month__theme">Comece seu 2027: longevidade e autonomia</p><ul><li><b>04/01 · seg</b>Início do ano no Espaço Saúde</li><li><b>09/01 · sáb · 15h</b>Aula gratuita para profissionais: Mitos e Verdades na Prevenção de Quedas</li></ul></article><article class="month is-now"><span class=month__tag>Nesta edição</span><span class="month__n" aria-hidden="true">02</span><h3>Fevereiro</h3><p class="month__theme">Integração e movimento</p><ul><li><b>05/02 · sex · à tarde</b>Matinê Anos 60 de Carnaval</li><li><b>Fevereiro</b>Prof. Dr. Mauro Guiselini estará em Marília</li></ul></article><article class="month"><span class="month__n" aria-hidden="true">03</span><h3>Março</h3><p class="month__theme">Aniversário do estúdio e saúde da mulher</p><ul><li><b>Março</b>Mês de aniversário do Espaço Saúde</li><li><b>08/03 · seg</b>Dia da Mulher: Roda de Conversa e Coquetel</li><li><b>13/03 · sáb</b>1ª Caminhada</li></ul></article><article class="month"><span class="month__n" aria-hidden="true">04</span><h3>Abril</h3><p class="month__theme">Semana da Saúde: manutenção de saúde</p><ul><li><b>05 a 09/04</b>Semana da Saúde</li><li><b>26/04 · seg</b>Rota 28, 1º semestre</li></ul></article><article class="month"><span class="month__n" aria-hidden="true">05</span><h3>Maio</h3><p class="month__theme">Integração da família</p><ul><li><b>Maio</b>Dia das Mães: integração da família</li><li><b>26/05 · qua</b>Dia do Desafio: aulão cedo, dança, movimento e café</li></ul></article><article class="month"><span class="month__n" aria-hidden="true">06</span><h3>Junho</h3><p class="month__theme">Equilíbrio e autonomia</p><ul><li><b>Junho</b>Equilíbrio, força e autonomia para viver bem</li></ul></article><article class="month"><span class="month__n" aria-hidden="true">07</span><h3>Julho</h3><p class="month__theme">Integração da família</p><ul><li><b>10/07 · sáb</b>2ª Caminhada</li><li><b>Julho</b>Festa Julina e Dia dos Avós</li></ul></article><article class="month"><span class="month__n" aria-hidden="true">08</span><h3>Agosto</h3><p class="month__theme">Pais fortes e autônomos</p><ul><li><b>Agosto</b>Dia dos Pais: integração da família, força e autonomia</li></ul></article><article class="month"><span class="month__n" aria-hidden="true">09</span><h3>Setembro</h3><p class="month__theme">1 ano do LONGEV e longevidade</p><ul><li><b>12/09 · dom</b>1 ano do LONGEV, data do lançamento</li><li><b>25/09 · sáb</b>Roda de Conversa e Coquetel: idoso ativo e autonomia</li></ul></article><article class="month"><span class="month__n" aria-hidden="true">10</span><h3>Outubro</h3><p class="month__theme">Mês do idoso e saúde da mulher</p><ul><li><b>01/10 · sex</b>Dia Internacional do Idoso</li><li><b>Outubro</b>Mês do idoso e da saúde da mulher</li><li><b>25/10 · seg</b>Rota 28, 2º semestre: Preparação Verão 2028</li></ul></article><article class="month"><span class="month__n" aria-hidden="true">11</span><h3>Novembro</h3><p class="month__theme">Saúde do homem e Feira Integrativa</p><ul><li><b>Novembro</b>Mês da saúde do homem</li><li><b>13/11 · sáb</b>Feira Integrativa e 3ª Caminhada</li></ul></article><article class="month"><span class="month__n" aria-hidden="true">12</span><h3>Dezembro</h3><p class="month__theme">Integração da família e encerramento</p><ul><li><b>Dezembro</b>Natal solidário e confraternização</li><li><b>Dezembro</b>Encerramento da Rota Preparação Verão 2028</li><li><b>21/12 · ter</b>Início do verão</li></ul></article></div>
+<div class="actions" data-reveal>
+<a class="btn btn--sun" href="https://programalongev.com.br/aula/" rel="noopener" target="_blank">Inscrição na aula gratuita de 9 de janeiro <span aria-hidden="true" class="arr">→</span></a>
+<a class="btn btn--line" data-wa-info="" href="#" rel="noopener" target="_blank">Falar com o Espaço Saúde</a>
+</div>
+</div>
+</section>
+
+<aside aria-label="Parceiros desta edição" class="pstrip "><span class="pstrip__label">Parceiros<br/>desta edição</span><div class="pstrip__viewport"><div class="pstrip__track"><span class="pstrip__item"><img alt="Marco Mariano" decoding="async" loading="lazy" src="assets/parceiros/marco-mariano-faixa.webp"/></span><a class="pstrip__item" href="https://www.instagram.com/onlifeutimovel/" rel="noopener" target="_blank" aria-label="Onlife no Instagram"><img alt="Onlife" decoding="async" loading="lazy" src="assets/parceiros/onlife-faixa.webp"/></a><span class="pstrip__item"><img alt="Sapiens" decoding="async" loading="lazy" src="assets/parceiros/sapiens-faixa.webp"/></span><span class="pstrip__item"><img alt="CMD" decoding="async" loading="lazy" src="assets/parceiros/cmd-faixa.webp"/></span><a class="pstrip__item" href="https://www.instagram.com/yumikidsmarilia/" rel="noopener" target="_blank" aria-label="Yumi Kids no Instagram"><img alt="Yumi Kids" decoding="async" loading="lazy" src="assets/parceiros/yumi-kids-faixa.webp"/></a><a class="pstrip__item" href="https://www.instagram.com/institutovidamarilia/" rel="noopener" target="_blank" aria-label="Instituto Vida no Instagram"><img alt="Instituto Vida" decoding="async" loading="lazy" src="assets/parceiros/instituto-vida-faixa.webp"/></a><a class="pstrip__item" href="https://www.instagram.com/paulorochafisio/" rel="noopener" target="_blank" aria-label="Dr. Paulo Rocha no Instagram"><img alt="Dr. Paulo Rocha" decoding="async" loading="lazy" src="assets/parceiros/dr-paulo-rocha-faixa.webp"/></a><span class="pstrip__item" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/marco-mariano-faixa.webp"/></span><a class="pstrip__item" href="https://www.instagram.com/onlifeutimovel/" rel="noopener" target="_blank" aria-label="Onlife no Instagram" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/onlife-faixa.webp"/></a><span class="pstrip__item" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/sapiens-faixa.webp"/></span><span class="pstrip__item" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/cmd-faixa.webp"/></span><a class="pstrip__item" href="https://www.instagram.com/yumikidsmarilia/" rel="noopener" target="_blank" aria-label="Yumi Kids no Instagram" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/yumi-kids-faixa.webp"/></a><a class="pstrip__item" href="https://www.instagram.com/institutovidamarilia/" rel="noopener" target="_blank" aria-label="Instituto Vida no Instagram" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/instituto-vida-faixa.webp"/></a><a class="pstrip__item" href="https://www.instagram.com/paulorochafisio/" rel="noopener" target="_blank" aria-label="Dr. Paulo Rocha no Instagram" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/dr-paulo-rocha-faixa.webp"/></a><span class="pstrip__item" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/marco-mariano-faixa.webp"/></span><a class="pstrip__item" href="https://www.instagram.com/onlifeutimovel/" rel="noopener" target="_blank" aria-label="Onlife no Instagram" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/onlife-faixa.webp"/></a><span class="pstrip__item" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/sapiens-faixa.webp"/></span><span class="pstrip__item" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/cmd-faixa.webp"/></span><a class="pstrip__item" href="https://www.instagram.com/yumikidsmarilia/" rel="noopener" target="_blank" aria-label="Yumi Kids no Instagram" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/yumi-kids-faixa.webp"/></a><a class="pstrip__item" href="https://www.instagram.com/institutovidamarilia/" rel="noopener" target="_blank" aria-label="Instituto Vida no Instagram" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/instituto-vida-faixa.webp"/></a><a class="pstrip__item" href="https://www.instagram.com/paulorochafisio/" rel="noopener" target="_blank" aria-label="Dr. Paulo Rocha no Instagram" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/dr-paulo-rocha-faixa.webp"/></a><span class="pstrip__item" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/marco-mariano-faixa.webp"/></span><a class="pstrip__item" href="https://www.instagram.com/onlifeutimovel/" rel="noopener" target="_blank" aria-label="Onlife no Instagram" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/onlife-faixa.webp"/></a><span class="pstrip__item" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/sapiens-faixa.webp"/></span><span class="pstrip__item" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/cmd-faixa.webp"/></span><a class="pstrip__item" href="https://www.instagram.com/yumikidsmarilia/" rel="noopener" target="_blank" aria-label="Yumi Kids no Instagram" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/yumi-kids-faixa.webp"/></a><a class="pstrip__item" href="https://www.instagram.com/institutovidamarilia/" rel="noopener" target="_blank" aria-label="Instituto Vida no Instagram" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/instituto-vida-faixa.webp"/></a><a class="pstrip__item" href="https://www.instagram.com/paulorochafisio/" rel="noopener" target="_blank" aria-label="Dr. Paulo Rocha no Instagram" tabindex="-1" aria-hidden="true"><img alt="" decoding="async" loading="lazy" src="assets/parceiros/dr-paulo-rocha-faixa.webp"/></a></div></div></aside>
+<section aria-labelledby="servicos-titulo" class="band" id="no-estudio">
+<div class="wrap">
+<div class="head">
+<div data-reveal><p class="eyebrow">Espaço Saúde · possibilidades de cuidado</p><h2 class="title-xl" id="servicos-titulo">Tudo que você encontra no Estúdio</h2></div>
+<p data-reveal style="--d:.1s">Treinamento, Pilates, terapias, cuidados corporais e estética em um mesmo espaço. Passe o mouse ou toque em um cartão para ver a foto e a proposta e, se fizer sentido para você, fale direto com a equipe para agendar.</p>
+</div>
+<ol aria-label="Serviços do Estúdio Funcional Espaço Saúde" class="svc-grid"><li class="svc" data-reveal style="--d:0.00s"><button aria-controls="svc-pop-treino-funcional" aria-expanded="false" class="svc__card" type="button"><span class="n">01</span><span class="txt"><strong>Treino Funcional</strong><small>Movimentos do dia a dia trabalhados de forma segura…</small></span><span class="go">Ver →</span></button><div class="svc__pop" id="svc-pop-treino-funcional"><div class="svc__stage has-cut" style="--t:0.258;aspect-ratio:800/880"><div class="svc__frame"><picture><source srcset="assets/estudio/treino-funcional.webp" type="image/webp"/><img alt="Treino Funcional no Estúdio Funcional Espaço Saúde" loading="lazy" src="assets/estudio/treino-funcional.jpg"/></picture></div><img alt="" aria-hidden="true" class="svc__cut" loading="lazy" src="assets/estudio/treino-funcional-recorte.webp"/></div><div class="svc__info"><h3>Treino Funcional</h3><p>Movimentos do dia a dia trabalhados de forma segura e progressiva para desenvolver força, coordenação, equilíbrio, estabilidade e mais segurança no próprio corpo.</p><a class="btn btn--sun" href="https://wa.me/5514998112025?text=Ol%C3%A1%21%20Vi%20a%20Revista%20Espa%C3%A7o%20Sa%C3%BAde%20e%20gostaria%20de%20agendar%20Treino%20Funcional." rel="noopener" target="_blank">Agendar pelo WhatsApp</a></div></div></li><li class="svc" data-reveal style="--d:0.08s"><button aria-controls="svc-pop-quiropraxia" aria-expanded="false" class="svc__card" type="button"><span class="n">02</span><span class="txt"><strong>Quiropraxia</strong><small>Atendimento voltado ao sistema musculoesquelético, com técnicas manuais que…</small></span><span class="go">Ver →</span></button><div class="svc__pop" id="svc-pop-quiropraxia"><div class="svc__stage has-cut" style="--t:0.248;aspect-ratio:800/880"><div class="svc__frame"><picture><source srcset="assets/estudio/quiropraxia.webp" type="image/webp"/><img alt="Quiropraxia no Estúdio Funcional Espaço Saúde" loading="lazy" src="assets/estudio/quiropraxia.jpg"/></picture></div><img alt="" aria-hidden="true" class="svc__cut" loading="lazy" src="assets/estudio/quiropraxia-recorte.webp"/></div><div class="svc__info"><h3>Quiropraxia</h3><p>Atendimento voltado ao sistema musculoesquelético, com técnicas manuais que buscam melhorar mobilidade, função e conforto corporal.</p><a class="btn btn--sun" href="https://wa.me/5514998112025?text=Ol%C3%A1%21%20Vi%20a%20Revista%20Espa%C3%A7o%20Sa%C3%BAde%20e%20gostaria%20de%20agendar%20Quiropraxia." rel="noopener" target="_blank">Agendar pelo WhatsApp</a></div></div></li><li class="svc" data-reveal style="--d:0.16s"><button aria-controls="svc-pop-musculacao-circuitada" aria-expanded="false" class="svc__card" type="button"><span class="n">03</span><span class="txt"><strong>Musculação Circuitada</strong><small>Treino de força em circuito que trabalha diferentes grupos…</small></span><span class="go">Ver →</span></button><div class="svc__pop" id="svc-pop-musculacao-circuitada"><div class="svc__stage has-cut" style="--t:0.296;aspect-ratio:800/880"><div class="svc__frame"><picture><source srcset="assets/estudio/musculacao-circuitada.webp" type="image/webp"/><img alt="Musculação Circuitada no Estúdio Funcional Espaço Saúde" loading="lazy" src="assets/estudio/musculacao-circuitada.jpg"/></picture></div><img alt="" aria-hidden="true" class="svc__cut" loading="lazy" src="assets/estudio/musculacao-circuitada-recorte.webp"/></div><div class="svc__info"><h3>Musculação Circuitada</h3><p>Treino de força em circuito que trabalha diferentes grupos musculares em sequência, combinando eficiência, força funcional e condicionamento em uma proposta personalizada.</p><a class="btn btn--sun" href="https://wa.me/5514998112025?text=Ol%C3%A1%21%20Vi%20a%20Revista%20Espa%C3%A7o%20Sa%C3%BAde%20e%20gostaria%20de%20agendar%20Muscula%C3%A7%C3%A3o%20Circuitada." rel="noopener" target="_blank">Agendar pelo WhatsApp</a></div></div></li><li class="svc" data-reveal style="--d:0.00s"><button aria-controls="svc-pop-pilates" aria-expanded="false" class="svc__card" type="button"><span class="n">04</span><span class="txt"><strong>Pilates</strong><small>Em grupo ou individual com aparelhos, trabalha força, flexibilidade…</small></span><span class="go">Ver →</span></button><div class="svc__pop" id="svc-pop-pilates"><div class="svc__stage has-cut" style="--t:0.290;aspect-ratio:800/880"><div class="svc__frame"><picture><source srcset="assets/estudio/pilates.webp" type="image/webp"/><img alt="Pilates no Estúdio Funcional Espaço Saúde" loading="lazy" src="assets/estudio/pilates.jpg"/></picture></div><img alt="" aria-hidden="true" class="svc__cut" loading="lazy" src="assets/estudio/pilates-recorte.webp"/></div><div class="svc__info"><h3>Pilates</h3><p>Em grupo ou individual com aparelhos, trabalha força, flexibilidade, equilíbrio, controle corporal, postura e mobilidade com movimentos precisos e progressivos.</p><a class="btn btn--sun" href="https://wa.me/5514998112025?text=Ol%C3%A1%21%20Vi%20a%20Revista%20Espa%C3%A7o%20Sa%C3%BAde%20e%20gostaria%20de%20agendar%20Pilates." rel="noopener" target="_blank">Agendar pelo WhatsApp</a></div></div></li><li class="svc" data-reveal style="--d:0.08s"><button aria-controls="svc-pop-acupuntura" aria-expanded="false" class="svc__card" type="button"><span class="n">05</span><span class="txt"><strong>Acupuntura</strong><small>Técnica tradicional que utiliza pontos específicos do corpo e…</small></span><span class="go">Ver →</span></button><div class="svc__pop" id="svc-pop-acupuntura"><div class="svc__stage" style="--t:0.000;aspect-ratio:800/893"><div class="svc__frame"><picture><source srcset="assets/estudio/acupuntura.webp" type="image/webp"/><img alt="Acupuntura no Estúdio Funcional Espaço Saúde" loading="lazy" src="assets/estudio/acupuntura.jpg"/></picture></div></div><div class="svc__info"><h3>Acupuntura</h3><p>Técnica tradicional que utiliza pontos específicos do corpo e pode integrar o cuidado para dor, tensão, relaxamento e equilíbrio geral.</p><a class="btn btn--sun" href="https://wa.me/5514998112025?text=Ol%C3%A1%21%20Vi%20a%20Revista%20Espa%C3%A7o%20Sa%C3%BAde%20e%20gostaria%20de%20agendar%20Acupuntura." rel="noopener" target="_blank">Agendar pelo WhatsApp</a></div></div></li><li class="svc svc--more" data-reveal style="--d:.16s"><button aria-controls="svc-mais" aria-expanded="false" class="svc__card" data-more="" type="button"><span class="n">+8</span><span class="txt"><strong>E TEM MAIS...</strong><small>Personal Trainer, Liberação Miofascial, Terapias Integrativas, Massoterapia e outros cuidados.</small></span><span class="go">Ver a lista →</span></button></li></ol>
+<div class="svc-more" hidden="" id="svc-mais">
+<div class="svc-more__head"><h3>E tem mais no Estúdio</h3><button aria-label="Fechar a lista" class="svc-more__close" data-more-close="" type="button">×</button></div>
+<ul class="svc-more__list"><li><details><summary><span>Personal Trainer</span><i aria-hidden="true">+</i></summary><div><p>Acompanhamento individual e exclusivo, com planejamento de treino de acordo com seus objetivos, limitações e evolução, além de correção técnica e orientação próxima.</p><a class="btn btn--ink" href="https://wa.me/5514998112025?text=Ol%C3%A1%21%20Vi%20a%20Revista%20Espa%C3%A7o%20Sa%C3%BAde%20e%20gostaria%20de%20agendar%20Personal%20Trainer." rel="noopener" target="_blank">Agendar pelo WhatsApp</a></div></details></li><li><details><summary><span>Liberação Miofascial</span><i aria-hidden="true">+</i></summary><div><p>Técnica voltada à fáscia e aos tecidos musculares para reduzir tensões, melhorar a mobilidade e auxiliar na recuperação do corpo.</p><a class="btn btn--ink" href="https://wa.me/5514998112025?text=Ol%C3%A1%21%20Vi%20a%20Revista%20Espa%C3%A7o%20Sa%C3%BAde%20e%20gostaria%20de%20agendar%20Libera%C3%A7%C3%A3o%20Miofascial." rel="noopener" target="_blank">Agendar pelo WhatsApp</a></div></details></li><li><details><summary><span>Terapias Integrativas</span><i aria-hidden="true">+</i></summary><div><p>Abordagens complementares voltadas ao equilíbrio do organismo, ao bem-estar e ao cuidado integral, respeitando as necessidades de cada pessoa.</p><a class="btn btn--ink" href="https://wa.me/5514998112025?text=Ol%C3%A1%21%20Vi%20a%20Revista%20Espa%C3%A7o%20Sa%C3%BAde%20e%20gostaria%20de%20agendar%20Terapias%20Integrativas." rel="noopener" target="_blank">Agendar pelo WhatsApp</a></div></details></li><li><details><summary><span>Massoterapia</span><i aria-hidden="true">+</i></summary><div><p>Massagem terapêutica para relaxamento, redução de tensões musculares, melhora da circulação e apoio à recuperação física.</p><a class="btn btn--ink" href="https://wa.me/5514998112025?text=Ol%C3%A1%21%20Vi%20a%20Revista%20Espa%C3%A7o%20Sa%C3%BAde%20e%20gostaria%20de%20agendar%20Massoterapia." rel="noopener" target="_blank">Agendar pelo WhatsApp</a></div></details></li><li><details><summary><span>Reflexologia</span><i aria-hidden="true">+</i></summary><div><p>Estímulo de pontos reflexos, principalmente nos pés, como recurso complementar para relaxamento e promoção de bem-estar geral.</p><a class="btn btn--ink" href="https://wa.me/5514998112025?text=Ol%C3%A1%21%20Vi%20a%20Revista%20Espa%C3%A7o%20Sa%C3%BAde%20e%20gostaria%20de%20agendar%20Reflexologia." rel="noopener" target="_blank">Agendar pelo WhatsApp</a></div></details></li><li><details><summary><span>Naturopatia</span><i aria-hidden="true">+</i></summary><div><p>Cuidado integrativo que observa o corpo como um todo e utiliza recursos naturais e hábitos de vida como parte de uma abordagem de prevenção e bem-estar.</p><a class="btn btn--ink" href="https://wa.me/5514998112025?text=Ol%C3%A1%21%20Vi%20a%20Revista%20Espa%C3%A7o%20Sa%C3%BAde%20e%20gostaria%20de%20agendar%20Naturopatia." rel="noopener" target="_blank">Agendar pelo WhatsApp</a></div></details></li><li><details><summary><span>Estética</span><i aria-hidden="true">+</i></summary><div><p>Tratamentos estéticos realizados com cuidado e profissionalismo, integrando bem-estar, autocuidado e atenção individualizada.</p><a class="btn btn--ink" href="https://wa.me/5514998112025?text=Ol%C3%A1%21%20Vi%20a%20Revista%20Espa%C3%A7o%20Sa%C3%BAde%20e%20gostaria%20de%20agendar%20Est%C3%A9tica." rel="noopener" target="_blank">Agendar pelo WhatsApp</a></div></details></li><li><details><summary><span>Podologia</span><i aria-hidden="true">+</i></summary><div><p>Cuidado especializado com a saúde dos pés, incluindo avaliação, prevenção e atenção a desconfortos, unhas e pele, com atendimento individualizado e foco em bem-estar e qualidade de vida.</p><a class="btn btn--ink" href="https://wa.me/5514998112025?text=Ol%C3%A1%21%20Vi%20a%20Revista%20Espa%C3%A7o%20Sa%C3%BAde%20e%20gostaria%20de%20agendar%20Podologia." rel="noopener" target="_blank">Agendar pelo WhatsApp</a></div></details></li></ul>
+</div>
+<p class="services__note">Agendamentos e informações: WhatsApp 14 99811-2025.</p>
+</div>
+</section>
+
+<section aria-labelledby="escolinha-titulo" class="band band--lilac" id="escolinha">
+<div class="wrap school">
+<figure class="school__art" data-reveal="left" style="margin:0"><picture><source srcset="assets/escolinha-futebol-espaco-saude.webp" type="image/webp"/><img alt="Arte de divulgação da Escolinha de Futebol Espaço Saúde, com crianças e equipe em campo, informações sobre idade, dias e contato." loading="lazy" src="assets/escolinha-futebol-espaco-saude.jpg"/></picture></figure>
+<div data-reveal="right">
+<p class="eyebrow">Espaço Saúde · inscrições 2027</p>
+<h2 class="title-xl" id="escolinha-titulo">Escolinha de Futebol Espaço Saúde</h2>
+<p class="school__sub">Para os pais que querem ver seus filhos crescerem com esporte, disciplina e alegria.</p>
+<p>Se você está buscando uma atividade para começar 2027 com mais movimento, convivência e desenvolvimento para o seu filho, a Escolinha de Futebol Espaço Saúde é um ótimo caminho. Mais do que aprender fundamentos do futebol, as crianças vivem um ambiente de disciplina, amizade, coordenação, confiança e incentivo ao cuidado com a saúde.</p>
+<p>A proposta é acolher meninos e meninas em uma experiência que une esporte e formação. É um espaço para brincar, evoluir, respeitar limites, aprender em grupo e fortalecer hábitos saudáveis desde cedo — algo que impacta dentro e fora de campo.</p>
+<p>E existe também outra possibilidade: se você quer levar essa ideia para o seu condomínio, vale a pena conversar com a equipe. O Espaço Saúde está aberto a avaliar a implantação da escolinha no próprio condomínio, aproximando ainda mais o esporte da rotina das famílias.</p>
+<p>Para saber sobre turmas, inscrições e a possibilidade de levar a escolinha para o seu condomínio, entre em contato pelo WhatsApp <strong>14 99803-7293</strong>.</p>
+<div class="facts"><span>Meninos e meninas a partir de 5 anos</span><span>Turmas para 2027</span><span>Possibilidade no próprio condomínio</span></div>
+<div class="actions">
+<a class="btn btn--ink" href="https://wa.me/5514998037293?text=Ol%C3%A1%21%20Li%20a%20Revista%20Espa%C3%A7o%20Sa%C3%BAde%20e%20quero%20saber%20sobre%20as%20turmas%202027%20da%20Escolinha%20de%20Futebol." rel="noopener" target="_blank">Quero inscrever meu filho</a>
+<a class="btn btn--line" href="https://wa.me/5514998037293?text=Ol%C3%A1%21%20Gostaria%20de%20avaliar%20a%20possibilidade%20de%20ter%20a%20Escolinha%20de%20Futebol%20Espa%C3%A7o%20Sa%C3%BAde%20no%20meu%20condom%C3%ADnio." rel="noopener" target="_blank">Quero levar para meu condomínio</a>
+</div>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="parceiros-titulo" class="band" id="parceiros">
+<div class="wrap">
+<div class="head">
+<div data-reveal><p class="eyebrow">Quem caminha com a gente</p><h2 class="title-xl" id="parceiros-titulo">Parceiros desta edição</h2></div>
+<p data-reveal style="--d:.1s">Nosso agradecimento às marcas e profissionais que apoiam iniciativas do Espaço Saúde e ajudam a ampliar a conexão entre saúde, movimento e comunidade.</p>
+</div>
+<div class="partners"><div data-reveal="zoom" style="--d:0.00s"><span class=""><img alt="Marco Mariano" decoding="async" loading="lazy" src="assets/parceiros/marco-mariano.webp"/></span></div><div data-reveal="zoom" style="--d:0.06s"><a class="" href="https://www.instagram.com/onlifeutimovel/" rel="noopener" target="_blank" aria-label="Onlife no Instagram"><img alt="Onlife" decoding="async" loading="lazy" src="assets/parceiros/onlife.webp"/></a></div><div data-reveal="zoom" style="--d:0.12s"><span class=""><img alt="Sapiens" decoding="async" loading="lazy" src="assets/parceiros/sapiens.webp"/></span></div><div data-reveal="zoom" style="--d:0.18s"><span class=""><img alt="CMD" decoding="async" loading="lazy" src="assets/parceiros/cmd.webp"/></span></div><div data-reveal="zoom" style="--d:0.24s"><a class="" href="https://www.instagram.com/yumikidsmarilia/" rel="noopener" target="_blank" aria-label="Yumi Kids no Instagram"><img alt="Yumi Kids" decoding="async" loading="lazy" src="assets/parceiros/yumi-kids.webp"/></a></div><div data-reveal="zoom" style="--d:0.30s"><a class="" href="https://www.instagram.com/institutovidamarilia/" rel="noopener" target="_blank" aria-label="Instituto Vida no Instagram"><img alt="Instituto Vida" decoding="async" loading="lazy" src="assets/parceiros/instituto-vida.webp"/></a></div><div data-reveal="zoom" style="--d:0.36s"><a class="" href="https://www.instagram.com/paulorochafisio/" rel="noopener" target="_blank" aria-label="Dr. Paulo Rocha no Instagram"><img alt="Dr. Paulo Rocha" decoding="async" loading="lazy" src="assets/parceiros/dr-paulo-rocha.webp"/></a></div></div>
+</div>
+</section>
+</main>
+
+<footer class="foot">
+<img alt="Espaço Saúde" loading="lazy" src="assets/logo-espaco-saude-white-recorte.webp"/>
+<p>© 2027 Espaço Saúde Marília. Todos os direitos reservados.</p>
+<p>Revista Digital · Edição 9</p>
+</footer>
+<button aria-label="Voltar ao topo" class="to-top" data-to-top="" type="button">↑</button>
+<script src="revista.js"></script>
+</body>
+</html>
