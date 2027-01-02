@@ -564,29 +564,30 @@ button,a{touch-action:manipulation;}
 </style>
 
 <style id="revista-pronta-009">
-/* Abertura: Revista 009 pronta */
-.revista-pronta{position:relative;overflow:hidden;min-height:clamp(640px,92svh,900px);display:flex;align-items:flex-end;background:#0f0d1d;color:#fff;}
-.revista-pronta__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;}
-.revista-pronta::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,13,29,.30) 0%,rgba(15,13,29,.55) 38%,rgba(15,13,29,.94) 78%,#0f0d1d 100%),linear-gradient(90deg,rgba(15,13,29,.75) 0%,rgba(15,13,29,.15) 70%);pointer-events:none;}
-.revista-pronta__conteudo{position:relative;z-index:2;width:100%;padding-top:140px;padding-bottom:clamp(48px,8vh,84px);}
+/* Abertura: Revista 009 pronta, com a foto da capa inteira */
+.revista-pronta{position:relative;overflow:hidden;background:radial-gradient(900px 520px at 85% 20%,rgba(123,47,247,.35),transparent 70%),radial-gradient(700px 480px at 10% 100%,rgba(255,111,60,.18),transparent 70%),#0f0d1d;color:#fff;}
+.revista-pronta__conteudo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,72px);align-items:center;min-height:clamp(620px,90svh,880px);padding-top:120px;padding-bottom:clamp(48px,8vh,84px);}
 .revista-pronta__selo{display:inline-flex;align-items:center;gap:10px;padding:9px 16px;border-radius:999px;background:linear-gradient(90deg,#ff6f3c,#ffb347);color:#1b1045;font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;}
 .revista-pronta__selo::before{content:"";width:9px;height:9px;border-radius:50%;background:#1b1045;animation:rp-pulso 1.6s ease-in-out infinite;}
 @keyframes rp-pulso{0%,100%{opacity:1}50%{opacity:.25}}
-.revista-pronta h2{margin-top:22px;font-family:'Montserrat',Arial,sans-serif;font-size:clamp(48px,8.6vw,132px);font-weight:800;line-height:.92;letter-spacing:-.05em;max-width:1100px;color:#fff;}
+.revista-pronta h2{margin-top:22px;font-family:'Montserrat',Arial,sans-serif;font-size:clamp(44px,6vw,96px);font-weight:800;line-height:.94;letter-spacing:-.05em;color:#fff;}
 .revista-pronta h2 span{background:linear-gradient(90deg,#ff6f3c,#ffb347);-webkit-background-clip:text;background-clip:text;color:transparent;}
-.revista-pronta__texto{margin-top:24px;max-width:660px;font-size:clamp(16px,1.5vw,19px);line-height:1.65;color:rgba(255,255,255,.88);}
-.revista-pronta__acoes{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:32px;}
+.revista-pronta__texto{margin-top:22px;max-width:560px;font-size:clamp(16px,1.35vw,18px);line-height:1.65;color:rgba(255,255,255,.86);}
+.revista-pronta__acoes{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:30px;}
 .revista-pronta__botao{display:inline-flex;align-items:center;gap:12px;min-height:64px;padding:0 34px;border-radius:999px;background:linear-gradient(90deg,#ff6f3c,#ffb347);color:#1b1045;font-size:17px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;box-shadow:0 18px 44px rgba(255,111,60,.35);transition:transform .25s,box-shadow .25s;}
 .revista-pronta__botao:hover{transform:translateY(-3px);box-shadow:0 24px 54px rgba(255,111,60,.45);}
-.revista-pronta__edicao{font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.72);}
-@media(max-width:700px){
-  .revista-pronta{min-height:auto;}
-  .revista-pronta__img{height:62%;object-position:center 35%;}
-  .revista-pronta::after{background:linear-gradient(180deg,rgba(15,13,29,.15) 0%,rgba(15,13,29,.45) 30%,#0f0d1d 60%);}
-  .revista-pronta__conteudo{padding-top:clamp(230px,62vw,320px);padding-bottom:52px;}
-  .revista-pronta__selo{font-size:11.5px;}
-  .revista-pronta h2{font-size:clamp(42px,12.6vw,64px);}
+.revista-pronta__edicao{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.7);}
+.revista-pronta__capa{position:relative;display:block;margin:0;text-decoration:none;color:#fff;}
+.revista-pronta__capa img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:22px;border:1px solid rgba(255,255,255,.16);box-shadow:0 40px 90px rgba(0,0,0,.55);transition:transform .5s ease;}
+.revista-pronta__capa:hover img{transform:scale(1.015);}
+.revista-pronta__capa figcaption{position:absolute;left:18px;bottom:18px;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:rgba(15,13,29,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;}
+@media(max-width:900px){
+  .revista-pronta__conteudo{grid-template-columns:1fr;min-height:auto;padding-top:108px;padding-bottom:52px;gap:28px;}
+  .revista-pronta__capa{order:-1;}
+  .revista-pronta h2{font-size:clamp(40px,11.5vw,64px);margin-top:18px;}
   .revista-pronta__botao{width:100%;justify-content:center;min-height:60px;font-size:16px;}
+  .revista-pronta__capa img{border-radius:16px;}
+  .revista-pronta__capa figcaption{left:12px;bottom:12px;font-size:11px;}
 }
 </style>
 </head>
@@ -595,18 +596,25 @@ button,a{touch-action:manipulation;}
 
 <!-- ===================== ABERTURA: REVISTA 009 PRONTA ===================== -->
 <section class="revista-pronta" id="revista-pronta" aria-labelledby="revista-pronta-titulo">
-  <picture>
-    <source srcset="revistas/9-edicao/assets/capa-equipe-1100.webp 1100w, revistas/9-edicao/assets/capa-equipe.webp 1940w" sizes="100vw" type="image/webp">
-    <img class="revista-pronta__img" src="revistas/9-edicao/assets/capa-equipe.jpg" srcset="revistas/9-edicao/assets/capa-equipe-1100.jpg 1100w, revistas/9-edicao/assets/capa-equipe.jpg 1940w" sizes="100vw" alt="Equipe e alunos do Espaço Saúde e do LONGEV, foto da capa da Revista Espaço Saúde 009" width="1940" height="1455" fetchpriority="high">
-  </picture>
   <div class="editorial-shell revista-pronta__conteudo">
-    <span class="revista-pronta__selo">Nova edição no ar</span>
-    <h2 id="revista-pronta-titulo">A Revista Espaço Saúde <span>009 já está pronta.</span></h2>
-    <p class="revista-pronta__texto">Artigos da Fernanda Gimenes e do Prof. Dr. Mauro Guiselini, checklist de autonomia, a retrospectiva de 2026 e a agenda de 2027. Leia agora, no celular ou no computador.</p>
-    <div class="revista-pronta__acoes">
-      <a class="revista-pronta__botao" href="/revistas/9-edicao/">Acessar a revista <span aria-hidden="true">→</span></a>
-      <span class="revista-pronta__edicao">Edição 009 · Janeiro e Fevereiro 2027</span>
+    <div class="revista-pronta__texto-bloco">
+      <span class="revista-pronta__selo">Nova edição no ar</span>
+      <h2 id="revista-pronta-titulo">A Revista Espaço Saúde <span>009 já está pronta.</span></h2>
+      <p class="revista-pronta__texto">Artigos da Fernanda Gimenes e do Prof. Dr. Mauro Guiselini, checklist de autonomia, a retrospectiva de 2026 e a agenda de 2027. Leia agora, no celular ou no computador.</p>
+      <div class="revista-pronta__acoes">
+        <a class="revista-pronta__botao" href="/revistas/9-edicao/">Acessar a revista <span aria-hidden="true">→</span></a>
+        <span class="revista-pronta__edicao">Edição 009 · Janeiro e Fevereiro 2027</span>
+      </div>
     </div>
+    <a class="revista-pronta__capa" href="/revistas/9-edicao/" aria-label="Abrir a Revista Espaço Saúde 009">
+      <figure style="margin:0">
+        <picture>
+          <source srcset="revistas/9-edicao/assets/capa-equipe-1100.webp 1100w, revistas/9-edicao/assets/capa-equipe.webp 1940w" sizes="(max-width:900px) 100vw, 52vw" type="image/webp">
+          <img src="revistas/9-edicao/assets/capa-equipe-1100.jpg" srcset="revistas/9-edicao/assets/capa-equipe-1100.jpg 1100w, revistas/9-edicao/assets/capa-equipe.jpg 1940w" sizes="(max-width:900px) 100vw, 52vw" alt="Equipe e alunos do Espaço Saúde e do LONGEV, foto da capa da Revista Espaço Saúde 009" width="1940" height="1455" fetchpriority="high">
+        </picture>
+        <figcaption>Capa da Edição 009</figcaption>
+      </figure>
+    </a>
   </div>
 </section>
 
